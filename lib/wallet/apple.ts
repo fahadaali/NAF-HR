@@ -26,6 +26,8 @@ export interface PassContent {
   labels: { title: string; department: string; email: string; workPhone: string; mobile: string; link: string; news: string }
   news?: string | null
   voided?: boolean
+  /** شريط الفئة بمقاييسه (strip.png و@2x و@3x) — يحوّل البطاقة إلى نمط storeCard، فـ generic لا شريط له */
+  strip?: { 1: Uint8Array; 2: Uint8Array; 3: Uint8Array } | null
 }
 
 export function rgb(hex: string): string {
@@ -45,6 +47,12 @@ export function passJson(c: PassContent, cfg: Pick<AppleConfig, "passTypeId" | "
     // حقل الإشعار: تغيّر قيمته مع changeMessage يُظهرها على شاشة القفل
     c.news ? { key: "news", label: L.news, value: c.news, changeMessage: "%@" } : null,
   ].filter(Boolean)
+  const fields = {
+    primaryFields: [{ key: "name", value: card.nameAr }],
+    secondaryFields: card.titleAr ? [{ key: "title", label: L.title, value: card.titleAr }] : [],
+    auxiliaryFields: card.departmentAr ? [{ key: "department", label: L.department, value: card.departmentAr }] : [],
+    backFields: back,
+  }
 
   return {
     formatVersion: 1,
@@ -61,12 +69,9 @@ export function passJson(c: PassContent, cfg: Pick<AppleConfig, "passTypeId" | "
     sharingProhibited: false,
     ...(c.voided ? { voided: true } : {}),
     barcodes: [{ format: "PKBarcodeFormatQR", message: url, messageEncoding: "iso-8859-1" }],
-    generic: {
-      primaryFields: [{ key: "name", value: card.nameAr }],
-      secondaryFields: card.titleAr ? [{ key: "title", label: L.title, value: card.titleAr }] : [],
-      auxiliaryFields: card.departmentAr ? [{ key: "department", label: L.department, value: card.departmentAr }] : [],
-      backFields: back,
-    },
+    // الشريط في إرشادات Apple لبطاقة المتجر والقسيمة وحدهما؛ والحقل الأساسي يُرسم فوقه.
+    // الحقول نفسها في النمطين، وبطاقة المتجر تتّسع لأربعة ثانويّة ومساعدة معاً ونحن نستعمل اثنين.
+    ...(c.strip ? { storeCard: fields } : { generic: fields }),
   }
 }
 
@@ -118,6 +123,9 @@ export function buildPkpass(content: PassContent, cfg: AppleConfig): Uint8Array 
     "logo.png": png(`${light}.png`),
     "logo@2x.png": png(`${light}@2x.png`),
     "logo@3x.png": png(`${light}@3x.png`),
+    ...(content.strip
+      ? { "strip.png": content.strip[1], "strip@2x.png": content.strip[2], "strip@3x.png": content.strip[3] }
+      : {}),
   }
   const manifest = enc.encode(JSON.stringify(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, sha1Hex(v)]))))
   return zipSync({ ...files, "manifest.json": manifest, signature: signManifest(manifest, cfg) }, { level: 0 })

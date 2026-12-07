@@ -387,6 +387,13 @@ export const cardCategories = sqliteTable("card_categories", {
   // ألوان البطاقة بيانات تُرسل إلى Apple وGoogle Wallet بصيغتهما، لا رموز واجهة.
   bgColor: text("bg_color").notNull(),
   fgColor: text("fg_color").notNull(),
+  // تصاميم الفئة: مفاتيح R2 لصورةٍ لكل سطح، بيانات كاللونين — lib/card-design.ts.
+  // الفئة بلا تصميم تظهر بلونيها.
+  printDesignKey: text("print_design_key"),
+  // 1: ترسم المنصة شعار ناف فوق التصميم المطبوع (الافتراضي). 0: الشعار داخل التصميم.
+  printDesignLogo: integer("print_design_logo").notNull().default(1),
+  appleStripKey: text("apple_strip_key"),
+  googleHeroKey: text("google_hero_key"),
   sortOrder: integer("sort_order").notNull().default(0),
   isDefault: integer("is_default").notNull().default(0),
 })

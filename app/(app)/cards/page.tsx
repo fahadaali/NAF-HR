@@ -12,6 +12,8 @@ import { Forbidden } from "@/components/common/forbidden"
 import { PageHeader } from "@/components/common/page-header"
 import { CardStats } from "@/components/card/stats"
 import { ContactsTable } from "@/components/card/contacts-table"
+import { CategoryDesigns, type DesignCategory } from "@/components/card/category-designs"
+import { designUrl } from "@/lib/card-design"
 import { makeDefaultCategory, saveCategory, sendWalletNotification, setCardActive, setCardCategory } from "@/lib/actions/card"
 import { userWith } from "@/lib/auth/session"
 import { asRange, scanStats, topCards } from "@/lib/card-server"
@@ -33,7 +35,7 @@ const WS = C.wallet.status
 type Category = typeof schema.cardCategories.$inferSelect
 
 export default async function CardsAdminPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
-  const { allowed } = await userWith("cards.manage")
+  const { user, allowed } = await userWith("cards.manage")
   if (!allowed) return <Page><Forbidden /></Page>
 
   const range = asRange((await searchParams).range)
@@ -99,6 +101,7 @@ export default async function CardsAdminPage({ searchParams }: { searchParams: P
                   )}
                 </div>
                 <CategoryForm category={c} />
+                <CategoryDesigns category={designOf(c)} sampleName={user.employee.cardNameAr?.trim() || user.employee.nameAr} />
               </div>
             ))}
             {categories.length < 5 ? (
@@ -308,6 +311,18 @@ export default async function CardsAdminPage({ searchParams }: { searchParams: P
       </div>
     </Page>
   )
+}
+
+/** تصاميم الفئة بروابطها النسبية — للمصغّرات ونافذة القصّ. */
+function designOf(c: Category): DesignCategory {
+  const url = (surface: "print" | "apple" | "google", key: string | null) => (key ? designUrl("", c.id, surface, key) : null)
+  return {
+    id: c.id,
+    bgColor: c.bgColor,
+    fgColor: c.fgColor,
+    printLogo: c.printDesignLogo === 1,
+    urls: { print: url("print", c.printDesignKey), apple: url("apple", c.appleStripKey), google: url("google", c.googleHeroKey) },
+  }
 }
 
 /** عيّنة لون الفئة. الألوان بيانات المحفظة لا رموز واجهة — انظر schema.cardCategories. */

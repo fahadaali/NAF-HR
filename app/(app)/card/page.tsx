@@ -20,6 +20,7 @@ import { contactsOf } from "@/lib/contacts"
 import { formatPhone } from "@/lib/format"
 import { qrSvg } from "@/lib/qr"
 import { CR80, logoFor } from "@/lib/print-card"
+import { designUrl, PRINT_BLEED_SCALE } from "@/lib/card-design"
 import { getEnv } from "@/lib/db"
 import { walletStatus } from "@/lib/wallet/sync"
 import type { WalletEnv } from "@/lib/wallet/config"
@@ -77,10 +78,18 @@ export default async function MyCardPage({ searchParams }: { searchParams: Promi
                   className="w-56 self-center rounded-lg p-5 flex flex-col items-center gap-3 text-center border border-border"
                   style={{
                     aspectRatio: `${CR80.width} / ${CR80.height}`,
-                    ...(category ? { background: category.bgColor, color: category.fgColor } : {}),
+                    ...(category ? { backgroundColor: category.bgColor, color: category.fgColor } : {}),
+                    // التصميم المطبوع للفئة بلا هامش قصّه: الصورة أكبر من الوجه بنسبة الهامش ومتوسّطة
+                    ...(category?.printDesignKey
+                      ? {
+                          backgroundImage: `url(${designUrl("", category.id, "print", category.printDesignKey)})`,
+                          backgroundSize: `${PRINT_BLEED_SCALE.x * 100}% ${PRINT_BLEED_SCALE.y * 100}%`,
+                          backgroundPosition: "center",
+                        }
+                      : {}),
                   }}
                 >
-                  {category ? (
+                  {category?.printDesignKey && !category.printDesignLogo ? null : category ? (
                     // eslint-disable-next-line @next/next/no-img-element -- شعار يتبع لون الفئة لا وضع المظهر
                     <img src={logoFor(category.bgColor, "")} alt={C.org} className="h-14" />
                   ) : (

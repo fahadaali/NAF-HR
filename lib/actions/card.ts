@@ -6,10 +6,11 @@ import { and, eq, isNull, ne, or } from "drizzle-orm"
 import { audit } from "@/lib/audit"
 import { assertPermission } from "@/lib/auth/session"
 import { meetsTextContrast } from "@/lib/contrast"
-import { getDb, schema } from "@/lib/db"
-import { newId } from "@/lib/ids"
+import { getDb, getEnv, schema } from "@/lib/db"
+import { newId, nowEpoch } from "@/lib/ids"
 import { done, fail, str, type FormState } from "@/lib/forms"
 import { formatNumber, isolate } from "@/lib/format"
+import { DESIGN_MAX, DESIGN_MAX_MB, DESIGN_SPECS, DESIGN_SURFACES, designKey, pngSize, scaledSize, scaleKey, type DesignSurface } from "@/lib/card-design"
 import { isAcceptedPhoto, storePhoto } from "@/lib/photo"
 import { scanImage, ScanUnavailable } from "@/lib/scan"
 import type { ScannedContact } from "@/lib/card"
@@ -17,6 +18,7 @@ import { enqueueWalletUpdate } from "@/lib/wallet/queue"
 import { T } from "@/lib/terms"
 
 const C = T.card
+const A = C.admin
 
 /* ── بطاقتي ── */
 
@@ -188,17 +190,88 @@ export async function saveCategory(id: string | null, _: FormState, formData: Fo
   await db.update(schema.cardCategories).set(values).where(eq(schema.cardCategories.id, id))
   await audit({ actorId: user.userId, action: "card_category.update", entity: "card_category", entityId: id, before, after: values })
   // لون الفئة على بطاقات المحفظة: حدّث كل من فيها، ومن بلا فئة إن كانت الافتراضية
-  const members = await db
+  await enqueueWalletUpdate(await categoryMembers(before))
+  revalidatePath("/cards")
+  return done(T.success.saved)
+}
+
+/** موظفو الفئة: من اختيرت لهم، ومن بلا فئة إن كانت الافتراضية. */
+async function categoryMembers(category: { id: string; isDefault: number }): Promise<string[]> {
+  const rows = await getDb()
     .select({ id: schema.employees.id })
     .from(schema.employees)
     .where(
-      before.isDefault
-        ? or(eq(schema.employees.cardCategoryId, id), isNull(schema.employees.cardCategoryId))
-        : eq(schema.employees.cardCategoryId, id),
+      category.isDefault
+        ? or(eq(schema.employees.cardCategoryId, category.id), isNull(schema.employees.cardCategoryId))
+        : eq(schema.employees.cardCategoryId, category.id),
     )
-  await enqueueWalletUpdate(members.map((m) => m.id))
+  return rows.map((r) => r.id)
+}
+
+/* ── تصاميم الفئة ── */
+
+const DESIGN_COLUMN = { print: "printDesignKey", apple: "appleStripKey", google: "googleHeroKey" } as const
+const isSurface = (v: string): v is DesignSurface => (DESIGN_SURFACES as string[]).includes(v)
+
+/** صورة PNG بالمقاس المطلوب تماماً، أو null. القصّ في المتصفّح يخرجها بمقاسها، فما سواه مرفوض. */
+async function exactPng(value: FormDataEntryValue | null, size: { width: number; height: number }): Promise<ArrayBuffer | null> {
+  if (!(value instanceof File) || value.size === 0 || value.size > DESIGN_MAX) return null
+  const bytes = await value.arrayBuffer()
+  const got = pngSize(new Uint8Array(bytes))
+  return got && got.width === size.width && got.height === size.height ? bytes : null
+}
+
+/**
+ * يحفظ تصميم سطحٍ لفئة. يصل مقصوصاً من أداة القصّ PNG بمقاس سطحه (design)، ولـ Apple معه
+ * نسختاه الأصغر (design@1x وdesign@2x). وللمطبوع خيار الشعار (logo: on | off).
+ */
+export async function saveCategoryDesign(categoryId: string, surface: string, _: FormState, formData: FormData): Promise<FormState> {
+  const user = await assertPermission("cards.manage")
+  if (!isSurface(surface)) return fail(T.errors.notFound)
+  const db = getDb()
+  const before = await db.query.cardCategories.findFirst({ where: eq(schema.cardCategories.id, categoryId) })
+  if (!before) return fail(T.errors.notFound)
+
+  const spec = DESIGN_SPECS[surface]
+  const top = Math.max(...(spec.scales ?? [1]))
+  const files: [string, ArrayBuffer][] = []
+  const key = designKey(categoryId, surface, nowEpoch())
+  const main = await exactPng(formData.get("design"), spec)
+  if (!main) return fail(A.design.badFile(isolate(formatNumber(DESIGN_MAX_MB))))
+  files.push([surface === "apple" ? scaleKey(key, top) : key, main])
+  for (const scale of (spec.scales ?? []).filter((x) => x !== top)) {
+    const extra = await exactPng(formData.get(`design@${scale}x`), scaledSize(spec, scale))
+    if (!extra) return fail(A.design.badFile(isolate(formatNumber(DESIGN_MAX_MB))))
+    files.push([scaleKey(key, scale), extra])
+  }
+  for (const [k, bytes] of files) await getEnv().FILES.put(k, bytes, { httpMetadata: { contentType: "image/png" } })
+
+  const values: Partial<typeof schema.cardCategories.$inferInsert> = { [DESIGN_COLUMN[surface]]: key }
+  if (surface === "print") values.printDesignLogo = str(formData, "logo") === "off" ? 0 : 1
+  await db.update(schema.cardCategories).set(values).where(eq(schema.cardCategories.id, categoryId))
+  await audit({ actorId: user.userId, action: "card_category.design", entity: "card_category", entityId: categoryId, before: { [surface]: before[DESIGN_COLUMN[surface]] }, after: { surface, ...values } })
+  // المطبوع لا يمسّ المحفظتين
+  if (surface !== "print") await enqueueWalletUpdate(await categoryMembers(before))
   revalidatePath("/cards")
-  return done(T.success.saved)
+  revalidatePath("/card")
+  return done(A.design.saved)
+}
+
+/** يحذف تصميم سطحٍ من الفئة فتعود إلى لونيها. الملف يبقى في R2 كالصور السابقة. */
+export async function removeCategoryDesign(categoryId: string, surface: string): Promise<FormState> {
+  const user = await assertPermission("cards.manage")
+  if (!isSurface(surface)) return fail(T.errors.notFound)
+  const db = getDb()
+  const before = await db.query.cardCategories.findFirst({ where: eq(schema.cardCategories.id, categoryId) })
+  if (!before) return fail(T.errors.notFound)
+  const values: Partial<typeof schema.cardCategories.$inferInsert> = { [DESIGN_COLUMN[surface]]: null }
+  if (surface === "print") values.printDesignLogo = 1
+  await db.update(schema.cardCategories).set(values).where(eq(schema.cardCategories.id, categoryId))
+  await audit({ actorId: user.userId, action: "card_category.design_remove", entity: "card_category", entityId: categoryId, before: { [surface]: before[DESIGN_COLUMN[surface]] } })
+  if (surface !== "print") await enqueueWalletUpdate(await categoryMembers(before))
+  revalidatePath("/cards")
+  revalidatePath("/card")
+  return done(A.design.removed)
 }
 
 export async function makeDefaultCategory(id: string): Promise<FormState> {

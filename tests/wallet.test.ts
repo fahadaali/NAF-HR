@@ -73,11 +73,22 @@ describe("Apple Wallet", () => {
     expect(p.webServiceURL).toBe("https://hr.example/api/wallet/apple")
     expect(p.backgroundColor).toBe("rgb(35,49,67)")
     expect(p.barcodes[0].message).toBe("https://hr.example/c/sara")
+    if (!("generic" in p)) throw new Error("generic expected")
     const keys = p.generic.backFields.map((f) => (f as { key: string }).key)
     expect(keys).toEqual(["email", "workPhone", "link", "news"])
     expect(p).not.toHaveProperty("voided")
     expect(passJson({ ...content, voided: true }, cfg).voided).toBe(true)
     expect(rgb("bad")).toBe("rgb(255,255,255)")
+  })
+
+  it("الشريط يحوّل البطاقة إلى storeCard ويُضمّ بمقاييسه", () => {
+    const png = new Uint8Array([1, 2, 3])
+    const strip = { 1: png, 2: png, 3: png }
+    const p = passJson({ ...content, strip }, cfg)
+    expect(p).toHaveProperty("storeCard")
+    expect(p).not.toHaveProperty("generic")
+    const files = unzipSync(buildPkpass({ ...content, strip }, cfg))
+    expect(Object.keys(files)).toEqual(expect.arrayContaining(["strip.png", "strip@2x.png", "strip@3x.png"]))
   })
 
   it("pkpass: الملفات وتجزئات manifest", () => {

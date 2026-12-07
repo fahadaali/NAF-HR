@@ -8,6 +8,7 @@ import { getDb, schema } from "@/lib/db"
 import { escapeHtml } from "@/lib/letters"
 import { printCardsDocument, type PrintCardInput } from "@/lib/print-card"
 import { qrSvg } from "@/lib/qr"
+import { designUrl } from "@/lib/card-design"
 import { T } from "@/lib/terms"
 
 /**
@@ -49,7 +50,14 @@ export async function GET(request: Request) {
     if (!card) continue
     const cat = await categoryFor(e.cardCategoryId)
     const url = `${origin}/c/${card.slug}`
-    cards.push({ card, url, qrSvg: qrSvg(url), bg: cat?.bgColor ?? DEFAULT_CARD_COLORS.bg, fg: cat?.fgColor ?? DEFAULT_CARD_COLORS.fg })
+    cards.push({
+      card,
+      url,
+      qrSvg: qrSvg(url),
+      bg: cat?.bgColor ?? DEFAULT_CARD_COLORS.bg,
+      fg: cat?.fgColor ?? DEFAULT_CARD_COLORS.fg,
+      design: cat?.printDesignKey ? { url: designUrl(origin, cat.id, "print", cat.printDesignKey), logo: cat.printDesignLogo === 1 } : null,
+    })
   }
 
   const body = cards.length

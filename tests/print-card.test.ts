@@ -38,4 +38,12 @@ describe("بطاقة الطباعة", () => {
     expect(doc).toContain('fill="#000000"')
     expect(doc).not.toContain("currentColor")
   })
+  it("التصميم المطبوع خلف الوجه الأمامي، والشعار بحسب الخيار", () => {
+    const withLogo = printCardsDocument({ cards: [{ ...input, design: { url: "o/d.png", logo: true } }], sides: 2, origin: "o" })
+    expect(withLogo).toContain("background-image:url('o/d.png')")
+    expect(withLogo).toContain('class="logo"')
+    const noLogo = printCardsDocument({ cards: [{ ...input, design: { url: "o/d.png", logo: false } }], sides: 1, origin: "o" })
+    expect(noLogo).not.toContain('<img class="logo"')
+    expect(printCardsDocument({ cards: [input], sides: 2, origin: "o" })).not.toContain("background-image")
+  })
 })

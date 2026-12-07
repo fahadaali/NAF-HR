@@ -19,6 +19,8 @@ export interface GoogleContent {
   origin: string
   bg: string
   logoUrl: string
+  /** صورة الفئة لـ Google (heroImage)، رابط عام */
+  heroUrl?: string | null
   org: string
   labels: { email: string; workPhone: string; mobile: string; link: string }
   active: boolean
@@ -61,6 +63,8 @@ export function genericObject(c: GoogleContent, cfg: GoogleConfig) {
     // لون الفئة بيانات بصيغة Google نفسها، لا رمز واجهة
     hexBackgroundColor: c.bg,
     logo: { sourceUri: { uri: c.logoUrl }, contentDescription: ar(c.org) },
+    // صورة الفئة تحت بيانات البطاقة بعرضها. وبلا صورة تُحذف في التحديث — patchObject
+    ...(c.heroUrl ? { heroImage: { sourceUri: { uri: c.heroUrl }, contentDescription: ar(c.org) } } : {}),
     cardTitle: ar(c.org),
     header: ar(card.nameAr),
     ...(card.titleAr ? { subheader: ar(card.titleAr) } : {}),
@@ -108,7 +112,9 @@ export async function accessToken(cfg: GoogleConfig): Promise<string> {
  */
 export async function patchObject(object: ReturnType<typeof genericObject>, token: string, message?: string): Promise<"updated" | "absent"> {
   const headers = { authorization: `Bearer ${token}`, "content-type": "application/json" }
-  const res = await fetch(`${API}/genericObject/${encodeURIComponent(object.id)}`, { method: "PATCH", headers, body: JSON.stringify(object) })
+  // في PATCH يبقى الحقل الغائب على قيمته، وnull يمحوه: فتُمحى صورة فئةٍ حُذف تصميمها.
+  const body = "heroImage" in object ? object : { ...object, heroImage: null }
+  const res = await fetch(`${API}/genericObject/${encodeURIComponent(object.id)}`, { method: "PATCH", headers, body: JSON.stringify(body) })
   if (res.status === 404) return "absent"
   if (!res.ok) throw new Error(`google patch ${res.status}`)
   if (message) {
