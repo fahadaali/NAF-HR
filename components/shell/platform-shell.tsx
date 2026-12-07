@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { Settings } from "lucide-react"
 
 import {
   AccountMenu,
@@ -93,8 +94,6 @@ export function PlatformShell({
   const current = [home, ...Object.values(groups).flat()].find((i) => i?.active)
   const crumbs = [{ label: T.platformName, href: "/" }, ...(current && current !== home ? [{ label: current.label }] : [])]
 
-  const SettingsIcon = nav.settings ? iconFor(nav.settings.icon) : null
-
   return (
     <AppShell defaultCollapsed={defaultCollapsed}>
       <Rail
@@ -103,11 +102,11 @@ export function PlatformShell({
         currentId={platformId}
         mark={<NafLogo variant="mark" onSurface="deep" className="h-8" />}
       >
-        {nav.settings && SettingsIcon ? (
+        {nav.settings ? (
           <RailItem
             href={nav.settings.href}
             label={nav.settings.label}
-            icon={<SettingsIcon size={24} aria-hidden="true" />}
+            icon={<Settings size={24} aria-hidden="true" />}
           />
         ) : null}
       </Rail>
