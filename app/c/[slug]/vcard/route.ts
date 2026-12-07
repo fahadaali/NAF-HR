@@ -24,7 +24,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   }
 
   await logScan(employee.id, "vcard_download", request.headers)
-  const body = vcard(card, { org: T.card.org, url: `${originOf(request.headers)}/c/${card.slug}`, photo })
+  // من الصفحة الإنجليزية يُطلب بـ ?lang=en، فيُكتب اسم الشركة الإنجليزي.
+  const en = new URL(request.url).searchParams.get("lang") === "en"
+  const body = vcard(card, { org: en ? T.card.orgEn : T.card.org, url: `${originOf(request.headers)}/c/${card.slug}`, photo })
   return new Response(body, {
     headers: {
       "content-type": "text/vcard; charset=utf-8",

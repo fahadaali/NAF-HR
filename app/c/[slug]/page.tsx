@@ -74,7 +74,7 @@ export default async function PublicCardPage({ params, searchParams }: Props) {
             <Mail aria-hidden="true" />
             {L.email}
           </a>
-          <a href={`${base}/vcard`} className={cn(buttonVariants(), "gap-2 col-span-2")}>
+          <a href={en ? `${base}/vcard?lang=en` : `${base}/vcard`} className={cn(buttonVariants(), "gap-2 col-span-2")}>
             <Download aria-hidden="true" />
             {L.save}
           </a>
