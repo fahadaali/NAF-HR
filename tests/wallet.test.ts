@@ -89,6 +89,21 @@ describe("Apple Wallet", () => {
     expect(p).not.toHaveProperty("generic")
     const files = unzipSync(buildPkpass({ ...content, strip }, cfg))
     expect(Object.keys(files)).toEqual(expect.arrayContaining(["strip.png", "strip@2x.png", "strip@3x.png"]))
+    // storeCard لا يقبل صورة مصغّرة، فلا تُضمّ مع الشريط ولو وُجدت
+    const both = unzipSync(buildPkpass({ ...content, strip, thumbnail: strip }, cfg))
+    expect(Object.keys(both)).not.toContain("thumbnail.png")
+  })
+
+  it("التخطيط: العلامة واسم المنشأة، والقسم في الرأس، والمسمى وحده تحت الاسم، والصورة بجانبه", () => {
+    const p = passJson(content, cfg)
+    expect(p.logoText).toBe(content.org)
+    if (!("generic" in p)) throw new Error("generic expected")
+    expect(p.generic.headerFields.map((f) => f.key)).toEqual(["department"])
+    expect(p.generic.secondaryFields.map((f) => f.key)).toEqual(["title"])
+    expect(p.generic).not.toHaveProperty("auxiliaryFields")
+    const png = new Uint8Array([4, 5, 6])
+    const files = unzipSync(buildPkpass({ ...content, thumbnail: { 1: png, 2: png, 3: png } }, cfg))
+    expect(Object.keys(files)).toEqual(expect.arrayContaining(["thumbnail.png", "thumbnail@2x.png", "thumbnail@3x.png"]))
   })
 
   it("pkpass: الملفات وتجزئات manifest", () => {

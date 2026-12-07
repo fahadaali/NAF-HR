@@ -13,6 +13,7 @@ import { appleConfig, apnsConfig, googleConfig, publicOrigin, type WalletEnv } f
 import { buildPkpass, newAuthToken, type PassContent } from "./apple"
 import { pushPassUpdate } from "./apns"
 import { designUrl, scaleKey } from "../card-design"
+import { readCardPhoto } from "../photo-source"
 import { accessToken, callbackUrlOf, genericObject, patchObject, saveUrl, syncClass } from "./google"
 
 export type Db = DrizzleD1Database<typeof schema>
@@ -101,6 +102,33 @@ async function appleStrip(env: WalletEnv, key: string | null): Promise<PassConte
   return a && b && c ? { 1: a, 2: b, 3: c } : null
 }
 
+/** ضلع الصورة المصغّرة في Apple Wallet بالنقاط: 90 × 90 (naf-terms.md §١٦-٧). */
+const THUMB_PT = 90
+
+/**
+ * صورة الموظف مربّعةً PNG بمقاييسها الثلاثة لبطاقة generic، أو null إن لم تكن صورة أو تعذّر
+ * التحويل — فتبقى البطاقة بلا صورة. Apple لا تقبل غير PNG.
+ */
+async function appleThumbnail(env: WalletEnv, employee: CardData["employee"]): Promise<PassContent["thumbnail"]> {
+  if (!env.FILES || !env.IMAGES) return null
+  const photo = await readCardPhoto(env.FILES, employee)
+  if (!photo) return null
+  try {
+    const at = async (scale: number) => {
+      const edge = THUMB_PT * scale
+      const r = await env.IMAGES!.input(new Response(photo.bytes).body!)
+        .transform({ width: edge, height: edge, fit: "cover" })
+        .output({ format: "image/png" })
+      return new Uint8Array(await r.response().arrayBuffer())
+    }
+    const [a, b, c] = await Promise.all([at(1), at(2), at(3)])
+    return { 1: a, 2: b, 3: c }
+  } catch (e) {
+    console.warn("wallet thumbnail", String(e))
+    return null
+  }
+}
+
 export function passContent(d: CardData, serial: string, authToken: string, origin: string): PassContent {
   return {
     card: d.card,
@@ -126,7 +154,10 @@ export async function applePass(db: Db, env: WalletEnv, serial: string): Promise
   if (!pass) return null
   const d = await cardData(db, pass.employeeId)
   if (!d) return null
-  const content = { ...passContent(d, pass.serial, pass.authToken, origin), strip: await appleStrip(env, d.appleStripKey) }
+  const strip = await appleStrip(env, d.appleStripKey)
+  // الصورة المصغّرة لـ generic وحده، فلا تُجلب مع الشريط
+  const thumbnail = strip ? null : await appleThumbnail(env, d.employee)
+  const content = { ...passContent(d, pass.serial, pass.authToken, origin), strip, thumbnail }
   return { bytes: buildPkpass(content, cfg), updatedAt: pass.updatedAt }
 }
 
