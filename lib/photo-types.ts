@@ -1,12 +1,12 @@
 // صيغ صورة الموظف وحدّها — مشتركة بين الخادم (lib/photo.ts) وحقول الرفع في الواجهة.
-// HEIC/HEIF من كاميرا الآيفون، وAVIF وWebP من الهواتف الحديثة. تُحوَّل كلها إلى JPEG
-// قبل الحفظ، فتظهر في كل متصفح وتقبلها الهواتف في جهة الاتصال — HEIC لا يعرضه Chrome ولا أندرويد.
+// HEIC/HEIF من كاميرا الآيفون، وWebP من الهواتف الحديثة. تُحوَّل قبل الحفظ إلى JPEG أو PNG
+// (lib/photo.ts)، فتظهر في كل متصفح — HEIC لا يعرضه Chrome ولا أندرويد.
+// AVIF ليس هنا: ربط Cloudflare Images لا يقرؤه إلا في خطة Enterprise.
 export const PHOTO_TYPES = [
   "image/png",
   "image/jpeg",
   "image/webp",
   "image/gif",
-  "image/avif",
   "image/heic",
   "image/heif",
 ]
