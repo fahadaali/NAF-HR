@@ -1,6 +1,6 @@
 import {
   Ban,
-  CalendarDays,
+  TreePalm,
   CalendarOff,
   UserRoundX,
   CircleCheck,
@@ -32,7 +32,7 @@ const STATUS: Record<string, { label: string; Icon: LucideIcon; variant: Variant
   // حال يوم الحضور — مقترحة في audit/registry-proposals.md
   present: { label: T.attendance.status.present, Icon: CircleCheck, variant: "success" },
   absent: { label: T.attendance.status.absent, Icon: UserRoundX, variant: "destructive" },
-  leave: { label: T.attendance.status.leave, Icon: CalendarDays, variant: "info" },
+  leave: { label: T.attendance.status.leave, Icon: TreePalm, variant: "info" },
   holiday: { label: T.attendance.status.holiday, Icon: CalendarOff, variant: "default" },
   weekend: { label: T.attendance.status.weekend, Icon: CalendarOff, variant: "default" },
 }

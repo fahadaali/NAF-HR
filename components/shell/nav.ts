@@ -13,8 +13,8 @@ export interface NavGroup {
   items: NavItem[]
 }
 
-// أسماء أيقونات Lucide — تُحلّ في nav-icons.ts. House وListChecks وSettings وShieldCheck وUsers مسجّلة بمعانيها.
-// البقية مقترحة في audit/registry-proposals.md.
+// أسماء أيقونات Lucide — تُحلّ في nav-icons.ts. كلها مسجّلة بمعانيها في naf-icons.md،
+// ومنها أقسام naf-hr الثمانية.
 const GROUPS: NavGroup[] = [
   {
     label: null, // الرئيسية خارج المجموعات
@@ -23,11 +23,11 @@ const GROUPS: NavGroup[] = [
   {
     label: T.navGroups.self,
     items: [
-      { href: "/leaves", label: T.nav.leaves, icon: "CalendarDays", permission: "self" },
+      { href: "/leaves", label: T.nav.leaves, icon: "TreePalm", permission: "self" },
       { href: "/attendance", label: T.nav.attendance, icon: "Fingerprint", permission: "self" },
-      { href: "/requests", label: T.nav.requests, icon: "ClipboardList", permission: "self" },
-      { href: "/payslips", label: T.nav.payslips, icon: "HandCoins", permission: "self" },
-      { href: "/card", label: T.nav.myCard, icon: "IdCard", permission: "self" },
+      { href: "/requests", label: T.nav.requests, icon: "ClipboardPen", permission: "self" },
+      { href: "/payslips", label: T.nav.payslips, icon: "BanknoteArrowDown", permission: "self" },
+      { href: "/card", label: T.nav.myCard, icon: "Contact", permission: "self" },
     ],
   },
   {
@@ -35,14 +35,14 @@ const GROUPS: NavGroup[] = [
     items: [
       { href: "/approvals", label: T.nav.approvals, icon: "ListChecks", permission: "team.approve" },
       { href: "/employees", label: T.nav.employees, icon: "Users", permission: "team.view" }, // المدير يرى فريقه المباشر
-      { href: "/departments", label: T.nav.departments, icon: "Network", permission: "employees.manage" },
+      { href: "/departments", label: T.nav.departments, icon: "FolderTree", permission: "employees.manage" },
     ],
   },
   {
     label: T.navGroups.operations,
     items: [
-      { href: "/payroll", label: T.nav.payroll, icon: "HandCoins", permission: "payroll.manage" },
-      { href: "/cards", label: T.nav.cards, icon: "IdCard", permission: "cards.manage" },
+      { href: "/payroll", label: T.nav.payroll, icon: "Coins", permission: "payroll.manage" },
+      { href: "/cards", label: T.nav.cards, icon: "WalletCards", permission: "cards.manage" },
     ],
   },
   {
