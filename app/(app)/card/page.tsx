@@ -73,7 +73,7 @@ export default async function MyCardPage({ searchParams }: { searchParams: Promi
                 // بصيغتهما، فتُعرض كما ستظهر هناك لا بألوان المظهر — كمعاينة البريد في CLAUDE.md §1.
                 // الاتجاه طوليّ بنسبة CR80 نفسها التي تُطبع بها البطاقة البلاستيكية (قرار ناف).
                 <div
-                  className="w-56 self-center rounded-xl p-5 flex flex-col items-center gap-3 text-center border border-border"
+                  className="w-56 self-center rounded-lg p-5 flex flex-col items-center gap-3 text-center border border-border"
                   style={{
                     aspectRatio: `${CR80.width} / ${CR80.height}`,
                     ...(category ? { background: category.bgColor, color: category.fgColor } : {}),

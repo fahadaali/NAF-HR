@@ -13,13 +13,13 @@ const A = T.dashboard.alert
 
 // ألوان القالب تعكس القيم الفاتحة لرموز naf-theme.css (v2.48.1) وتتغيّر معها:
 // INK = --foreground · MUTED = --muted-foreground · LINE = --border
-// PRIMARY = --primary (لا --mark-navy) · PAGE = --background.
+// PRIMARY = --primary (لا --mark-navy) · PAPER = --card · PAGE = --background.
 // الانحناء: 10px تحكّم و20px بطاقة كسلّم --radius-*.
 const INK = "#1b1e24"
 const MUTED = "#5f636a"
 const LINE = "#d2d4d7"
 const PRIMARY = "#222f3f"
-const PAPER = "#ffffff"
+const PAPER = "#fdfdfe"
 const PAGE = "#e4e6e9"
 
 function esc(s: string): string {

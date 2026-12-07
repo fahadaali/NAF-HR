@@ -85,7 +85,7 @@ export function letterDocument(input: {
   /* قيم حرفية عن قصد — انظر التعليق في lib/letters.ts */
   @page { size: A4; margin: 20mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #ffffff; color: #1b1e24; font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; font-size: 16px; line-height: 2; }
+  body { margin: 0; background: #fdfdfe; color: #1b1e24; font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; font-size: 16px; line-height: 2; }
   .page { max-width: 170mm; margin: 0 auto; padding-block: 12mm; }
   header { display: flex; justify-content: space-between; align-items: center; border-block-end: 1px solid #d2d4d7; padding-block-end: 6mm; margin-block-end: 10mm; }
   header img { height: 16mm; }
@@ -96,7 +96,7 @@ export function letterDocument(input: {
   footer svg { width: 26mm; height: 26mm; flex: none; }
   bdi { unicode-bidi: isolate; }
   .actions { text-align: center; margin-block: 6mm; }
-  .actions button { font: inherit; padding: 2mm 8mm; border: 1px solid #1b1e24; background: #ffffff; color: #1b1e24; border-radius: 2mm; cursor: pointer; }
+  .actions button { font: inherit; padding: 2mm 8mm; border: 1px solid #1b1e24; background: #fdfdfe; color: #1b1e24; border-radius: 10px; cursor: pointer; }
   @media print { .actions { display: none; } .page { padding: 0; } }
 </style>
 </head>

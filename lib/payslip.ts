@@ -2,7 +2,7 @@
 // وتبقى فاتحة أياً كان وضع القارئ — استثناء الطباعة في CLAUDE.md §١. القيم الحرفية هنا
 // مطابقة لقيم خطاب الموارد البشرية في lib/letters.ts، ولا تتسرّب إلى الواجهة.
 // وتعكس القيم الفاتحة لرموز naf-theme.css (v2.48.1) وتتغيّر معها: النص #1b1e24 = --foreground،
-// والثانوي #5f636a = --muted-foreground، والفواصل #d2d4d7 = --border، والصفحة #e4e6e9 = --background.
+// والثانوي #5f636a = --muted-foreground، والفواصل #d2d4d7 = --border، والورق #fdfdfe = --card، والصفحة #e4e6e9 = --background، وانحناء أزرار الشريط 10px كانحناء التحكّم.
 // المبالغ بصيغة الطباعة «12,400.00 ر.س» — §٨.
 import { escapeHtml } from "./letters"
 import { formatAmount, formatNumber } from "./format"
@@ -40,7 +40,7 @@ export function payslipDocument(i: PayslipInput): string {
   /* قيم حرفية عن قصد — انظر التعليق في lib/payslip.ts */
   @page { size: A4; margin: 20mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #ffffff; color: #1b1e24; font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; font-size: 15px; line-height: 1.9; }
+  body { margin: 0; background: #fdfdfe; color: #1b1e24; font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; font-size: 15px; line-height: 1.9; }
   .page { max-width: 170mm; margin: 0 auto; padding-block: 12mm; }
   header { display: flex; justify-content: space-between; align-items: center; border-block-end: 1px solid #d2d4d7; padding-block-end: 6mm; margin-block-end: 8mm; }
   header img { height: 16mm; }
@@ -57,7 +57,7 @@ export function payslipDocument(i: PayslipInput): string {
   .num { font-variant-numeric: tabular-nums; }
   bdi { unicode-bidi: isolate; }
   .actions { text-align: center; margin-block: 6mm; }
-  .actions button { font: inherit; padding: 2mm 8mm; border: 1px solid #1b1e24; background: #ffffff; color: #1b1e24; border-radius: 2mm; cursor: pointer; }
+  .actions button { font: inherit; padding: 2mm 8mm; border: 1px solid #1b1e24; background: #fdfdfe; color: #1b1e24; border-radius: 10px; cursor: pointer; }
   @media print { .actions { display: none; } .page { padding: 0; } }
 </style>
 </head>
