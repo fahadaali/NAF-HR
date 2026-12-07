@@ -35,8 +35,9 @@ const DialogContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
     closeLabel?: string
+    showClose?: boolean
   }
->(({ className, children, closeLabel = "إغلاق", ...props }, ref) => (
+>(({ className, children, closeLabel = "إغلاق", showClose = true, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <div className="pointer-events-none fixed inset-4 z-50 flex items-center justify-center">
@@ -53,7 +54,7 @@ const DialogContent = React.forwardRef<
         {...props}
       >
         {children}
-        <DialogPrimitive.Close
+        {showClose && <DialogPrimitive.Close
           className={cn(
             "absolute top-4 end-4 inline-flex size-8 items-center justify-center rounded-sm",
             "text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
@@ -63,7 +64,7 @@ const DialogContent = React.forwardRef<
         >
           <X className="size-5" aria-hidden="true" />
           <span className="sr-only">{closeLabel}</span>
-        </DialogPrimitive.Close>
+        </DialogPrimitive.Close>}
       </DialogPrimitive.Content>
     </div>
   </DialogPortal>
