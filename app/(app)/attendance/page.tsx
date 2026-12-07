@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { and, desc, eq, gte } from "drizzle-orm"
-import { Send, Table2 } from "lucide-react"
+import { Logs, Send, Table2 } from "lucide-react"
 
 import { Page } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
@@ -49,6 +49,7 @@ export default async function AttendancePage() {
   const officeName = new Map(offices.map((o) => [o.id, o.name]))
   const record = month.find((r) => r.date === today)
   const seeTeam = can(user.role, "team.view")
+  const manage = can(user.role, "attendance.manage")
 
   return (
     <Page width="wide">
@@ -61,6 +62,14 @@ export default async function AttendancePage() {
                 <Link href="/attendance/report">
                   <Table2 aria-hidden="true" />
                   {A.report.title}
+                </Link>
+              </Button>
+            ) : null}
+            {manage ? (
+              <Button asChild variant="outline">
+                <Link href="/attendance/log">
+                  <Logs aria-hidden="true" />
+                  {A.log.title}
                 </Link>
               </Button>
             ) : null}
