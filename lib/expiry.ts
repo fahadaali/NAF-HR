@@ -5,6 +5,7 @@ import { and, eq, isNotNull, lte } from "drizzle-orm"
 import type { DrizzleD1Database } from "drizzle-orm/d1"
 
 import * as schema from "./db/schema"
+import { formatDateKey } from "./format"
 
 type Db = DrizzleD1Database<typeof schema>
 
@@ -33,7 +34,7 @@ export interface ExpiryRow {
 export function addDaysIso(date: string, days: number): string {
   const d = new Date(`${date}T00:00:00Z`)
   d.setUTCDate(d.getUTCDate() + days)
-  return d.toISOString().slice(0, 10)
+  return formatDateKey(d)
 }
 
 export function daysUntil(today: string, date: string): number {

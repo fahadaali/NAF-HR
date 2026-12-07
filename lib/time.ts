@@ -1,5 +1,7 @@
 // المنصة تعمل بتوقيت الرياض (UTC+3 بلا توقيت صيفي)، والخادم على UTC.
 // هذه الدوال تُستعمل في الخادم وحده قبل تمرير القيمة إلى دوال naf-format.
+import { formatDateKey } from "./format"
+
 const RIYADH_OFFSET_MS = 3 * 60 * 60 * 1000
 
 /** لحظةٌ بالثواني → Date تُقرأ حقولها (getHours…) بتوقيت الرياض على خادم UTC. */
@@ -9,7 +11,7 @@ export function riyadhClock(epochSeconds: number): Date {
 
 /** تاريخ اليوم في الرياض بصيغة YYYY-MM-DD. */
 export function todayRiyadh(now: Date = new Date()): string {
-  return new Date(now.getTime() + RIYADH_OFFSET_MS).toISOString().slice(0, 10)
+  return formatDateKey(now)
 }
 
 /** دقائق منذ منتصف الليل في الرياض للحظةٍ بالثواني. */
@@ -29,7 +31,7 @@ export function eachDate(start: string, end: string): string[] {
   const d = new Date(`${start}T00:00:00Z`)
   const last = new Date(`${end}T00:00:00Z`)
   while (d <= last) {
-    out.push(d.toISOString().slice(0, 10))
+    out.push(formatDateKey(d))
     d.setUTCDate(d.getUTCDate() + 1)
   }
   return out

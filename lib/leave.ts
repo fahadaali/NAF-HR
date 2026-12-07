@@ -3,6 +3,7 @@
 // المدد نفسها لا تُكتب هنا — تأتي من جدول leave_types (مبذورة من نصوص نظام
 // العمل في migrations/0002_seed_types.sql) وتعدّلها الموارد البشرية.
 // هنا طريقة الحساب وحدها، وكل قاعدة معها سندها.
+import { formatDateKey } from "@/lib/format"
 import { eachDate } from "@/lib/time"
 
 export interface LeaveRule {
@@ -26,7 +27,7 @@ function toUtc(date: string): Date {
 }
 
 function iso(d: Date): string {
-  return d.toISOString().slice(0, 10)
+  return formatDateKey(d)
 }
 
 /** يضيف سنوات إلى تاريخ YYYY-MM-DD؛ 29 فبراير يصير 28 في السنة غير الكبيسة. */
