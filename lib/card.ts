@@ -59,9 +59,10 @@ export function saudiDigits(value: string | null): string | null {
 /**
  * ألوان البطاقة إن خلت الفئات: هي ألوان الفئة الافتراضية المبذورة في migrations/0005_cards.sql.
  * بياناتٌ تُرسل إلى Apple وGoogle وتُطبع، لا ألوان واجهة — فهي حرفية في مصدرٍ واحد تشترك فيه
- * المحفظة والطباعة فتتطابق البطاقتان.
+ * المحفظة والطباعة فتتطابق البطاقتان. وتعكس القيم الفاتحة لـ--primary و--primary-foreground
+ * (v2.49.0) لا --mark-navy: لون الهوية لا يصير لوحة (CLAUDE.md §1 و§6).
  */
-export const DEFAULT_CARD_COLORS = { bg: "#233143", fg: "#FFFFFF" } as const
+export const DEFAULT_CARD_COLORS = { bg: "#222F3F", fg: "#FFFFFF" } as const
 
 export function telHref(value: string): string {
   const d = saudiDigits(value)
