@@ -3,7 +3,7 @@ import { getCurrentUser } from "@/lib/auth/session"
 import { contactsOf } from "@/lib/contacts"
 import { toCsv } from "@/lib/csv"
 import { formatDate } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import { T } from "@/lib/terms"
 
 const F = T.card.contacts
@@ -28,7 +28,7 @@ export async function GET(request: Request) {
       c.notes,
       c.source === "manual" ? F.manual : F.scan,
       ...(all ? [owner] : []),
-      formatDate(riyadhClock(c.createdAt)),
+      formatDate(epochDate(c.createdAt)),
     ]),
   ])
   return new Response(csv, {

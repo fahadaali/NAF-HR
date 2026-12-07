@@ -176,7 +176,7 @@ export async function saveLocation(id: string | null, _: FormState, formData: Fo
     await db.insert(schema.officeLocations).values({ id: newLoc, ...values })
     await audit({ actorId: user.userId, action: "location.create", entity: "office_location", entityId: newLoc, after: values })
   }
-  revalidatePath("/attendance/locations")
+  revalidatePath("/settings/locations")
   return done(id ? T.success.saved : T.success.created)
 }
 
@@ -208,14 +208,14 @@ export async function saveShift(id: string | null, _: FormState, formData: FormD
     const newShift = newId("shf_")
     await db.insert(schema.shifts).values({ id: newShift, ...after, isDefault: any ? 0 : 1 })
     await audit({ actorId: user.userId, action: "shift.create", entity: "shift", entityId: newShift, after })
-    revalidatePath("/attendance/shifts")
+    revalidatePath("/settings/shifts")
     return done(T.success.created)
   }
   const before = await db.query.shifts.findFirst({ where: eq(schema.shifts.id, id) })
   if (!before) return fail(T.errors.notFound)
   await db.update(schema.shifts).set(after).where(eq(schema.shifts.id, id))
   await audit({ actorId: user.userId, action: "shift.update", entity: "shift", entityId: id, before, after })
-  revalidatePath("/attendance/shifts")
+  revalidatePath("/settings/shifts")
   return done(T.success.saved)
 }
 
@@ -230,4 +230,83 @@ export async function closeDayAction(_: FormState, formData: FormData): Promise<
   await audit({ actorId: user.userId, action: "attendance.close", entity: "attendance_day", entityId: date, after: counts })
   revalidatePath("/attendance/report")
   return done(A.report.closed(isolate(formatNumber(total))))
+}
+
+/* ── سجلّ الحضور: تعديل المسؤول — naf-terms.md §١٦-١٨ ── */
+
+const DAY_STATUSES = ["present", "absent", "leave", "holiday", "weekend"] as const
+
+/**
+ * تعديل سجلّ حضورٍ أو إضافته ليومٍ ناقص. id فارغ لسجلّ جديد، ومعه الموظف واليوم.
+ * السبب إلزامي، ويُعاد حساب التأخير والخروج المبكر من الدوام، ومصدر السجلّ
+ * «admin» فلا يُخلط بتسجيل الجوال. ولا يُعدَّل شهرٌ اعتُمد مسيره، كطلب التصحيح.
+ */
+export async function saveAttendanceRecord(id: string | null, _: FormState, formData: FormData): Promise<FormState> {
+  const user = await assertPermission("attendance.manage")
+  const db = getDb()
+  const before = id ? await db.query.attendanceRecords.findFirst({ where: eq(schema.attendanceRecords.id, id) }) : null
+  if (id && !before) return fail(T.errors.notFound)
+
+  const employeeId = before?.employeeId ?? str(formData, "employeeId")
+  const date = before?.date ?? str(formData, "date")
+  const inTime = str(formData, "inTime")
+  const outTime = str(formData, "outTime")
+  const statusRaw = str(formData, "status")
+  const status = (DAY_STATUSES as readonly string[]).includes(statusRaw) ? statusRaw : "present"
+  const reason = str(formData, "reason")
+
+  const errors: Record<string, string> = {}
+  if (!employeeId) errors.employeeId = T.errors.required
+  if (!isDate(date)) errors.date = T.errors.required
+  else if (date > todayRiyadh()) errors.date = A.correction.future
+  if (inTime && !TIME.test(inTime)) errors.inTime = T.errors.required
+  if (outTime && !TIME.test(outTime)) errors.outTime = T.errors.required
+  if (status === "present" && !inTime) errors.inTime = T.errors.required
+  if (TIME.test(inTime) && TIME.test(outTime) && minutesOf(outTime) <= minutesOf(inTime)) errors.outTime = A.shifts.endBeforeStart
+  if (!reason) errors.reason = T.errors.required
+  if (Object.keys(errors).length) return fail("", errors)
+  if (await payrollFrozen(date.slice(0, 7))) return fail("", { date: A.correction.payrollClosed })
+
+  const employee = await db.query.employees.findFirst({ where: eq(schema.employees.id, employeeId) })
+  if (!employee) return fail("", { employeeId: T.errors.required })
+  if (!before) {
+    const exists = await db.query.attendanceRecords.findFirst({
+      where: and(eq(schema.attendanceRecords.employeeId, employeeId), eq(schema.attendanceRecords.date, date)),
+    })
+    if (exists) return fail("", { date: A.log.exists })
+  }
+
+  const checkIn = inTime ? riyadhEpoch(date, inTime) : null
+  const checkOut = outTime ? riyadhEpoch(date, outTime) : null
+  const shift = await shiftFor(employee)
+  const counts = status === "present" && (await isWorkingDay(shift, date))
+  const { lateMinutes, earlyMinutes } = counts
+    ? lateEarly(shift, checkIn !== null ? riyadhMinutesOfDay(checkIn) : null, checkOut !== null ? riyadhMinutesOfDay(checkOut) : null)
+    : { lateMinutes: 0, earlyMinutes: 0 }
+  // الجهة التي غيّرها المسؤول يسقط عنها وسم «خارج النطاق»: أقرّها إنسان، كالتصحيح المعتمد
+  const values = {
+    checkIn,
+    checkOut,
+    lateMinutes,
+    earlyMinutes,
+    status,
+    source: "admin",
+    ...(before && before.checkIn !== checkIn ? { inOutside: 0 } : {}),
+    ...(before && before.checkOut !== checkOut ? { outOutside: 0 } : {}),
+  }
+
+  const recordId = before?.id ?? newId("att_")
+  if (before) await db.update(schema.attendanceRecords).set(values).where(eq(schema.attendanceRecords.id, recordId))
+  else await db.insert(schema.attendanceRecords).values({ id: recordId, employeeId, date, ...values })
+  await audit({
+    actorId: user.userId,
+    action: before ? "attendance.edit" : "attendance.add",
+    entity: "attendance_record",
+    entityId: recordId,
+    before: before ?? null,
+    after: { ...values, employeeId, date, reason },
+  })
+  revalidatePath("/attendance/log")
+  revalidatePath("/attendance/report")
+  return done(id ? T.success.saved : T.success.created)
 }

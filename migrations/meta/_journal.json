@@ -78,6 +78,20 @@
       "when": 1796653478598,
       "tag": "0010_card_designs",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796657578787,
+      "tag": "0011_letter_org",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796657716422,
+      "tag": "0012_auto_issue",
+      "breakpoints": true
     }
   ]
 }

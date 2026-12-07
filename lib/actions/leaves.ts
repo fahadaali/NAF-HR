@@ -180,7 +180,7 @@ export async function saveLeaveType(id: string, _: FormState, formData: FormData
   }
   await db.update(schema.leaveTypes).set(after).where(eq(schema.leaveTypes.id, id))
   await audit({ actorId: user.userId, action: "leaveType.update", entity: "leave_type", entityId: id, before, after })
-  revalidatePath("/leaves/types")
+  revalidatePath("/settings/leave-types")
   return done(T.success.saved)
 }
 
@@ -200,7 +200,7 @@ export async function addHoliday(_: FormState, formData: FormData): Promise<Form
     .returning({ date: schema.holidays.date })
   if (!inserted.length) return fail("", { date: E.duplicateHoliday })
   await audit({ actorId: user.userId, action: "holiday.add", entity: "holiday", entityId: date, after: { name } })
-  revalidatePath("/leaves/holidays")
+  revalidatePath("/settings/holidays")
   return done(T.success.created)
 }
 
@@ -211,7 +211,7 @@ export async function removeHoliday(date: string): Promise<FormState> {
   if (!before) return fail(T.errors.notFound)
   await db.delete(schema.holidays).where(eq(schema.holidays.date, date))
   await audit({ actorId: user.userId, action: "holiday.remove", entity: "holiday", entityId: date, before })
-  revalidatePath("/leaves/holidays")
+  revalidatePath("/settings/holidays")
   return done(T.success.updated)
 }
 

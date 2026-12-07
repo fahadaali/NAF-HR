@@ -199,6 +199,6 @@ export async function saveGosiSettings(_: FormState, formData: FormData): Promis
   const after: GosiRates = { cap, classes }
   await saveGosiRates(after)
   await audit({ actorId: user.userId, action: "payroll.gosi.update", entity: "settings", entityId: "payroll.gosi", before, after })
-  revalidatePath("/payroll/settings")
+  revalidatePath("/settings/payroll")
   return done(T.success.saved)
 }

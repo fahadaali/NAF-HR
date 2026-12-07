@@ -62,9 +62,18 @@ describe("قالب الخطاب", () => {
   const employee = { nameAr: "سارة", idNumber: "1000000000", titleAr: "محامية", hireDate: "2023-09-01", gender: "female" }
 
   it("يملأ المتغيّرات ويصرّف الفعل للمؤنث", () => {
-    const vars = letterVariables(employee, { addressee: null, salaryHalalas: 1_240_000 })
+    const vars = letterVariables(employee, { addressee: null, salaryHalalas: 1_240_000, company: "شركة ناف القانونية" })
     const out = renderTemplate("{{addressee}} — {{name}} {{works}} {{earns}} {{salary}} {{hireDate}}", vars)
     expect(out).toBe("إلى من يهمه الأمر — سارة تعمل وتتقاضى 12,400.00 ر.س 2023/09/01")
+  })
+
+  it("شهادة الخبرة: المنشأة وانتهاء الخدمة أو «تاريخه» — §١٦-١٧", () => {
+    const opts = { addressee: null, salaryHalalas: 0, company: "منشأة" }
+    const tpl = "{{company}} {{worked}} إلى {{endDate}}"
+    expect(renderTemplate(tpl, letterVariables(employee, opts))).toBe("منشأة عملت إلى تاريخه")
+    expect(renderTemplate(tpl, letterVariables({ ...employee, gender: "male", terminationDate: "2026-11-30" }, opts))).toBe(
+      "منشأة عمل إلى 2026/11/30",
+    )
   })
 
   it("المتغيّر المجهول يبقى ظاهراً", () => {

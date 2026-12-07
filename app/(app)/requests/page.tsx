@@ -1,9 +1,7 @@
-import Link from "next/link"
 import { desc, eq } from "drizzle-orm"
-import { Printer, Send, Settings } from "lucide-react"
+import { Printer, Send } from "lucide-react"
 
 import { Page } from "@/components/ui/app-shell"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/common/controls"
 import { Select } from "@/components/common/controls"
@@ -18,7 +16,7 @@ import { can } from "@/lib/auth/roles"
 import { requireUser } from "@/lib/auth/session"
 import { getDb, schema } from "@/lib/db"
 import { formatDate } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import { T } from "@/lib/terms"
 
 const R = T.requests
@@ -50,16 +48,6 @@ export default async function RequestsPage() {
     <Page width="wide">
       <PageHeader
         title={R.title}
-        actions={
-          manage ? (
-            <Button asChild variant="outline">
-              <Link href="/requests/types">
-                <Settings aria-hidden="true" />
-                {R.types}
-              </Link>
-            </Button>
-          ) : null
-        }
       />
       <div className="flex flex-col gap-6">
         <Card>
@@ -149,7 +137,7 @@ function RequestTable({
                     {r.details ? <div className="text-sm text-muted-foreground line-clamp-2">{r.details}</div> : null}
                   </TableCell>
                   <TableCell>
-                    <bdi>{formatDate(riyadhClock(r.createdAt))}</bdi>
+                    <bdi>{formatDate(epochDate(r.createdAt))}</bdi>
                   </TableCell>
                   <TableCell>
                     <StatusBadge status={r.status} />

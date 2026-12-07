@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { NafLogo } from "@/components/naf-logo"
 import { getDb, schema } from "@/lib/db"
 import { formatDate } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import { T } from "@/lib/terms"
 
 export const dynamic = "force-dynamic"
@@ -39,7 +39,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ ref: st
                 <Item label={V.type}>{letter.typeName}</Item>
                 <Item label={V.holder}>{letter.employeeName}</Item>
                 <Item label={T.letters.issuedAt}>
-                  <bdi>{formatDate(riyadhClock(letter.issuedAt))}</bdi>
+                  <bdi>{formatDate(epochDate(letter.issuedAt))}</bdi>
                 </Item>
               </dl>
             </>

@@ -32,7 +32,7 @@ import { daysUntil } from "@/lib/expiry"
 import { getDb, schema } from "@/lib/db"
 import { formatDate, formatDateTime, formatMonth, formatNumber, isolate } from "@/lib/format"
 import { annualBalance, leaveTypes } from "@/lib/leave-data"
-import { riyadhClock, todayRiyadh } from "@/lib/time"
+import { epochDate, todayRiyadh } from "@/lib/time"
 import { T } from "@/lib/terms"
 
 const D = T.dashboard
@@ -314,7 +314,7 @@ export default async function HomePage() {
               <ul className="flex flex-col gap-2 text-sm">
                 {events.map((e) => (
                   <li key={e.id} className="flex flex-wrap gap-x-3">
-                    <bdi className="tabular-nums text-muted-foreground">{formatDateTime(riyadhClock(e.createdAt))}</bdi>
+                    <bdi className="tabular-nums text-muted-foreground">{formatDateTime(epochDate(e.createdAt))}</bdi>
                     <span>{e.actorName ?? <bdi>{e.actorId}</bdi>}</span>
                     <bdi>{e.action}</bdi>
                   </li>

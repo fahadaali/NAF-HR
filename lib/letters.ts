@@ -8,6 +8,7 @@ export interface LetterEmployee {
   titleAr: string | null
   hireDate: string | null
   gender: string | null
+  terminationDate?: string | null
 }
 
 /** المتغيّرات المتاحة في القوالب — تُعرض في شاشة أنواع الطلبات. */
@@ -21,6 +22,9 @@ export const LETTER_VARIABLES = [
   "works",
   "earns",
   "request",
+  "company",
+  "endDate",
+  "worked",
 ] as const
 
 /**
@@ -29,7 +33,7 @@ export const LETTER_VARIABLES = [
  */
 export function letterVariables(
   employee: LetterEmployee,
-  opts: { addressee: string | null; salaryHalalas: number },
+  opts: { addressee: string | null; salaryHalalas: number; company: string },
 ): Record<string, string> {
   const female = employee.gender === "female"
   return {
@@ -42,6 +46,10 @@ export function letterVariables(
     works: female ? "تعمل" : "يعمل",
     earns: female ? "وتتقاضى" : "ويتقاضى",
     request: female ? "طلبها" : "طلبه",
+    company: opts.company,
+    // شهادة الخبرة: تاريخ انتهاء الخدمة، أو «تاريخه» لمن على رأس العمل (§١٦-١٧)
+    endDate: employee.terminationDate ? formatDate(employee.terminationDate) : T.letters.untilNow,
+    worked: female ? "عملت" : "عمل",
   }
 }
 
@@ -70,11 +78,16 @@ export function letterDocument(input: {
   verifyUrl: string
   qrSvg: string
   logoUrl: string
+  /** بيانات المنشأة وقت الإصدار، من orgFooter. الفارغ لا يُطبع. */
+  orgLines?: { label?: string; value: string }[]
 }): string {
   const paragraphs = input.body
     .split(/\n{2,}/)
     .map((p) => `<p>${escapeHtml(p).replace(/\n/g, "<br>")}</p>`)
     .join("\n")
+  const orgLines = (input.orgLines ?? [])
+    .map((l) => `<span>${l.label ? `${escapeHtml(l.label)} ` : ""}<bdi>${escapeHtml(l.value)}</bdi></span>`)
+    .join(" · ")
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -94,6 +107,7 @@ export function letterDocument(input: {
   p { margin-block: 0 4mm; text-align: justify; }
   footer { display: flex; gap: 6mm; align-items: center; margin-block-start: 16mm; padding-block-start: 6mm; border-block-start: 1px solid #d2d4d7; font-size: 12px; color: #5f636a; }
   footer svg { width: 26mm; height: 26mm; flex: none; }
+  .org { margin-block-start: 2mm; font-size: 11px; color: #5f636a; text-align: center; }
   bdi { unicode-bidi: isolate; }
   .actions { text-align: center; margin-block: 6mm; }
   .actions button { font: inherit; padding: 2mm 8mm; border: 1px solid #1b1e24; background: #fdfdfe; color: #1b1e24; border-radius: 10px; cursor: pointer; }
@@ -116,6 +130,7 @@ export function letterDocument(input: {
     ${input.qrSvg}
     <div>${escapeHtml(T.letters.verifyHint)}<br><bdi>${escapeHtml(input.verifyUrl)}</bdi></div>
   </footer>
+  ${orgLines ? `<div class="org">${orgLines}</div>` : ""}
 </div>
 </body>
 </html>`

@@ -6,6 +6,7 @@ import type { DrizzleD1Database } from "drizzle-orm/d1"
 
 import * as schema from "./db/schema"
 import { formatDateKey } from "./format"
+import { DEFAULT_EXPIRY_SETTINGS } from "./notify-settings"
 
 type Db = DrizzleD1Database<typeof schema>
 
@@ -13,11 +14,11 @@ type Db = DrizzleD1Database<typeof schema>
 export const EXPIRY_WINDOW = 60
 
 /**
- * مراحل التنبيه بالبريد بالأيام قبل الانتهاء (قرار ناف): 60 ثم 30 ثم 7 ثم يوم
- * الانتهاء. لا مادة نظامية تحدّدها، وتُعدَّل هنا.
+ * مراحل التنبيه بالبريد بالأيام قبل الانتهاء. صارت إعداداً في «الإعدادات ← الإشعارات»
+ * (naf-terms.md §١٦-١٦)؛ هذه المبذورة، تُستعمل ما لم يُحفظ غيرها.
  */
-export const EXPIRY_STAGES = [60, 30, 7, 0] as const
-export type ExpiryStage = (typeof EXPIRY_STAGES)[number]
+export const EXPIRY_STAGES: readonly number[] = DEFAULT_EXPIRY_SETTINGS.stages
+export type ExpiryStage = number
 
 export type ExpiryKind = "id" | "passport" | "contract" | "document"
 
@@ -46,10 +47,11 @@ export function daysUntil(today: string, date: string): number {
  * إن بقي أكثر من أوسعها. المنتهية مرحلتها 0. وإن فات الـcron أياماً فالمرحلة
  * المستحقة تُرسل في أول تشغيل بعدها، ولا تُرسل المراحل الأوسع التي تجاوزتها.
  */
-export function stageOf(today: string, date: string): ExpiryStage | null {
+export function stageOf(today: string, date: string, stages: readonly number[] = EXPIRY_STAGES): ExpiryStage | null {
   const left = daysUntil(today, date)
   let stage: ExpiryStage | null = null
-  for (const s of EXPIRY_STAGES) if (left <= s) stage = s
+  // من الأوسع إلى الأضيق، فيبقى آخر ما طابق أضيقها
+  for (const s of [...stages].sort((a, b) => b - a)) if (left <= s) stage = s
   return stage
 }
 
