@@ -17,7 +17,10 @@ export async function GET() {
   return new Response(new Uint8Array(built.bytes), {
     headers: {
       "content-type": "application/vnd.apple.pkpass",
-      "content-disposition": `attachment; filename="${d.card.slug}.pkpass"`,
+      // inline لا attachment: Safari وحده يفتح ‎.pkpass «مرفقاً» في Wallet. أمّا التطبيق المثبّت على
+      // الشاشة الرئيسية ومتصفّحات التطبيقات فتعامل المرفق تنزيلاً إلى «الملفات». والعرض المباشر
+      // بنوع application/vnd.apple.pkpass يُظهر ورقة «إضافة» في كل سياقات WebKit.
+      "content-disposition": `inline; filename="${d.card.slug}.pkpass"`,
       "cache-control": "no-store",
     },
   })
