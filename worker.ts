@@ -28,7 +28,8 @@ import type { WalletJob } from "./lib/wallet/queue"
 // @ts-ignore: يُولَّد عند `opennextjs-cloudflare build`
 import { default as nextHandler } from "./.open-next/worker.js"
 
-export const USER_HEADER = "x-naf-user"
+// تقرؤها lib/auth/session.ts بالاسم نفسه. لا تُصدَّر: الوحدة الرئيسية في Workers لا تصدّر إلا المعالِجات
+const USER_HEADER = "x-naf-user"
 
 /** يطابق triggers.crons في wrangler.jsonc. */
 const EXPIRY_CRON = "7 5 * * *"
