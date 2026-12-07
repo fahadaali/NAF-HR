@@ -78,7 +78,7 @@ function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
       <p className="text-xs opacity-80">{label}</p>
-      <p className="text-sm font-medium">{value}</p>
+      <p className="text-lg">{value}</p>
     </div>
   )
 }
@@ -92,32 +92,45 @@ function QrTile({ svg }: { svg: string }) {
  * معاينة بطاقة Apple Wallet بتخطيطها: الشعار، ثم الشريط والاسم فوقه (أو الاسم كبيراً بلا شريط)،
  * ثم المسمى والقسم، ثم QR. الألوان والصور بيانات الفئة — حالة CLAUDE.md §1 المسجّلة.
  */
+/**
+ * اتجاه بطاقة Apple كما سترسمها المحفظة: يتبع لغة الجهاز لا لغة المنصة، فجهازٌ بالإنجليزية
+ * يضع الشعار والاسم يساراً (naf-terms.md §١٦-٧). المعاينة لا تُرسم إلا في المتصفح حين تُفتح النافذة.
+ */
+function walletDir(): "rtl" | "ltr" {
+  if (typeof navigator === "undefined") return "rtl"
+  return navigator.language.toLowerCase().startsWith("ar") ? "rtl" : "ltr"
+}
+
 function ApplePreview({ c }: { c: WalletCardPreview }) {
   return (
-    <div className="flex flex-col gap-4 overflow-hidden rounded-lg pb-4" style={{ backgroundColor: c.bg, color: c.fg }}>
+    <div dir={walletDir()} className="flex flex-col gap-4 overflow-hidden rounded-lg pb-6 text-start" style={{ backgroundColor: c.bg, color: c.fg }}>
       <div className="flex items-center gap-2 px-4 pt-4">
         {/* eslint-disable-next-line @next/next/no-img-element -- علامة البطاقة نفسها */}
         <img src={c.mark} alt="" className="h-8 w-auto" />
-        <p className="min-w-0 flex-1 truncate text-sm font-semibold">{T.card.org}</p>
+        <p className="min-w-0 flex-1 truncate text-base font-medium">{T.card.org}</p>
       </div>
       {c.image ? (
         <div className="relative">
           {/* eslint-disable-next-line @next/next/no-img-element -- شريط الفئة */}
           <img src={c.image} alt="" className="aspect-1125/432 w-full object-cover" />
-          <p className="absolute bottom-3 start-4 text-2xl font-semibold">{c.name}</p>
+          <p className="absolute bottom-3 start-4 text-3xl">{c.name}</p>
         </div>
       ) : (
-        <div className="flex items-start gap-4 px-4">
-          <p className="min-w-0 flex-1 text-2xl font-semibold">{c.name}</p>
-          {/* eslint-disable-next-line @next/next/no-img-element -- صورة الموظف */}
-          {c.photo && <img src={c.photo} alt="" className="size-20 shrink-0 rounded-sm object-cover" />}
+        <div className="flex items-start gap-4 px-4 pt-2">
+          <p className="min-w-0 flex-1 text-3xl">{c.name}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element -- صورة الموظف، مربّعة بلا انحناء كما ترسمها Apple */}
+          {c.photo && <img src={c.photo} alt="" className="size-20 shrink-0 object-cover" />}
         </div>
       )}
-      <div className="grid grid-cols-2 gap-4 px-4">
+      <div className="mt-4 grid grid-cols-2 gap-4 px-4">
         {c.title && <Field label={W.jobTitle} value={c.title} />}
         {c.department && <Field label={W.department} value={c.department} />}
       </div>
-      {c.qr && <QrTile svg={c.qr} />}
+      {c.qr && (
+        <div className="mt-8 flex justify-center">
+          <QrTile svg={c.qr} />
+        </div>
+      )}
     </div>
   )
 }

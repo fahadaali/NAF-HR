@@ -11,7 +11,7 @@ import { formatPhone } from "@/lib/format"
 import type { PublicCard } from "@/lib/card"
 import { T } from "@/lib/terms"
 import { isDark, luminance } from "@/lib/color"
-import { CR80 } from "@/lib/print-card-size"
+import { CR80, FONT_RANGES } from "@/lib/print-card-size"
 export { CR80 }
 
 export { luminance }
@@ -94,8 +94,8 @@ export function printCardsDocument(input: { cards: PrintCardInput[]; sides: Prin
 
   const font = (w: number, s: string, range: string) =>
     `@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: ${w}; src: url("${input.origin}/fonts/ibm-plex-sans-arabic-${s}-${w}-normal.woff2") format("woff2"); unicode-range: ${range}; }`
-  const AR = "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC"
-  const LAT = "U+0000-00FF, U+2010-205F, U+20AC"
+  const AR = FONT_RANGES.arabic
+  const LAT = FONT_RANGES.latin
 
   return `<!doctype html>
 <html lang="ar" dir="rtl">

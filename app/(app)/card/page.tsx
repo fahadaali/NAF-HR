@@ -1,5 +1,5 @@
 import { headers } from "next/headers"
-import { Download, Info, Printer, TriangleAlert } from "lucide-react"
+import { Download, Info, TriangleAlert } from "lucide-react"
 
 import { Page } from "@/components/ui/app-shell"
 import { Alert } from "@/components/ui/alert"
@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/common/page-header"
 import { NafLogo } from "@/components/naf-logo"
 import { WalletAdd, type WalletCardPreview } from "@/components/card/wallet-add"
 import { CardShare } from "@/components/card/card-share"
+import { CardActions } from "@/components/card/card-actions"
 import { CardStats } from "@/components/card/stats"
 import { ContactsTable } from "@/components/card/contacts-table"
 import { Scanner } from "@/components/card/scanner"
@@ -133,29 +134,37 @@ export default async function MyCardPage({ searchParams }: { searchParams: Promi
                   </div>
                 </div>
               )}
-              {/* البطاقة المعطّلة لا رابط عاماً لها: لا QR ولا مشاركة ولا vCard تقود إلى صفحة غير موجودة */}
-              {card && url && live && <CardShare url={url} svg={qrSvg(url, C.qr)} fileName={card.slug} />}
-              {card && (
-                <div className="flex flex-wrap justify-center gap-2">
-                  {live ? (
-                    <a href={`/c/${card.slug}/vcard`} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}>
-                      <Download aria-hidden="true" />
-                      {C.downloadVcard}
-                    </a>
-                  ) : null}
-                  {employee.cardActive ? (
-                    <>
-                      <a href="/print/cards?sides=2" target="_blank" rel="noopener" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}>
-                        <Printer aria-hidden="true" />
-                        {`${C.print.preview}: ${C.print.two}`}
-                      </a>
-                      <a href="/print/cards?sides=1" target="_blank" rel="noopener" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}>
-                        <Printer aria-hidden="true" />
-                        {`${C.print.preview}: ${C.print.one}`}
-                      </a>
-                    </>
-                  ) : null}
-                </div>
+              {/* البطاقة المعطّلة لا رابط عاماً لها: لا QR ولا مشاركة ولا vCard تقود إلى صفحة غير موجودة.
+                  الإجراءات تحت المعاينة مباشرةً، والستّة الباقية في «المزيد» — naf-terms.md §١٦. */}
+              {card && url && live && (
+                <>
+                  <CardActions
+                    url={url}
+                    svg={qrSvg(url, C.qr)}
+                    slug={card.slug}
+                    image={{
+                      name: card.nameAr,
+                      title: card.titleAr ?? null,
+                      department: card.departmentAr ?? null,
+                      contacts: [card.workPhone, card.mobile].filter((p): p is string => Boolean(p)).map(formatPhone).concat(card.email),
+                      bg: walletBg,
+                      fg: category?.fgColor ?? DEFAULT_CARD_COLORS.fg,
+                      logo: category?.printDesignKey && !category.printDesignLogo ? null : `/api/public/wallet/${isDark(walletBg) ? "logo-light" : "logo-dark"}@3x.png`,
+                      photo: card.hasPhoto ? `/c/${card.slug}/photo` : null,
+                      design: category?.printDesignKey ? designUrl("", category.id, "print", category.printDesignKey) : null,
+                      qr: qrSvg(url, C.qr),
+                      fileName: card.slug,
+                    }}
+                    wallets={
+                      <>
+                        {/* الشارتان الرسميتان كما وردتا من Apple وGoogle، بلا تعديل — naf-terms.md §١٦-٧ */}
+                        {wallet.apple && applePreview && <WalletAdd kind="apple" preview={applePreview} />}
+                        {wallet.google && googlePreview && <WalletAdd kind="google" preview={googlePreview} />}
+                      </>
+                    }
+                  />
+                  <CardShare url={url} svg={qrSvg(url, C.qr)} />
+                </>
               )}
             </CardContent>
           </Card>
@@ -197,23 +206,6 @@ export default async function MyCardPage({ searchParams }: { searchParams: Promi
             </CardContent>
           </Card>
         </div>
-
-        {card && employee.cardActive ? (
-          <Card>
-            <CardHeader>
-              <CardTitle>{C.wallet.title}</CardTitle>
-              <CardDescription>{wallet.apple || wallet.google ? C.wallet.hint : C.wallet.notConfigured}</CardDescription>
-            </CardHeader>
-            {(wallet.apple || wallet.google) && (
-              <CardContent className="flex flex-wrap gap-4">
-                {/* الشارتان الرسميتان كما وردتا من Apple وGoogle، بلا تعديل — naf-terms.md §١٦-٧.
-                    الاسم المقروء نصُّ الشارة نفسه. */}
-                {wallet.apple && applePreview && <WalletAdd kind="apple" preview={applePreview} />}
-                {wallet.google && googlePreview && <WalletAdd kind="google" preview={googlePreview} />}
-              </CardContent>
-            )}
-          </Card>
-        ) : null}
 
         <Card>
           <CardHeader>
