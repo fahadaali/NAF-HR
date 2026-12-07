@@ -1,62 +1,57 @@
 import { can, type Permission, type Role } from "@/lib/auth/roles"
+import type { PanelGroupKey } from "@/components/ui/section-panel"
 import { T } from "@/lib/terms"
 
 export interface NavItem {
   href: string
   label: string
+  /** اسم أيقونة Lucide — تُحلّ في nav-icons.ts. كلها مسجّلة بمعانيها في naf-icons.md. */
   icon: string
   permission: Permission
 }
 
-export interface NavGroup {
-  label: string | null
-  items: NavItem[]
+export interface NavModel {
+  /** أوّل التنقّل، خارج المجموعات. */
+  home: NavItem
+  /** المجموعات المسجّلة لـnaf-hr في naf-terms.md «مجموعات التنقّل»؛ الفارغة لا تظهر. */
+  groups: Partial<Record<PanelGroupKey, NavItem[]>>
+  /** رابط «الإعدادات» في آخر الشريط — لمن يملكها وحده (naf-terms.md §٢). */
+  settings: NavItem | null
 }
 
-// أسماء أيقونات Lucide — تُحلّ في nav-icons.ts. كلها مسجّلة بمعانيها في naf-icons.md،
-// ومنها أقسام naf-hr الثمانية.
-const GROUPS: NavGroup[] = [
-  {
-    label: null, // الرئيسية خارج المجموعات
-    items: [{ href: "/", label: T.nav.home, icon: "House", permission: "self" }],
-  },
-  {
-    label: T.navGroups.self,
-    items: [
-      { href: "/leaves", label: T.nav.leaves, icon: "TreePalm", permission: "self" },
-      { href: "/attendance", label: T.nav.attendance, icon: "Fingerprint", permission: "self" },
-      { href: "/requests", label: T.nav.requests, icon: "ClipboardPen", permission: "self" },
-      { href: "/payslips", label: T.nav.payslips, icon: "BanknoteArrowDown", permission: "self" },
-      { href: "/card", label: T.nav.myCard, icon: "Contact", permission: "self" },
-    ],
-  },
-  {
-    label: T.navGroups.people,
-    items: [
-      { href: "/approvals", label: T.nav.approvals, icon: "ListChecks", permission: "team.approve" },
-      { href: "/employees", label: T.nav.employees, icon: "Users", permission: "team.view" }, // المدير يرى فريقه المباشر
-      { href: "/departments", label: T.nav.departments, icon: "FolderTree", permission: "employees.manage" },
-    ],
-  },
-  {
-    label: T.navGroups.operations,
-    items: [
-      { href: "/payroll", label: T.nav.payroll, icon: "Coins", permission: "payroll.manage" },
-      { href: "/cards", label: T.nav.cards, icon: "WalletCards", permission: "cards.manage" },
-    ],
-  },
-  {
-    label: T.navGroups.system,
-    items: [
-      { href: "/settings", label: T.nav.settings, icon: "Settings", permission: "settings.manage" },
-      { href: "/audit", label: T.nav.auditLog, icon: "ShieldCheck", permission: "audit.view" },
-    ],
-  },
-]
+const HOME: NavItem = { href: "/", label: T.nav.home, icon: "House", permission: "self" }
 
-/** المجموعة الفارغة لا تظهر — naf-terms.md §٢. */
-export function navFor(role: Role): NavGroup[] {
-  return GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => can(role, i.permission)) })).filter(
-    (g) => g.items.length > 0,
-  )
+const SETTINGS: NavItem = { href: "/settings", label: T.nav.settings, icon: "Settings", permission: "settings.manage" }
+
+const GROUPS: Partial<Record<PanelGroupKey, NavItem[]>> = {
+  self: [
+    { href: "/leaves", label: T.nav.leaves, icon: "TreePalm", permission: "self" },
+    { href: "/attendance", label: T.nav.attendance, icon: "Fingerprint", permission: "self" },
+    { href: "/requests", label: T.nav.requests, icon: "ClipboardPen", permission: "self" },
+    { href: "/payslips", label: T.nav.payslips, icon: "BanknoteArrowDown", permission: "self" },
+    { href: "/card", label: T.nav.myCard, icon: "Contact", permission: "self" },
+  ],
+  people: [
+    { href: "/approvals", label: T.nav.approvals, icon: "ListChecks", permission: "team.approve" },
+    { href: "/employees", label: T.nav.employees, icon: "Users", permission: "team.view" }, // المدير يرى فريقه المباشر
+    { href: "/departments", label: T.nav.departments, icon: "FolderTree", permission: "employees.manage" },
+  ],
+  operations: [
+    { href: "/payroll", label: T.nav.payroll, icon: "Coins", permission: "payroll.manage" },
+    { href: "/cards", label: T.nav.cards, icon: "WalletCards", permission: "cards.manage" },
+  ],
+  system: [
+    SETTINGS,
+    { href: "/audit", label: T.nav.auditLog, icon: "ShieldCheck", permission: "audit.view" },
+  ],
+}
+
+/** ما يراه الدور. المجموعة الفارغة تسقط مع آخر عنصر فيها — naf-terms.md §٢. */
+export function navFor(role: Role): NavModel {
+  const groups: NavModel["groups"] = {}
+  for (const [key, items] of Object.entries(GROUPS) as [PanelGroupKey, NavItem[]][]) {
+    const visible = items.filter((i) => can(role, i.permission))
+    if (visible.length > 0) groups[key] = visible
+  }
+  return { home: HOME, groups, settings: can(role, SETTINGS.permission) ? SETTINGS : null }
 }

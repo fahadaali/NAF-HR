@@ -10,23 +10,27 @@ import {
   AppHeader,
   AppMain,
   AppShell,
+  Breadcrumbs,
   HeaderEnd,
   HeaderStart,
   MenuButton,
-  PlatformsLink,
+  PanelToggle,
+  Rail,
+  RailItem,
   ShellBackdrop,
-  Sidebar,
-  SidebarHeader,
-  SidebarNav,
-  navLinkClassName,
-  useShell,
+  type RailPlatform,
 } from "@/components/ui/app-shell"
-import type { AppearancePrefs } from "@/lib/appearance"
-import { useAccountAppearance } from "./use-account-appearance"
+import { SectionPanel, type PanelGroupKey, type PanelItem } from "@/components/ui/section-panel"
 import { NafLogo } from "@/components/naf-logo"
-import { iconFor } from "./nav-icons"
+import type { AppearancePrefs } from "@/lib/appearance"
 import { T } from "@/lib/terms"
-import type { NavGroup } from "./nav"
+import { iconFor } from "./nav-icons"
+import type { NavItem, NavModel } from "./nav"
+import { useAccountAppearance } from "./use-account-appearance"
+
+// الهيكل بطبقاته الثلاث، مركّباً من السجلّ لا مبنيّاً هنا (CLAUDE.md §4):
+// Rail ثم SectionPanel ثم AppHeader مع AccountMenu. الترتيب والمقاسات في
+// المكوّنات؛ المنصة تمرّر اسمها وأقسامها ومنصات القارئ وحدها.
 
 export interface ShellUser {
   profileHref: string
@@ -41,34 +45,14 @@ function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
 }
 
-function SidebarLinks({ groups }: { groups: NavGroup[] }) {
-  const pathname = usePathname()
-  const { setOpen } = useShell()
-  return (
-    <SidebarNav>
-      {groups.map((group, gi) => (
-        <div key={group.label ?? gi}>
-          {group.label ? <div className="naf-nav-section">{group.label}</div> : null}
-          {group.items.map((item) => {
-            const Icon = iconFor(item.icon)
-            const active = isActive(pathname, item.href)
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={navLinkClassName(active)}
-                aria-current={active ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                <Icon size={20} aria-hidden="true" />
-                <span>{item.label}</span>
-              </Link>
-            )
-          })}
-        </div>
-      ))}
-    </SidebarNav>
-  )
+function toPanelItem(item: NavItem, pathname: string): PanelItem {
+  return {
+    key: item.href,
+    label: item.label,
+    icon: iconFor(item.icon),
+    href: item.href,
+    active: isActive(pathname, item.href),
+  }
 }
 
 async function logout() {
@@ -80,41 +64,79 @@ async function logout() {
 
 export function PlatformShell({
   user,
-  groups,
+  nav,
+  platformId,
   platformsHref,
+  platforms,
+  defaultCollapsed,
   children,
 }: {
   user: ShellUser
-  groups: NavGroup[]
+  nav: NavModel
+  platformId: string
   platformsHref: string
+  /** من naf-id عبر /api/rail؛ فارغةً يُرسم الشريط بأوّله وآخره (docs/naf-rail.md). */
+  platforms: RailPlatform[]
+  defaultCollapsed?: boolean
   children: React.ReactNode
 }) {
+  const pathname = usePathname()
   const { theme, setTheme } = useAccountAppearance(user.appearance)
+
+  const home = toPanelItem(nav.home, pathname)
+  const groups: Partial<Record<PanelGroupKey, PanelItem[]>> = {}
+  for (const [key, items] of Object.entries(nav.groups) as [PanelGroupKey, NavItem[]][]) {
+    groups[key] = items.map((i) => toPanelItem(i, pathname))
+  }
+
+  // مسار التنقّل: اسم المنصة ثم القسم المفتوح.
+  const current = [home, ...Object.values(groups).flat()].find((i) => i?.active)
+  const crumbs = [{ label: T.platformName, href: "/" }, ...(current && current !== home ? [{ label: current.label }] : [])]
+
+  const SettingsIcon = nav.settings ? iconFor(nav.settings.icon) : null
+
   return (
-    <AppShell>
-      <Sidebar>
-        <SidebarHeader>
-          <NafLogo variant="mark" />
-          <div>
-            <div className="naf-sidebar-brand-name">{T.platformName}</div>
-          </div>
-        </SidebarHeader>
-        <SidebarLinks groups={groups} />
-      </Sidebar>
-      <ShellBackdrop />
+    <AppShell defaultCollapsed={defaultCollapsed}>
+      <Rail
+        homeHref={platformsHref}
+        platforms={platforms}
+        currentId={platformId}
+        mark={<NafLogo variant="mark" onSurface="deep" className="h-8" />}
+      >
+        {nav.settings && SettingsIcon ? (
+          <RailItem
+            href={nav.settings.href}
+            label={nav.settings.label}
+            icon={<SettingsIcon size={24} aria-hidden="true" />}
+          />
+        ) : null}
+      </Rail>
+
+      <SectionPanel
+        title={T.platformName}
+        home={home}
+        groups={groups}
+        renderLink={(item, props) => (
+          <Link href={item.href!} className={props.className} aria-current={props["aria-current"]}>
+            {props.children}
+          </Link>
+        )}
+      />
+
       <AppMain>
         <AppHeader>
           <HeaderStart>
             <MenuButton />
+            <PanelToggle />
+            <Breadcrumbs items={crumbs} />
           </HeaderStart>
           <HeaderEnd>
-            <PlatformsLink href={platformsHref} />
             <AccountMenu
               name={user.name}
               email={user.email}
               role={user.roleLabel}
-              items={[{ label: T.nav.profile, href: user.profileHref }]}
               avatarUrl={user.avatarUrl}
+              items={[{ label: T.nav.profile, href: user.profileHref }]}
               theme={theme}
               onThemeChange={setTheme}
               onLogout={logout}
@@ -123,7 +145,8 @@ export function PlatformShell({
         </AppHeader>
         <AppContent>{children}</AppContent>
       </AppMain>
+
+      <ShellBackdrop />
     </AppShell>
   )
 }
-
