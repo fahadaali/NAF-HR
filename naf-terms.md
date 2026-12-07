@@ -6309,11 +6309,11 @@
 | `attendance.month` | سجلّ الشهر | P |  |
 | `attendance.monthEmpty` | لا سجلات هذا الشهر بعد. سجّل حضورك اليوم لتبدأ. | R-نمط | §٤ |
 | `attendance.date` | التاريخ | R-نمط |  |
-| `attendance.status.present` | حاضر | P |  |
-| `attendance.status.absent` | غائب | P |  |
-| `attendance.status.leave` | إجازة | P |  |
-| `attendance.status.holiday` | عطلة رسمية | P |  |
-| `attendance.status.weekend` | راحة أسبوعية | P |  |
+| `attendance.status.present` | حاضر | R | `CircleCheck` · `success` — naf-icons.md «حالات الموارد البشرية» |
+| `attendance.status.absent` | غائب | R | `UserRoundX` · `destructive` |
+| `attendance.status.leave` | إجازة | R | `TreePalm` · `info` |
+| `attendance.status.holiday` | عطلة رسمية | R | `CalendarOff` · `muted-foreground` |
+| `attendance.status.weekend` | راحة أسبوعية | R | `CalendarOff` · `muted-foreground` |
 | `attendance.correction.title` | طلب تصحيح | P |  |
 | `attendance.correction.subject` | تصحيح حضور | P |  |
 | `attendance.correction.kind` | ما يُصحَّح | P |  |
@@ -6364,8 +6364,8 @@
 
 **بندان يحتاجان قراراً:**
 
-1. **حالات يوم الحضور الخمس** (حاضر، غائب، إجازة، عطلة رسمية، راحة أسبوعية) حالاتٌ تُعرض للمستخدم، فتلزمها — بحكم «لا حالة غير موثّقة» — ألوانٌ وأيقونات مسجّلة. المقترح في ٤-٢.
-2. **وسم «خارج النطاق»** حالةٌ ثانوية على السجلّ لا حالةُ يوم: التسجيل مقبول ومعلَّم (قرار ناف). لونه `warning` مع أيقونة `MapPinOff`.
+1. **حالات يوم الحضور الخمس** (حاضر، غائب، إجازة، عطلة رسمية، راحة أسبوعية) — **حُسمت**: ألوانها وأيقوناتها في `naf-icons.md` تحت «حالات الموارد البشرية — خاصة بناف».
+2. **وسم «خارج النطاق»** حالةٌ ثانوية على السجلّ لا حالةُ يوم: التسجيل مقبول ومعلَّم (قرار ناف). لونه `warning` مع أيقونة `MapPinOff` — **حُسم** وسُجّل في الجدول نفسه.
 
 ### ١٦-٤ الرواتب
 
@@ -6403,7 +6403,7 @@
 | `payroll.warnings.noGosiClass` | لم تُحدَّد فئة التأمينات | P |  |
 | `payroll.warnings.noIban` | لا آيبان في الملف | P |  |
 | `payroll.warnings.negative` | الصافي بالسالب | P |  |
-| `payroll.status.closed` | مقفل | P |  |
+| `payroll.status.closed` | مقفل | R | `Lock` · `muted-foreground` |
 | `payroll.submit` | إرسال للمراجعة | P |  |
 | `payroll.submitted` | تم الإرسال للمراجعة | R-نمط |  |
 | `payroll.close` | إقفال المسير | P |  |
@@ -6448,7 +6448,7 @@
 
 **بنود تحتاج قراراً:**
 
-1. **حالات المسير الأربع** (مسودة، قيد المراجعة، معتمد، مقفل): الثلاث الأولى مسجّلة، و«مقفل» مقترحة من المرحلة ٤–٥ بأيقونة `Lock`.
+1. **حالات المسير الأربع** (مسودة، قيد المراجعة، معتمد، مقفل): الثلاث الأولى مسجّلة، و«مقفل» **حُسمت** بأيقونة `Lock` ولون `muted-foreground`.
 2. **«فئة التأمينات» حقلٌ جديد في ملف الموظف** يحلّ محلّ خانة «مشمول بالتأمينات الاجتماعية». العمود القديم باقٍ ويُشتقّ من الفئة، فلا مصدران للحقيقة.
 3. **«القيمة المقترحة» للخصومات**: الشاشة تقدّم خصم الغياب والتأخير والإجازة بدون أجر اقتراحاً يراجعه الموظف المختص (قرار ناف)، والتعديل اليدوي موسوم «معدّل يدوياً».
 
@@ -6595,7 +6595,7 @@
 | `card.wallet.notify.send` / `sent` | إرسال الإشعار / تم الإرسال إلى ‹العدد› بطاقة | R-نمط |
 | `card.wallet.notify.none` / `tooLong` | لا بطاقات نشطة لهذا الاختيار. / الإشعار حتى 150 حرفاً. | P |
 | `card.wallet.notify.history` / `recipients` / `empty` | الإشعارات السابقة / المستلمون / لم يُرسل إشعار بعد. اكتب الأول أعلاه. | P |
-| `card.wallet.status.*` | حال الربط · مهيّأة · غير مهيّأة · تُضاف الشهادات والمفاتيح أسراراً في Cloudflare، لا في الكود. | P |
+| `card.wallet.status.*` | حال الربط · مضبوطة · غير مضبوطة · تُضاف الشهادات والمفاتيح أسراراً في Cloudflare، لا في الكود. | P |
 
 ### ١٦-٨ لوحة التحكم حسب الدور
 
@@ -6653,8 +6653,8 @@
 
 | المفتاح | النص | الوسم |
 |---|---|---|
-| `status.cancelled` | ملغى | P — أيقونة Ban مقترحة |
-| `status.terminated` | منتهية خدمته | P |
+| `status.cancelled` | ملغى | R — `CircleOff` · `muted-foreground`، لا `Ban` (naf-icons.md) |
+| `status.terminated` | منتهية خدمته | R — `UserRoundMinus` · `muted-foreground` |
 | `members.noEmployee` | لا سجلّ موظف بهذا البريد | P |
 | `members.colLastSeen` | آخر دخول | P |
 | `auditCols.time` | الوقت | P |
@@ -6717,6 +6717,7 @@
 | `card.admin.categoriesHint` | حتى \u20685\u2069 فئات. ألوانها تُرسل إلى \u2068Apple\u2069 و\u2068Google Wallet\u2069 كما هي. | P — العزل كما يفعل isolate() |
 | `card.admin.colorHint` | بصيغة \u2068#RRGGBB\u2069 | P |
 | `card.admin.badColor` | اكتب اللون بصيغة \u2068#RRGGBB\u2069. | P |
+| `card.admin.lowContrast` | تباين لون النص مع لون الخلفية أقلّ من الحدّ المقبول. اختر لوناً أفتح أو أغمق. | R-نمط — «رفض لونٍ ضعيف التباين»، الحالة الثالثة في CLAUDE.md §1 |
 | `card.admin.maxCategories` | بلغت الفئات حدّها: \u20685\u2069. | P |
 | `dashboard.mine.noAnnual` | لم يُضبط نوع الإجازة السنوية بعد. تضبطه الموارد البشرية من الإعدادات. | P |
 | `dashboard.hr.expiring` | وثائق تنتهي خلال \u206860\u2069 يوماً | P — العزل كما يفعل isolate() |

@@ -1,5 +1,5 @@
 import { asc, desc } from "drizzle-orm"
-import { CircleCheck, CircleSlash, Download, Printer } from "lucide-react"
+import { CircleCheck, CircleSlash, Download, Printer, ShieldAlert, ShieldCheck } from "lucide-react"
 
 import { Page } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
@@ -126,9 +126,9 @@ export default async function CardsAdminPage({ searchParams }: { searchParams: P
                   <dt className="text-sm font-medium">{WS[k]}</dt>
                   <dd>
                     {ok ? (
-                      <Badge variant="success" className="gap-1"><CircleCheck aria-hidden="true" size={14} />{WS.ready}</Badge>
+                      <Badge variant="success" className="gap-1"><ShieldCheck aria-hidden="true" size={14} />{WS.ready}</Badge>
                     ) : (
-                      <Badge variant="default" className="gap-1"><CircleSlash aria-hidden="true" size={14} />{WS.missing}</Badge>
+                      <Badge variant="destructive" className="gap-1"><ShieldAlert aria-hidden="true" size={14} />{WS.missing}</Badge>
                     )}
                   </dd>
                 </div>

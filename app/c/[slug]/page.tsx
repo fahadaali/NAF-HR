@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { notFound } from "next/navigation"
-import { Download, Mail, Phone, Send } from "lucide-react"
+import { Download, Mail, MessageSquareText, Phone } from "lucide-react"
 
 import { NafLogo } from "@/components/naf-logo"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
@@ -66,7 +66,7 @@ export default async function PublicCardPage({ params, searchParams }: Props) {
           )}
           {whatsapp && (
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
-              <Send aria-hidden="true" className="rtl:-scale-x-100" />
+              <MessageSquareText aria-hidden="true" />
               {L.whatsapp}
             </a>
           )}
