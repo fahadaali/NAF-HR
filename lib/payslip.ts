@@ -1,6 +1,8 @@
 // قسيمة الراتب وثيقةُ طباعة تُكتب في نافذتها: لا ترث أنماط التطبيق ولا تقرأ var(--…)،
 // وتبقى فاتحة أياً كان وضع القارئ — استثناء الطباعة في CLAUDE.md §١. القيم الحرفية هنا
 // مطابقة لقيم خطاب الموارد البشرية في lib/letters.ts، ولا تتسرّب إلى الواجهة.
+// وتعكس القيم الفاتحة لرموز naf-theme.css (v2.48.1) وتتغيّر معها: النص #1b1e24 = --foreground،
+// والثانوي #5f636a = --muted-foreground، والفواصل #d2d4d7 = --border، والصفحة #e4e6e9 = --background.
 // المبالغ بصيغة الطباعة «12,400.00 ر.س» — §٨.
 import { escapeHtml } from "./letters"
 import { formatAmount, formatNumber } from "./format"
@@ -38,24 +40,24 @@ export function payslipDocument(i: PayslipInput): string {
   /* قيم حرفية عن قصد — انظر التعليق في lib/payslip.ts */
   @page { size: A4; margin: 20mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #ffffff; color: #1a1f24; font-family: "IBM Plex Sans Arabic", sans-serif; font-size: 15px; line-height: 1.9; }
+  body { margin: 0; background: #ffffff; color: #1b1e24; font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; font-size: 15px; line-height: 1.9; }
   .page { max-width: 170mm; margin: 0 auto; padding-block: 12mm; }
-  header { display: flex; justify-content: space-between; align-items: center; border-block-end: 1px solid #d5d9de; padding-block-end: 6mm; margin-block-end: 8mm; }
+  header { display: flex; justify-content: space-between; align-items: center; border-block-end: 1px solid #d2d4d7; padding-block-end: 6mm; margin-block-end: 8mm; }
   header img { height: 16mm; }
   h1 { font-size: 22px; font-weight: 700; margin: 0; }
   dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2mm 8mm; margin: 0 0 8mm; }
-  dt { font-size: 13px; color: #4a525c; }
+  dt { font-size: 13px; color: #5f636a; }
   dd { margin: 0; font-weight: 600; }
   table { width: 100%; border-collapse: collapse; margin-block-end: 6mm; }
   caption { text-align: start; font-weight: 700; padding-block-end: 2mm; }
-  td { padding: 2mm 0; border-block-end: 1px solid #e6e9ec; }
+  td { padding: 2mm 0; border-block-end: 1px solid #d2d4d7; }
   .amt { text-align: end; }
   tfoot td { font-weight: 700; border-block-end: none; }
-  .net { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; border-block-start: 2px solid #1a1f24; padding-block-start: 4mm; }
+  .net { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; border-block-start: 2px solid #1b1e24; padding-block-start: 4mm; }
   .num { font-variant-numeric: tabular-nums; }
   bdi { unicode-bidi: isolate; }
   .actions { text-align: center; margin-block: 6mm; }
-  .actions button { font: inherit; padding: 2mm 8mm; border: 1px solid #1a1f24; background: #ffffff; color: #1a1f24; border-radius: 2mm; cursor: pointer; }
+  .actions button { font: inherit; padding: 2mm 8mm; border: 1px solid #1b1e24; background: #ffffff; color: #1b1e24; border-radius: 2mm; cursor: pointer; }
   @media print { .actions { display: none; } .page { padding: 0; } }
 </style>
 </head>

@@ -105,9 +105,9 @@ export function printCardsDocument(input: { cards: PrintCardInput[]; sides: Prin
   ${font(700, "latin", LAT)}
   @page { size: ${pw}mm ${ph}mm; margin: 0; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #e9ecef; }
-  body { font-family: "IBM Plex Sans Arabic", sans-serif; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { position: relative; width: ${pw}mm; height: ${ph}mm; padding: ${inset}mm; overflow: hidden; background: #ffffff; color: #1a1f24; display: flex; flex-direction: column; break-after: page; margin: 6mm auto; }
+  html, body { margin: 0; background: #e4e6e9; }
+  body { font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: ${pw}mm; height: ${ph}mm; padding: ${inset}mm; overflow: hidden; background: #ffffff; color: #1b1e24; display: flex; flex-direction: column; break-after: page; margin: 6mm auto; }
   .page:last-child { break-after: auto; }
   .page { align-items: center; text-align: center; }
   .logo { height: 16mm; }
@@ -134,8 +134,8 @@ export function printCardsDocument(input: { cards: PrintCardInput[]; sides: Prin
   .page::before, .page::after { content: ""; position: absolute; pointer-events: none; }
   .page::before { inset: ${bleed}mm; border: 0.2mm dashed #d6336c; border-radius: 3.18mm; }
   .page::after { inset: ${inset}mm; border: 0.2mm dotted #1c7ed6; }
-  .actions { position: sticky; top: 0; display: flex; justify-content: center; gap: 4mm; padding: 4mm; background: #ffffff; border-block-end: 1px solid #ced4da; font-size: 11pt; }
-  .actions button { font: inherit; padding: 1.5mm 6mm; border: 1px solid #1a1f24; background: #ffffff; color: #1a1f24; border-radius: 1.5mm; cursor: pointer; }
+  .actions { position: sticky; top: 0; display: flex; justify-content: center; gap: 4mm; padding: 4mm; background: #ffffff; border-block-end: 1px solid #d2d4d7; font-size: 11pt; }
+  .actions button { font: inherit; padding: 1.5mm 6mm; border: 1px solid #1b1e24; background: #ffffff; color: #1b1e24; border-radius: 1.5mm; cursor: pointer; }
   @media print {
     html, body { background: none; }
     .actions, .page::before, .page::after { display: none; }
