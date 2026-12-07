@@ -10,22 +10,27 @@
     "binding": "ASSETS"
   },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "naf-hr" }],
+  // نطاق الإنتاج: يلزم أن تكون منطقة naflaw.sa في حساب Cloudflare نفسه
+  "routes": [{ "pattern": "hr.naflaw.sa", "custom_domain": true }],
   "vars": {
     "PLATFORM_ID": "naf-hr",
     "AUTH_ISSUER": "https://app.naflaw.sa",
-    "DEFAULT_ROLE": "employee"
+    "DEFAULT_ROLE": "employee",
+    // عنوان المنصة العام: روابط البطاقات وإشعارات المحفظة وبريد التنبيه
+    "PUBLIC_ORIGIN": "https://hr.naflaw.sa"
     // ALERT_FROM يُضاف هنا بعد توثيق نطاق المرسل في Resend — lib/expiry-alerts.ts
   },
-  // المعرّفات تُستبدل بعد إنشاء الموارد: wrangler d1 create naf-hr …
+  // بلا معرّفات عن قصد: wrangler deploy يُنشئ قاعدة D1 ومخزن KV ودلو R2 والطابور
+  // في أول نشر ويعيد استعمالها بعده (D1 والطابور بالاسم، وKV بالربط القائم).
+  // تحديثات القاعدة تُطبَّق في أمر النشر — scripts/cf-deploy.sh
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "naf-hr",
-      "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
   ],
-  "kv_namespaces": [{ "binding": "AUTH_KV", "id": "00000000000000000000000000000000" }],
+  "kv_namespaces": [{ "binding": "AUTH_KV" }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "naf-hr-files" }],
   "ai": { "binding": "AI" },
   // تحديثات بطاقات المحفظة تُرسل دفعاتٍ خارج طلب المستخدم — lib/wallet/queue.ts وworker.ts
