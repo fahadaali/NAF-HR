@@ -419,12 +419,12 @@
 | `card.edit.nameEn` | الاسم بالإنجليزية على البطاقة | P |  |
 | `card.edit.nameHint` | اتركه فارغاً ليظهر اسمك كما في ملفك. | P |  |
 | `card.edit.photo` | الصورة الشخصية | R |  |
-| `card.edit.photoHint` | صورة حتى 8 ميجابايت: JPEG أو PNG أو HEIC أو WebP أو AVIF أو GIF. ما لم ترفع صورة تظهر صورة حسابك في المنصة. | P |  |
+| `card.edit.photoHint` | صورة حتى 8 ميجابايت: JPEG أو PNG أو HEIC أو WebP أو GIF. ما لم ترفع صورة تظهر صورة حسابك في المنصة. | P |  |
 | `card.edit.showMobile` | إظهار جوالي على البطاقة | P |  |
 | `card.edit.showMobileHint` | يظهر للعامة ويُضاف إلى جهة الاتصال المحفوظة. | P |  |
 | `card.edit.noMobile` | لا جوال في ملفك. تضيفه الموارد البشرية. | P |  |
 | `card.edit.fromProfile` | المسمى والقسم والبريد وهاتف العمل من ملفك، وتعدّلها الموارد البشرية. | P |  |
-| `card.edit.photoInvalid` | تعذّرت قراءة الصورة. ارفع صورة حتى 8 ميجابايت بصيغة JPEG أو PNG أو HEIC أو WebP أو AVIF أو GIF. | P |  |
+| `card.edit.photoInvalid` | تعذّرت قراءة الصورة. ارفع صورة حتى 8 ميجابايت بصيغة JPEG أو PNG أو HEIC أو WebP أو GIF. | P |  |
 | `card.inactive` | بطاقتك معطّلة. تفعّلها الموارد البشرية. | P |  |
 | `card.noSlug` | لم يُنشأ رابط لبطاقتك بعد. تنشئه الموارد البشرية من ملفك. | P |  |
 | `card.stats.title` | الإحصاءات | P |  |
