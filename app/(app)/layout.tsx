@@ -16,6 +16,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         name: user.employee.nameAr || user.name,
         email: user.email,
         roleLabel: T.roles[user.role],
+        avatarUrl: user.picture,
+        appearance: user.appearance,
         profileHref: `/employees/${user.employee.id}`,
       }}
       groups={navFor(user.role)}

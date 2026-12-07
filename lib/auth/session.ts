@@ -5,6 +5,7 @@ import { redirect } from "next/navigation"
 import { eq } from "drizzle-orm"
 
 import { getDb, getEnv, schema } from "@/lib/db"
+import { parseAppearance, type AppearancePrefs } from "@/lib/appearance"
 import { can, isRole, type Permission, type Role } from "./roles"
 
 // تُحقن في worker.ts بعد تحقّق naf-auth. لا تُقرأ إلا من هنا.
@@ -16,6 +17,10 @@ export interface CurrentUser {
   role: Role
   email: string
   name: string | null
+  /** صورة العضو من المركز (مطالبة picture) — فارغة تظهر أول حرف من الاسم. */
+  picture: string | null
+  /** سجلّ المظهر من رمز الدخول، بعد parseAppearance. لقطةٌ وقت إصدار الرمز. */
+  appearance: AppearancePrefs
   /** سجلّ الموظف المرتبط بالبريد — المنصة هي مصدر بيانات الموظفين */
   employee: typeof schema.employees.$inferSelect
 }
@@ -25,6 +30,8 @@ interface Identity {
   role: string
   email: string | null
   name: string | null
+  picture?: string | null
+  appearance?: unknown
 }
 
 async function readIdentity(): Promise<Identity | null> {
@@ -75,6 +82,8 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     role: isRole(identity.role) ? identity.role : "employee",
     email,
     name: identity.name,
+    picture: identity.picture ?? null,
+    appearance: parseAppearance(identity.appearance),
     employee,
   }
 })

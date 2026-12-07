@@ -21,7 +21,8 @@ import {
   navLinkClassName,
   useShell,
 } from "@/components/ui/app-shell"
-import { ThemeToggle } from "@/components/ui/theme-toggle"
+import type { AppearancePrefs } from "@/lib/appearance"
+import { useAccountAppearance } from "./use-account-appearance"
 import { NafLogo } from "@/components/naf-logo"
 import { iconFor } from "./nav-icons"
 import { T } from "@/lib/terms"
@@ -32,6 +33,8 @@ export interface ShellUser {
   name: string | null
   email: string
   roleLabel: string
+  avatarUrl: string | null
+  appearance: AppearancePrefs
 }
 
 function isActive(pathname: string, href: string) {
@@ -86,6 +89,7 @@ export function PlatformShell({
   platformsHref: string
   children: React.ReactNode
 }) {
+  const { theme, setTheme } = useAccountAppearance(user.appearance)
   return (
     <AppShell>
       <Sidebar>
@@ -110,7 +114,9 @@ export function PlatformShell({
               email={user.email}
               role={user.roleLabel}
               items={[{ label: T.nav.profile, href: user.profileHref }]}
-              appearance={<ThemeToggle />}
+              avatarUrl={user.avatarUrl}
+              theme={theme}
+              onThemeChange={setTheme}
               onLogout={logout}
             />
           </HeaderEnd>

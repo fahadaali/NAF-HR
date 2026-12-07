@@ -87,6 +87,9 @@ const gateway = {
         role: result.user.role,
         email: result.claims?.email ?? null,
         name: result.claims?.name ?? null,
+        // صورة العضو وسجلّ مظهره من الرمز الموقّع — docs/naf-rail.md وnaf-appearance.md في السجلّ.
+        picture: typeof result.claims?.picture === "string" ? result.claims.picture : null,
+        appearance: result.claims?.appearance ?? null,
       }
       headers.set(USER_HEADER, encodeURIComponent(JSON.stringify(identity)))
     }
