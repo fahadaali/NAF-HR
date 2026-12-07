@@ -17,8 +17,9 @@
     "AUTH_ISSUER": "https://app.naflaw.sa",
     "DEFAULT_ROLE": "employee",
     // عنوان المنصة العام: روابط البطاقات وإشعارات المحفظة وبريد التنبيه
-    "PUBLIC_ORIGIN": "https://hr.naflaw.sa"
-    // ALERT_FROM يُضاف هنا بعد توثيق نطاق المرسل في Resend — lib/expiry-alerts.ts
+    "PUBLIC_ORIGIN": "https://hr.naflaw.sa",
+    // مرسل بريد تنبيه انتهاء الوثائق. النطاق naflaw.sa يجب أن يكون موثَّقاً في Resend — lib/expiry-alerts.ts
+    "ALERT_FROM": "الموارد البشرية <hr@naflaw.sa>"
   },
   // بلا معرّفات عن قصد: wrangler deploy يُنشئ قاعدة D1 ومخزن KV ودلو R2 والطابور
   // في أول نشر ويعيد استعمالها بعده (D1 والطابور بالاسم، وKV بالربط القائم).
