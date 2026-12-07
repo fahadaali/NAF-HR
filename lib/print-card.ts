@@ -51,6 +51,7 @@ function identity(c: PublicCard): string {
   </div>`
 }
 
+// الأسود الخالص على الأبيض الخالص عمداً: ماسح QR يحتاج أعلى تباين، فلا يُعكس هنا رمز.
 function qr(svg: string): string {
   return svg.replace('fill="currentColor"', 'fill="#000000"')
 }
@@ -105,9 +106,9 @@ export function printCardsDocument(input: { cards: PrintCardInput[]; sides: Prin
   ${font(700, "latin", LAT)}
   @page { size: ${pw}mm ${ph}mm; margin: 0; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #e9ecef; }
-  body { font-family: "IBM Plex Sans Arabic", sans-serif; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { position: relative; width: ${pw}mm; height: ${ph}mm; padding: ${inset}mm; overflow: hidden; background: #ffffff; color: #1a1f24; display: flex; flex-direction: column; break-after: page; margin: 6mm auto; }
+  html, body { margin: 0; background: #e4e6e9; }
+  body { font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: ${pw}mm; height: ${ph}mm; padding: ${inset}mm; overflow: hidden; background: #fdfdfe; color: #1b1e24; display: flex; flex-direction: column; break-after: page; margin: 6mm auto; }
   .page:last-child { break-after: auto; }
   .page { align-items: center; text-align: center; }
   .logo { height: 16mm; }
@@ -130,12 +131,13 @@ export function printCardsDocument(input: { cards: PrintCardInput[]; sides: Prin
   .single .contacts span { display: inline; font-size: 5.5pt; margin-inline-end: 1mm; }
   .url { font-size: 6.5pt; opacity: 0.7; }
   bdi { unicode-bidi: isolate; }
-  /* على الشاشة فقط: خط القصّ وحدّ الأمان للمراجعة قبل الإرسال */
+  /* على الشاشة فقط: خط القصّ وحدّ الأمان للمراجعة قبل الإرسال.
+     القصّ يعكس --destructive والأمان --info بقيمتيهما الفاتحتين، و3.18mm انحناء بطاقة CR80 نفسها (ISO/IEC 7810) لا درجة من سلّم الواجهة. */
   .page::before, .page::after { content: ""; position: absolute; pointer-events: none; }
-  .page::before { inset: ${bleed}mm; border: 0.2mm dashed #d6336c; border-radius: 3.18mm; }
-  .page::after { inset: ${inset}mm; border: 0.2mm dotted #1c7ed6; }
-  .actions { position: sticky; top: 0; display: flex; justify-content: center; gap: 4mm; padding: 4mm; background: #ffffff; border-block-end: 1px solid #ced4da; font-size: 11pt; }
-  .actions button { font: inherit; padding: 1.5mm 6mm; border: 1px solid #1a1f24; background: #ffffff; color: #1a1f24; border-radius: 1.5mm; cursor: pointer; }
+  .page::before { inset: ${bleed}mm; border: 0.2mm dashed #df3337; border-radius: 3.18mm; }
+  .page::after { inset: ${inset}mm; border: 0.2mm dotted #1b7db4; }
+  .actions { position: sticky; top: 0; display: flex; justify-content: center; gap: 4mm; padding: 4mm; background: #fdfdfe; border-block-end: 1px solid #d2d4d7; font-size: 11pt; }
+  .actions button { font: inherit; padding: 1.5mm 6mm; border: 1px solid #1b1e24; background: #fdfdfe; color: #1b1e24; border-radius: 10px; cursor: pointer; }
   @media print {
     html, body { background: none; }
     .actions, .page::before, .page::after { display: none; }

@@ -38,6 +38,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ month: str
   }
 
   const F = T.employee.f
+  // المبلغ في الملف قيمةٌ يقرؤها نظام البنك لا عرضٌ للقارئ: نقطة عشرية وخانتان بلا فواصل
+  // ولا رمز عملة، فلا يمرّ بـ naf-format.
   const csv = toCsv([
     [F.employeeNo, F.nameAr, F.idNumber, F.iban, F.bankName, T.payroll.net],
     ...paid.map((r) => [r.e.employeeNo, r.e.nameAr, r.e.idNumber, r.e.iban, r.e.bankName, (r.item.net / 100).toFixed(2)]),

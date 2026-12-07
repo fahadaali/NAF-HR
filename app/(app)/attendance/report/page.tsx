@@ -60,7 +60,7 @@ export default async function AttendanceReportPage({
         <Card>
           <CardContent className="flex flex-wrap items-end gap-6 pt-6">
             <form method="get" className="flex items-end gap-2">
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <label htmlFor="r-date" className="text-sm font-medium">
                   {R.day}
                 </label>
@@ -71,7 +71,7 @@ export default async function AttendanceReportPage({
               </Button>
             </form>
             <form method="get" className="flex items-end gap-2">
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <label htmlFor="r-month" className="text-sm font-medium">
                   {R.monthView}
                 </label>
@@ -94,7 +94,7 @@ export default async function AttendanceReportPage({
             <CardContent>
               <ActionForm action={closeDayAction}>
                 <p className="text-sm text-muted-foreground">{R.closeHint}</p>
-                <FormField name="date" label={A.date} htmlFor="close-date" className="max-w-xs">
+                <FormField name="date" label={A.date} htmlFor="close-date" className="max-w-80">
                   <FieldInput id="close-date" name="date" type="date" max={addDays(today, -1)} defaultValue={addDays(today, -1)} />
                 </FormField>
                 <SubmitBar label={R.close} pendingLabel={T.loading.saving} />

@@ -56,9 +56,9 @@ export const T = {
     draft: "مسودة", // R
     active: "نشط", // R
     disabled: "معطّل", // R
-    cancelled: "ملغى", // P — أيقونة Ban مقترحة
-    closed: "مقفل", // P — مسير مقفل لا يُعدَّل؛ أيقونة Lock مقترحة
-    terminated: "منتهية خدمته", // P
+    cancelled: "ملغى", // R — CircleOff (naf-icons.md «حالات الموارد البشرية»)
+    closed: "مقفل", // R — Lock
+    terminated: "منتهية خدمته", // R — UserRoundMinus
   },
 
   actions: {
@@ -463,11 +463,11 @@ export const T = {
     monthEmpty: "لا سجلات هذا الشهر بعد. سجّل حضورك اليوم لتبدأ.", // R-نمط — §٤
     date: "التاريخ", // R-نمط
     status: {
-      present: "حاضر", // P
-      absent: "غائب", // P
-      leave: "إجازة", // P
-      holiday: "عطلة رسمية", // P
-      weekend: "راحة أسبوعية", // P
+      present: "حاضر", // R
+      absent: "غائب", // R
+      leave: "إجازة", // R
+      holiday: "عطلة رسمية", // R
+      weekend: "راحة أسبوعية", // R
     },
     correction: {
       title: "طلب تصحيح", // P
@@ -571,7 +571,7 @@ export const T = {
       draft: "مسودة", // R
       review: "قيد المراجعة", // R
       approved: "معتمد", // R
-      closed: "مقفل", // P
+      closed: "مقفل", // R
     },
     submit: "إرسال للمراجعة", // P
     submitted: "تم الإرسال للمراجعة", // R-نمط
@@ -752,8 +752,8 @@ export const T = {
         title: "حال الربط", // P
         apple: "\u2068Apple Wallet\u2069", // P
         google: "\u2068Google Wallet\u2069", // P
-        ready: "مهيّأة", // P
-        missing: "غير مهيّأة", // P
+        ready: "مضبوطة", // R — «مضبوط» في الربط والتفعيل
+        missing: "غير مضبوطة", // R
         hint: "تُضاف الشهادات والمفاتيح أسراراً في \u2068Cloudflare\u2069، لا في الكود.", // P
       },
     },
@@ -793,6 +793,7 @@ export const T = {
       fg: "لون النص", // P
       colorHint: "بصيغة \u2068#RRGGBB\u2069", // P
       badColor: "اكتب اللون بصيغة \u2068#RRGGBB\u2069.", // P
+      lowContrast: "تباين لون النص مع لون الخلفية أقلّ من الحدّ المقبول. اختر لوناً أفتح أو أغمق.", // R-نمط — «رفض لونٍ ضعيف التباين» (naf-terms.md، النماذج والنشرة)
       isDefault: "الفئة الافتراضية", // P
       makeDefault: "جعلها الافتراضية", // P
       maxCategories: "بلغت الفئات حدّها: \u20685\u2069.", // P

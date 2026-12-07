@@ -1,14 +1,15 @@
 import {
-  Ban,
-  CalendarDays,
+  TreePalm,
   CalendarOff,
   UserRoundX,
   CircleCheck,
   CircleSlash,
+  CircleOff,
   CircleX,
   Clock,
   FilePen,
   Lock,
+  UserRoundMinus,
   type LucideIcon,
 } from "lucide-react"
 
@@ -23,16 +24,16 @@ const STATUS: Record<string, { label: string; Icon: LucideIcon; variant: Variant
   review: { label: T.status.pending, Icon: Clock, variant: "warning" },
   approved: { label: T.status.approved, Icon: CircleCheck, variant: "success" },
   rejected: { label: T.status.rejected, Icon: CircleX, variant: "destructive" },
-  cancelled: { label: T.status.cancelled, Icon: Ban, variant: "default" },
+  cancelled: { label: T.status.cancelled, Icon: CircleOff, variant: "default" },
   draft: { label: T.status.draft, Icon: FilePen, variant: "default" },
   closed: { label: T.status.closed, Icon: Lock, variant: "default" },
   active: { label: T.status.active, Icon: CircleCheck, variant: "success" },
   suspended: { label: T.status.disabled, Icon: CircleSlash, variant: "default" },
-  terminated: { label: T.status.terminated, Icon: CircleSlash, variant: "default" },
-  // حال يوم الحضور — مقترحة في audit/registry-proposals.md
+  terminated: { label: T.status.terminated, Icon: UserRoundMinus, variant: "default" },
+  // حال يوم الحضور — naf-icons.md «حالات الموارد البشرية — خاصة بناف»
   present: { label: T.attendance.status.present, Icon: CircleCheck, variant: "success" },
   absent: { label: T.attendance.status.absent, Icon: UserRoundX, variant: "destructive" },
-  leave: { label: T.attendance.status.leave, Icon: CalendarDays, variant: "info" },
+  leave: { label: T.attendance.status.leave, Icon: TreePalm, variant: "info" },
   holiday: { label: T.attendance.status.holiday, Icon: CalendarOff, variant: "default" },
   weekend: { label: T.attendance.status.weekend, Icon: CalendarOff, variant: "default" },
 }

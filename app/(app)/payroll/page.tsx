@@ -56,7 +56,7 @@ export default async function PayrollPage() {
           </CardHeader>
           <CardContent>
             <ActionForm action={createRun}>
-              <FormField name="month" label={P.month} className="max-w-xs">
+              <FormField name="month" label={P.month} className="max-w-80">
                 <Input id="month" name="month" type="month" defaultValue={todayRiyadh().slice(0, 7)} />
               </FormField>
               <SubmitBar label={P.create} pendingLabel={T.loading.generating} />

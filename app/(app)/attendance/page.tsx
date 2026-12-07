@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { and, desc, eq, gte } from "drizzle-orm"
-import { MapPinned, Send, Settings, Sheet } from "lucide-react"
+import { MapPin, Send, Settings, Table2 } from "lucide-react"
 
 import { Page } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
@@ -60,7 +60,7 @@ export default async function AttendancePage() {
             {seeTeam ? (
               <Button asChild variant="outline">
                 <Link href="/attendance/report">
-                  <Sheet aria-hidden="true" />
+                  <Table2 aria-hidden="true" />
                   {A.report.title}
                 </Link>
               </Button>
@@ -69,7 +69,7 @@ export default async function AttendancePage() {
               <>
                 <Button asChild variant="outline">
                   <Link href="/attendance/locations">
-                    <MapPinned aria-hidden="true" />
+                    <MapPin aria-hidden="true" />
                     {A.locations.title}
                   </Link>
                 </Button>

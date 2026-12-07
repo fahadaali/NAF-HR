@@ -3,7 +3,17 @@
 import * as React from "react"
 import { Monitor, Moon, Sun } from "lucide-react"
 
-import { cn } from "@/lib/utils"
+import {
+  applyThemeChoice,
+  isThemeChoice,
+  readThemeChoice,
+  type ThemeChoice,
+} from "@/lib/appearance"
+import { SegmentedControl, type SegmentedOption } from "@/components/ui/segmented-control"
+
+// الدوال في lib/appearance.ts بلا "use client" — يُعاد تصديرها هنا للاستيراد
+// القديم في المتصفّح؛ والخادم يستورد من @/lib/appearance وحده.
+export { applyThemeChoice, isThemeChoice, readThemeChoice, type ThemeChoice }
 
 // مُبدِّل المظهر: ثلاث حالات لا حالتان — يتبع النظام، فاتح، داكن.
 //
@@ -13,105 +23,67 @@ import { cn } from "@/lib/utils"
 // الاختيار يُحفظ، ويُطبَّق بوضع صنف .dark على عنصر الجذر — وهو ما يتوقّعه
 // naf-theme.css عبر @custom-variant dark.
 //
+// موضعه ثابت: «المظهر» في قائمة الحساب، في كل منصة وفي المركز. والاختيار
+// واحدٌ في حساب القارئ — يغيّره في منصةٍ فيجده في الأخرى وفي المركز. فالمنصة
+// تمرّر `value` من ملف المستخدم وتحفظ ما يصلها في `onValueChange` إلى الحساب.
+// وبلا `value` يعمل وحده بالمتصفّح — للمعاينة لا للمنصات.
+//
 // المصطلحات من naf-terms.md والأيقونات من naf-icons.md. الأيقونات لا تُقلب.
 
-export type ThemeChoice = "system" | "light" | "dark"
-
-const STORAGE_KEY = "naf-theme"
-
-const OPTIONS: { value: ThemeChoice; label: string; Icon: typeof Sun }[] = [
-  { value: "system", label: "يتبع النظام", Icon: Monitor },
-  { value: "light", label: "الوضع الفاتح", Icon: Sun },
-  { value: "dark", label: "الوضع الداكن", Icon: Moon },
+const OPTIONS: SegmentedOption<ThemeChoice>[] = [
+  { value: "system", label: "يتبع النظام", icon: Monitor, iconOnly: true },
+  { value: "light", label: "الوضع الفاتح", icon: Sun, iconOnly: true },
+  { value: "dark", label: "الوضع الداكن", icon: Moon, iconOnly: true },
 ]
 
-/** يقرأ الاختيار المحفوظ — «يتبع النظام» إن لم يوجد أو تعذّر التخزين. */
-export function readThemeChoice(): ThemeChoice {
-  try {
-    const v = window.localStorage.getItem(STORAGE_KEY)
-    return v === "light" || v === "dark" ? v : "system"
-  } catch {
-    return "system"
-  }
-}
-
-/** يطبّق الاختيار على عنصر الجذر ويحفظه. */
-export function applyThemeChoice(choice: ThemeChoice): void {
-  const root = document.documentElement
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-  const dark = choice === "dark" || (choice === "system" && systemDark)
-  root.classList.toggle("dark", dark)
-  try {
-    if (choice === "system") window.localStorage.removeItem(STORAGE_KEY)
-    else window.localStorage.setItem(STORAGE_KEY, choice)
-  } catch {
-    /* التخزين غير متاح — يبقى الاختيار لهذه الجلسة */
-  }
-}
-
-export interface ThemeToggleProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ThemeToggleProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
   /** مقاس الأيقونة من سلّم الأيقونات: 20 داخل الأزرار — الافتراضي. */
-  iconSize?: number
+  iconSize?: 16 | 20
+  /** الاختيار كما في حساب القارئ. يُمرَّر في كل منصة. */
+  value?: ThemeChoice
+  /** يصله الاختيار الجديد ليُحفظ في الحساب. التطبيق على الصفحة يتمّ هنا. */
+  onValueChange?: (value: ThemeChoice) => void
 }
 
 /**
- * مجموعة أزرار للمظهر. تُعرض كمجموعة واحدة لأن الحالات الثلاث متكافئة،
+ * مجموعة اختيار مقطّع للمظهر. تُعرض كمجموعة واحدة لأن الحالات الثلاث متكافئة،
  * ولأن إخفاء «يتبع النظام» داخل قائمة يجعلها خياراً منسيّاً.
  */
 export const ThemeToggle = React.forwardRef<HTMLDivElement, ThemeToggleProps>(
-  ({ iconSize = 20, className, ...props }, ref) => {
-    const [choice, setChoice] = React.useState<ThemeChoice>("system")
+  ({ iconSize = 20, value, onValueChange, className, ...props }, ref) => {
+    const controlled = value !== undefined
+    const [inner, setInner] = React.useState<ThemeChoice>("system")
+    const choice = controlled ? value : inner
 
-    // القراءة بعد التركيب: localStorage غير متاح أثناء التصيير على الخادم
+    // بلا حساب: القراءة من المتصفّح بعد التركيب — localStorage غير متاح
+    // أثناء التصيير على الخادم.
     React.useEffect(() => {
-      setChoice(readThemeChoice())
-    }, [])
+      if (controlled) return
+      const stored = readThemeChoice()
+      setInner(stored)
+      applyThemeChoice(stored)
+    }, [controlled])
 
-    // «يتبع النظام» تتابع تغيّر تفضيل النظام أثناء فتح الصفحة
-    React.useEffect(() => {
-      applyThemeChoice(choice)
-      if (choice !== "system") return
-      const mq = window.matchMedia("(prefers-color-scheme: dark)")
-      const onChange = () => applyThemeChoice("system")
-      mq.addEventListener("change", onChange)
-      return () => mq.removeEventListener("change", onChange)
-    }, [choice])
+    const select = (next: ThemeChoice) => {
+      if (!controlled) setInner(next)
+      applyThemeChoice(next)
+      onValueChange?.(next)
+    }
 
+    // الشكل والسلوك من SegmentedControl: محطّةٌ واحدة في التاب، والأسهم
+    // تنقل بين الحالات الثلاث وتختار معها.
     return (
-      <div
+      <SegmentedControl
         ref={ref}
-        role="radiogroup"
         aria-label="المظهر"
-        className={cn(
-          "inline-flex items-center gap-1 rounded-md border border-border bg-card p-1",
-          className
-        )}
+        options={OPTIONS}
+        value={choice}
+        onValueChange={select}
+        iconSize={iconSize}
+        className={className}
         {...props}
-      >
-        {OPTIONS.map(({ value, label, Icon }) => {
-          const active = choice === value
-          return (
-            <button
-              key={value}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              aria-label={label}
-              title={label}
-              onClick={() => setChoice(value)}
-              className={cn(
-                "inline-flex size-8 items-center justify-center rounded-sm transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                active
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-              )}
-            >
-              <Icon size={iconSize} aria-hidden />
-            </button>
-          )
-        })}
-      </div>
+      />
     )
   }
 )

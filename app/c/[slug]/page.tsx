@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { notFound } from "next/navigation"
-import { Download, Mail, Phone, Send } from "lucide-react"
+import { Download, Mail, MessageSquareText, Phone } from "lucide-react"
 
 import { NafLogo } from "@/components/naf-logo"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
@@ -41,7 +41,7 @@ export default async function PublicCardPage({ params, searchParams }: Props) {
     <main lang={en ? "en" : "ar"} dir={en ? "ltr" : "rtl"} className="min-h-dvh bg-surface-deep flex flex-col items-center gap-6 px-4 py-8">
       <NafLogo className="h-10" onSurface="deep" />
 
-      <article className="w-full max-w-sm rounded-xl bg-card text-card-foreground p-6 flex flex-col items-center gap-5 text-center" style={{ boxShadow: "var(--shadow-elevated)" }}>
+      <article className="w-full max-w-96 rounded-lg bg-card text-card-foreground shadow-elevated p-6 flex flex-col items-center gap-5 text-center">
         {card.hasPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element -- صورة من R2 عبر مسارٍ عام، بلا تحسين Next
           <img src={`${base}/photo`} alt="" className="size-28 rounded-full object-cover border border-border" />
@@ -66,7 +66,7 @@ export default async function PublicCardPage({ params, searchParams }: Props) {
           )}
           {whatsapp && (
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
-              <Send aria-hidden="true" className="rtl:-scale-x-100" />
+              <MessageSquareText aria-hidden="true" />
               {L.whatsapp}
             </a>
           )}

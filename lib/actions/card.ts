@@ -5,6 +5,7 @@ import { and, eq, isNull, ne, or } from "drizzle-orm"
 
 import { audit } from "@/lib/audit"
 import { assertPermission } from "@/lib/auth/session"
+import { meetsTextContrast } from "@/lib/contrast"
 import { getDb, schema } from "@/lib/db"
 import { newId } from "@/lib/ids"
 import { done, fail, str, type FormState } from "@/lib/forms"
@@ -164,6 +165,9 @@ export async function saveCategory(id: string | null, _: FormState, formData: Fo
   if (!nameAr) errors.nameAr = T.errors.required
   if (!HEX.test(bgColor)) errors.bgColor = C.admin.badColor
   if (!HEX.test(fgColor)) errors.fgColor = C.admin.badColor
+  // الحالة الثالثة للون يختاره صاحب المحتوى (CLAUDE.md §1): يُرفض الحفظ تحت 4.5:1.
+  // بطاقة المحفظة بلا وضع داكن، فيُقاس مرّةً واحدة.
+  if (!errors.bgColor && !errors.fgColor && !meetsTextContrast(fgColor, bgColor)) errors.fgColor = C.admin.lowContrast
   if (Object.keys(errors).length) return fail("", errors)
 
   const db = getDb()

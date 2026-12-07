@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 // وموضعه inset-inline-end فيتبع الاتجاه. والحشو الأمامي يفسح له مكاناً.
 const selectVariants = cva(
   cn(
-    "flex w-full appearance-none rounded-md border border-border bg-card text-foreground",
+    "flex w-full appearance-none rounded-sm border border-border bg-card text-foreground",
     "text-start shadow-xs transition-colors",
     "hover:border-ring",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",

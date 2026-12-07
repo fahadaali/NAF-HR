@@ -85,18 +85,18 @@ export function letterDocument(input: {
   /* قيم حرفية عن قصد — انظر التعليق في lib/letters.ts */
   @page { size: A4; margin: 20mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #ffffff; color: #1a1f24; font-family: "IBM Plex Sans Arabic", sans-serif; font-size: 16px; line-height: 2; }
+  body { margin: 0; background: #fdfdfe; color: #1b1e24; font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; font-size: 16px; line-height: 2; }
   .page { max-width: 170mm; margin: 0 auto; padding-block: 12mm; }
-  header { display: flex; justify-content: space-between; align-items: center; border-block-end: 1px solid #d5d9de; padding-block-end: 6mm; margin-block-end: 10mm; }
+  header { display: flex; justify-content: space-between; align-items: center; border-block-end: 1px solid #d2d4d7; padding-block-end: 6mm; margin-block-end: 10mm; }
   header img { height: 16mm; }
-  .meta { font-size: 13px; color: #4a525c; text-align: end; }
+  .meta { font-size: 13px; color: #5f636a; text-align: end; }
   h1 { font-size: 22px; font-weight: 700; text-align: center; margin-block: 0 8mm; }
   p { margin-block: 0 4mm; text-align: justify; }
-  footer { display: flex; gap: 6mm; align-items: center; margin-block-start: 16mm; padding-block-start: 6mm; border-block-start: 1px solid #d5d9de; font-size: 12px; color: #4a525c; }
+  footer { display: flex; gap: 6mm; align-items: center; margin-block-start: 16mm; padding-block-start: 6mm; border-block-start: 1px solid #d2d4d7; font-size: 12px; color: #5f636a; }
   footer svg { width: 26mm; height: 26mm; flex: none; }
   bdi { unicode-bidi: isolate; }
   .actions { text-align: center; margin-block: 6mm; }
-  .actions button { font: inherit; padding: 2mm 8mm; border: 1px solid #1a1f24; background: #ffffff; color: #1a1f24; border-radius: 2mm; cursor: pointer; }
+  .actions button { font: inherit; padding: 2mm 8mm; border: 1px solid #1b1e24; background: #fdfdfe; color: #1b1e24; border-radius: 10px; cursor: pointer; }
   @media print { .actions { display: none; } .page { padding: 0; } }
 </style>
 </head>

@@ -76,7 +76,7 @@ function ShiftForm({ shift }: { shift: Shift | null }) {
         </FormField>
       </div>
       <fieldset className="flex flex-col gap-2" aria-describedby={`${p}-days-error`}>
-        <legend className="mb-1.5 text-sm font-medium">{S.days}</legend>
+        <legend className="mb-2 text-sm font-medium">{S.days}</legend>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           {S.weekdays.map((d, i) => (
             <label key={d} className="flex items-center gap-2 text-sm">

@@ -11,13 +11,16 @@ import { daysUntil, type ExpiryRow } from "./expiry"
 const D = T.dashboard.hr
 const A = T.dashboard.alert
 
-// ألوان القالب: نص داكن على أبيض، وحدود رمادية، والكحلي لون شعار ناف.
-const INK = "#1a1f24"
-const MUTED = "#5c6670"
-const LINE = "#dfe3e8"
-const NAVY = "#233143"
-const PAPER = "#ffffff"
-const PAGE = "#f3f5f7"
+// ألوان القالب تعكس القيم الفاتحة لرموز naf-theme.css (v2.48.1) وتتغيّر معها:
+// INK = --foreground · MUTED = --muted-foreground · LINE = --border
+// PRIMARY = --primary (لا --mark-navy) · PAPER = --card · PAGE = --background.
+// الانحناء: 10px تحكّم و20px بطاقة كسلّم --radius-*.
+const INK = "#1b1e24"
+const MUTED = "#5f636a"
+const LINE = "#d2d4d7"
+const PRIMARY = "#222f3f"
+const PAPER = "#fdfdfe"
+const PAGE = "#e4e6e9"
 
 function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -51,14 +54,14 @@ export function expiryEmail(input: { rows: ExpiryRow[]; today: string; origin?: 
     .join("\n")
 
   const link = input.origin
-    ? `<p style="margin:24px 0 0"><a href="${esc(input.origin)}/" style="display:inline-block;background:${NAVY};color:${PAPER};text-decoration:none;padding:10px 18px;border-radius:6px;font-weight:600">${esc(A.open)}</a></p>`
+    ? `<p style="margin:24px 0 0"><a href="${esc(input.origin)}/" style="display:inline-block;background:${PRIMARY};color:${PAPER};text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:600">${esc(A.open)}</a></p>`
     : ""
 
   const html = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(subject)}</title></head>
 <body style="margin:0;padding:24px 12px;background:${PAGE};font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;color:${INK};direction:rtl">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;background:${PAPER};border-radius:8px;border-right:4px solid ${NAVY}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;background:${PAPER};border-radius:20px;border-right:4px solid ${PRIMARY}">
 <tr><td style="padding:24px;text-align:right">
   <h1 style="margin:0 0 8px;font-size:20px;line-height:1.6;color:${INK}">${esc(A.heading)}</h1>
   <p style="margin:0 0 20px;font-size:14px;line-height:1.9;color:${MUTED}">${esc(A.intro)}</p>

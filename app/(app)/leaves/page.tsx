@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { desc, eq } from "drizzle-orm"
-import { CalendarRange, Paperclip, Send, Settings } from "lucide-react"
+import { ChartGantt, Paperclip, Send, Settings } from "lucide-react"
 
 import { Page } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
@@ -65,7 +65,7 @@ export default async function LeavesPage() {
             {seeTeam ? (
               <Button asChild variant="outline">
                 <Link href="/leaves/team">
-                  <CalendarRange aria-hidden="true" />
+                  <ChartGantt aria-hidden="true" />
                   {L.team}
                 </Link>
               </Button>

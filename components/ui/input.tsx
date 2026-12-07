@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 // نفس الارتفاعات الثلاثة المعتمدة للأزرار — الحقل والزر يتحاذيان.
 const inputVariants = cva(
   cn(
-    "flex w-full rounded-md border border-border bg-card text-foreground",
+    "flex w-full rounded-sm border border-border bg-card text-foreground",
     "text-start shadow-xs transition-colors",
     "placeholder:text-muted-foreground",
     "hover:border-ring",
