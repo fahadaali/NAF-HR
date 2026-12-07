@@ -92,7 +92,7 @@ export function Scanner() {
                 <bdi>{i + 1}</bdi>
               </legend>
               {FIELDS.map((f) => (
-                <label key={f.key} className="flex flex-col gap-1.5 text-sm">
+                <label key={f.key} className="flex flex-col gap-2 text-sm">
                   <span className="font-medium">{f.label}</span>
                   <Input name={f.key} defaultValue={r[f.key]} dir={f.dir} />
                 </label>

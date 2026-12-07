@@ -20,7 +20,7 @@ export function Field({
 }) {
   const describedBy = error ? `${htmlFor}-error` : hint ? `${htmlFor}-hint` : undefined
   return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
+    <div className={cn("flex flex-col gap-2", className)}>
       <label htmlFor={htmlFor} className="text-sm font-medium">
         {label}
       </label>

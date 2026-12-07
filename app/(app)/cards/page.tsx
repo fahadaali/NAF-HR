@@ -67,7 +67,7 @@ export default async function CardsAdminPage({ searchParams }: { searchParams: P
                 <h3 className="font-semibold">{C.stats.top}</h3>
                 <ol className="grid gap-1">
                   {top.map((t) => (
-                    <li key={t.employeeId} className="flex justify-between gap-4 border-b border-border py-1.5">
+                    <li key={t.employeeId} className="flex justify-between gap-4 border-b border-border py-2">
                       <span>{t.name}</span>
                       <span className="tabular-nums text-muted-foreground">
                         <bdi>{formatNumber(t.n)}</bdi>
@@ -187,7 +187,7 @@ export default async function CardsAdminPage({ searchParams }: { searchParams: P
             <form id="print-cards" action="/print/cards" method="get" target="_blank" className="flex flex-col gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <fieldset className="flex flex-col gap-2">
-                  <legend className="mb-1.5 text-sm font-medium">{P.sides}</legend>
+                  <legend className="mb-2 text-sm font-medium">{P.sides}</legend>
                   <div className="flex flex-wrap gap-x-5 gap-y-2">
                     <label className="flex items-center gap-2 text-sm">
                       <input type="radio" name="sides" value="2" defaultChecked className="size-4 accent-primary" />
@@ -199,7 +199,7 @@ export default async function CardsAdminPage({ searchParams }: { searchParams: P
                     </label>
                   </div>
                 </fieldset>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   <label htmlFor="print-category" className="text-sm font-medium">
                     {P.scope}
                   </label>

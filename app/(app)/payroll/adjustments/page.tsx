@@ -51,7 +51,7 @@ export default async function AdjustmentsPage({ searchParams }: { searchParams: 
         <Card>
           <CardContent className="pt-6">
             <form method="get" className="flex items-end gap-2">
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <label htmlFor="adj-month" className="text-sm font-medium">
                   {P.month}
                 </label>
