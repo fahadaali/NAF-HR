@@ -83,7 +83,7 @@ export default async function EmployeesPage({
               defaultValue={q}
               placeholder={T.employee.searchPlaceholder}
               aria-label={T.employee.searchPlaceholder}
-              className="max-w-xs"
+              className="max-w-80"
             />
             <Select name="department" defaultValue={department} aria-label={T.employee.f.department} wrapperClassName="w-auto">
               <option value="">{T.employee.allDepartments}</option>

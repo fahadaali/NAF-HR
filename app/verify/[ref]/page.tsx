@@ -23,7 +23,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ ref: st
   return (
     <main className="min-h-dvh bg-background flex flex-col items-center justify-center gap-6 p-4">
       <NafLogo className="h-12" />
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-page-narrow">
         <CardContent className="pt-6 flex flex-col gap-4">
           <h1 className="text-xl font-bold">{V.title}</h1>
           {letter ? (

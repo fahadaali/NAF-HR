@@ -94,7 +94,7 @@ export default async function AttendanceReportPage({
             <CardContent>
               <ActionForm action={closeDayAction}>
                 <p className="text-sm text-muted-foreground">{R.closeHint}</p>
-                <FormField name="date" label={A.date} htmlFor="close-date" className="max-w-xs">
+                <FormField name="date" label={A.date} htmlFor="close-date" className="max-w-80">
                   <FieldInput id="close-date" name="date" type="date" max={addDays(today, -1)} defaultValue={addDays(today, -1)} />
                 </FormField>
                 <SubmitBar label={R.close} pendingLabel={T.loading.saving} />

@@ -26,7 +26,7 @@ export default async function GosiSettingsPage() {
         <Card>
           <CardContent className="flex flex-col gap-4 pt-6">
             <p className="text-sm text-muted-foreground">{S.base}</p>
-            <FormField name="cap" label={S.cap} className="max-w-xs">
+            <FormField name="cap" label={S.cap} className="max-w-80">
               <Input id="cap" name="cap" type="number" min={1} step="1" dir="ltr" defaultValue={rates.cap} />
             </FormField>
           </CardContent>
