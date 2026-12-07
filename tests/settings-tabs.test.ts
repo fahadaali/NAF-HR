@@ -11,7 +11,7 @@ describe("تبويبات الإعدادات — §١٦-١٤", () => {
   it("الموارد البشرية ترى إعداداتها دون المستخدمين", () => {
     const slugs = settingsTabsFor("hr").map((t) => t.slug)
     expect(slugs).not.toContain("users")
-    expect(slugs).toEqual(expect.arrayContaining(["shifts", "locations", "leave-types", "holidays", "request-types", "payroll", "cards"]))
+    expect(slugs).toEqual(expect.arrayContaining(["org", "notifications", "shifts", "locations", "leave-types", "holidays", "request-types", "payroll", "cards"]))
   })
 
   it("«الإعدادات» في لوحة الأقسام لمن يملك تبويباً، ولا تظهر لغيره", () => {

@@ -301,6 +301,8 @@ export const letters = sqliteTable("letters", {
   employeeName: text("employee_name").notNull().default(""),
   typeName: text("type_name").notNull().default(""),
   body: text("body").notNull(),
+  // بيانات المنشأة وقت الإصدار (JSON) — تذييل الخطاب لا يتغيّر بتغيّرها (§١٦-١٥)
+  org: text("org"),
   issuedBy: text("issued_by"),
   issuedAt: integer("issued_at").notNull().default(now),
 })

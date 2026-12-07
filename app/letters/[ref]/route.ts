@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth/session"
 import { getDb, schema } from "@/lib/db"
 import { formatDate } from "@/lib/format"
 import { letterDocument } from "@/lib/letters"
+import { orgFooter, parseOrg } from "@/lib/org"
 import { qrSvg } from "@/lib/qr"
 import { riyadhClock } from "@/lib/time"
 
@@ -30,6 +31,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ ref:
     verifyUrl,
     qrSvg: qrSvg(verifyUrl),
     logoUrl: `${origin}/brand/naf-logo.svg`,
+    // بيانات المنشأة كما كانت وقت الإصدار؛ خطابٌ صدر قبلها بلا تذييل لها
+    orgLines: orgFooter(parseOrg(letter.org)),
   })
   return new Response(html, {
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store" },

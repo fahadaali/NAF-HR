@@ -11,6 +11,7 @@ export interface SettingsTab {
 
 export const SETTINGS_TABS: readonly SettingsTab[] = [
   { slug: "users", label: T.settings.tab.users, permission: "settings.manage" },
+  { slug: "org", label: T.settings.tab.org, permission: "org.manage" },
   { slug: "shifts", label: T.settings.tab.shifts, permission: "attendance.manage" },
   { slug: "locations", label: T.settings.tab.locations, permission: "attendance.manage" },
   { slug: "leave-types", label: T.settings.tab.leaveTypes, permission: "leaves.manage" },
@@ -18,6 +19,7 @@ export const SETTINGS_TABS: readonly SettingsTab[] = [
   { slug: "request-types", label: T.settings.tab.requests, permission: "requests.manage" },
   { slug: "payroll", label: T.settings.tab.payroll, permission: "payroll.manage" },
   { slug: "cards", label: T.settings.tab.cards, permission: "cards.manage" },
+  { slug: "notifications", label: T.settings.tab.notifications, permission: "org.manage" },
 ]
 
 export const settingsHref = (slug: string) => `/settings/${slug}`

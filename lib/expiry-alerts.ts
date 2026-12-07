@@ -11,6 +11,7 @@ import type { DrizzleD1Database } from "drizzle-orm/d1"
 import * as schema from "./db/schema"
 import { can, isRole } from "./auth/roles"
 import { EXPIRY_STAGES, addDaysIso, collectExpiring, stageOf, type ExpiryRow, type ExpiryStage } from "./expiry"
+import { EXPIRY_SETTINGS_KEY, parseExpirySettings, type ExpirySettings } from "./notify-settings"
 import { expiryEmail } from "./expiry-email"
 import { newId } from "./ids"
 
@@ -24,13 +25,18 @@ export interface AlertEnv {
 
 export type AlertResult =
   | { sent: number; recipients: number }
-  | { skipped: "notConfigured" | "nothingDue" | "noRecipients" }
+  | { skipped: "notConfigured" | "disabled" | "nothingDue" | "noRecipients" }
 
 /** ما بلغ اليوم مرحلةً لم يُنبَّه بها من قبل. */
-export function dueAlerts(rows: ExpiryRow[], today: string, sent: ReadonlySet<string>): (ExpiryRow & { stage: ExpiryStage })[] {
+export function dueAlerts(
+  rows: ExpiryRow[],
+  today: string,
+  sent: ReadonlySet<string>,
+  stages: readonly number[] = EXPIRY_STAGES,
+): (ExpiryRow & { stage: ExpiryStage })[] {
   const due: (ExpiryRow & { stage: ExpiryStage })[] = []
   for (const r of rows) {
-    const stage = stageOf(today, r.date)
+    const stage = stageOf(today, r.date, stages)
     if (stage === null || sent.has(alertKey(r, stage))) continue
     due.push({ ...r, stage })
   }
@@ -39,17 +45,28 @@ export function dueAlerts(rows: ExpiryRow[], today: string, sent: ReadonlySet<st
 
 export const alertKey = (r: { kind: string; ref: string; date: string }, stage: number) => `${r.kind}|${r.ref}|${r.date}|${stage}`
 
-/** بريد كل من يملك إدارة الموظفين (الموارد البشرية والمشرف) وعضويته نشطة. */
-async function recipients(db: Db): Promise<string[]> {
+/** إعدادات التنبيه من «الإعدادات ← الإشعارات»، أو المبذورة. */
+async function expirySettings(db: Db): Promise<ExpirySettings> {
+  const row = await db.query.settings.findFirst({ where: eq(schema.settings.key, EXPIRY_SETTINGS_KEY) })
+  return parseExpirySettings(row?.value)
+}
+
+/**
+ * بريد كل من يملك إدارة الموظفين (الموارد البشرية والمشرف) وعضويته نشطة،
+ * ومعهم المستلمون الإضافيون من الإعدادات.
+ */
+async function recipients(db: Db, extra: readonly string[]): Promise<string[]> {
   const rows = await db.select({ email: schema.members.email, role: schema.members.role }).from(schema.members).where(eq(schema.members.isActive, 1))
   const emails = rows.filter((m) => m.email && isRole(m.role) && can(m.role, "employees.manage")).map((m) => (m.email as string).toLowerCase())
-  return [...new Set(emails)]
+  return [...new Set([...emails, ...extra])]
 }
 
 export async function sendExpiryAlerts(db: Db, env: AlertEnv, today: string, fetcher: typeof fetch = fetch): Promise<AlertResult> {
   if (!env.RESEND_API_KEY || !env.ALERT_FROM) return { skipped: "notConfigured" }
+  const settings = await expirySettings(db)
+  if (!settings.enabled) return { skipped: "disabled" }
 
-  const rows = await collectExpiring(db, addDaysIso(today, EXPIRY_STAGES[0]))
+  const rows = await collectExpiring(db, addDaysIso(today, Math.max(...settings.stages)))
   if (rows.length === 0) return { skipped: "nothingDue" }
   const refs = [...new Set(rows.map((r) => r.ref))]
   const previous = await db
@@ -57,10 +74,10 @@ export async function sendExpiryAlerts(db: Db, env: AlertEnv, today: string, fet
     .from(schema.expiryAlerts)
     .where(inArray(schema.expiryAlerts.ref, refs))
   const sent = new Set(previous.map((p) => alertKey({ kind: p.kind, ref: p.ref, date: p.expiresOn }, p.stage)))
-  const due = dueAlerts(rows, today, sent)
+  const due = dueAlerts(rows, today, sent, settings.stages)
   if (due.length === 0) return { skipped: "nothingDue" }
 
-  const to = await recipients(db)
+  const to = await recipients(db, settings.recipients)
   if (to.length === 0) return { skipped: "noRecipients" }
 
   const origin = env.PUBLIC_ORIGIN?.replace(/\/$/, "")

@@ -62,7 +62,7 @@ describe("قالب الخطاب", () => {
   const employee = { nameAr: "سارة", idNumber: "1000000000", titleAr: "محامية", hireDate: "2023-09-01", gender: "female" }
 
   it("يملأ المتغيّرات ويصرّف الفعل للمؤنث", () => {
-    const vars = letterVariables(employee, { addressee: null, salaryHalalas: 1_240_000 })
+    const vars = letterVariables(employee, { addressee: null, salaryHalalas: 1_240_000, company: "شركة ناف القانونية" })
     const out = renderTemplate("{{addressee}} — {{name}} {{works}} {{earns}} {{salary}} {{hireDate}}", vars)
     expect(out).toBe("إلى من يهمه الأمر — سارة تعمل وتتقاضى 12,400.00 ر.س 2023/09/01")
   })

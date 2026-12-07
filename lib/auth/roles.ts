@@ -13,7 +13,8 @@ export type Permission =
   | "requests.manage"
   | "payroll.manage"
   | "cards.manage" // هوية البطاقات وفئاتها وإشعارات المحفظة
-  | "settings.manage" // الإعدادات والصلاحيات
+  | "org.manage" // بيانات المنشأة وإعدادات الإشعارات — naf-terms.md §١٦-١٥ و§١٦-١٦
+  | "settings.manage" // المستخدمون والصلاحيات
   | "audit.view"
 
 const GRANTS: Record<Role, Permission[]> = {
@@ -30,6 +31,7 @@ const GRANTS: Record<Role, Permission[]> = {
     "requests.manage",
     "payroll.manage",
     "cards.manage",
+    "org.manage",
   ],
   admin: [
     "self",
@@ -42,6 +44,7 @@ const GRANTS: Record<Role, Permission[]> = {
     "requests.manage",
     "payroll.manage",
     "cards.manage",
+    "org.manage",
     "settings.manage",
     "audit.view",
   ],
