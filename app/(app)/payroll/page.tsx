@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { desc } from "drizzle-orm"
-import { ListPlus, Settings } from "lucide-react"
+import { ListPlus } from "lucide-react"
 
 import { Page } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
@@ -38,12 +38,6 @@ export default async function PayrollPage() {
               <Link href="/payroll/adjustments">
                 <ListPlus aria-hidden="true" />
                 {P.adjustments.title}
-              </Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/payroll/settings">
-                <Settings aria-hidden="true" />
-                {P.settings.title}
               </Link>
             </Button>
           </>

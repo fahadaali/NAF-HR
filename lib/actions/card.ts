@@ -183,6 +183,7 @@ export async function saveCategory(id: string | null, _: FormState, formData: Fo
     await db.insert(schema.cardCategories).values({ id: newCat, ...values, sortOrder: all.length, isDefault: all.length ? 0 : 1 })
     await audit({ actorId: user.userId, action: "card_category.create", entity: "card_category", entityId: newCat, after: values })
     revalidatePath("/cards")
+    revalidatePath("/settings/cards")
     return done(T.success.created)
   }
   const before = await db.query.cardCategories.findFirst({ where: eq(schema.cardCategories.id, id) })
@@ -192,6 +193,7 @@ export async function saveCategory(id: string | null, _: FormState, formData: Fo
   // لون الفئة على بطاقات المحفظة: حدّث كل من فيها، ومن بلا فئة إن كانت الافتراضية
   await enqueueWalletUpdate(await categoryMembers(before))
   revalidatePath("/cards")
+  revalidatePath("/settings/cards")
   return done(T.success.saved)
 }
 
@@ -253,6 +255,7 @@ export async function saveCategoryDesign(categoryId: string, surface: string, _:
   // المطبوع لا يمسّ المحفظتين
   if (surface !== "print") await enqueueWalletUpdate(await categoryMembers(before))
   revalidatePath("/cards")
+  revalidatePath("/settings/cards")
   revalidatePath("/card")
   return done(A.design.saved)
 }
@@ -270,6 +273,7 @@ export async function removeCategoryDesign(categoryId: string, surface: string):
   await audit({ actorId: user.userId, action: "card_category.design_remove", entity: "card_category", entityId: categoryId, before: { [surface]: before[DESIGN_COLUMN[surface]] } })
   if (surface !== "print") await enqueueWalletUpdate(await categoryMembers(before))
   revalidatePath("/cards")
+  revalidatePath("/settings/cards")
   revalidatePath("/card")
   return done(A.design.removed)
 }
@@ -285,6 +289,7 @@ export async function makeDefaultCategory(id: string): Promise<FormState> {
   const followers = await db.select({ id: schema.employees.id }).from(schema.employees).where(isNull(schema.employees.cardCategoryId))
   await enqueueWalletUpdate(followers.map((m) => m.id))
   revalidatePath("/cards")
+  revalidatePath("/settings/cards")
   return done(T.success.saved)
 }
 

@@ -1,9 +1,7 @@
-import Link from "next/link"
 import { desc, eq } from "drizzle-orm"
-import { Printer, Send, Settings } from "lucide-react"
+import { Printer, Send } from "lucide-react"
 
 import { Page } from "@/components/ui/app-shell"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/common/controls"
 import { Select } from "@/components/common/controls"
@@ -50,16 +48,6 @@ export default async function RequestsPage() {
     <Page width="wide">
       <PageHeader
         title={R.title}
-        actions={
-          manage ? (
-            <Button asChild variant="outline">
-              <Link href="/requests/types">
-                <Settings aria-hidden="true" />
-                {R.types}
-              </Link>
-            </Button>
-          ) : null
-        }
       />
       <div className="flex flex-col gap-6">
         <Card>

@@ -90,6 +90,6 @@ export async function saveRequestType(id: string | null, _: FormState, formData:
     await db.insert(schema.requestTypes).values({ id: newTypeId, ...values })
     await audit({ actorId: user.userId, action: "requestType.create", entity: "request_type", entityId: newTypeId, after: values })
   }
-  revalidatePath("/requests/types")
+  revalidatePath("/settings/request-types")
   return done(id ? T.success.saved : T.success.created)
 }

@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { desc, eq } from "drizzle-orm"
-import { ChartGantt, Paperclip, Send, Settings } from "lucide-react"
+import { ChartGantt, Paperclip, Send } from "lucide-react"
 
 import { Page } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
@@ -74,15 +74,6 @@ export default async function LeavesPage() {
               <>
                 <Button asChild variant="outline">
                   <Link href="/leaves/balances">{L.balances}</Link>
-                </Button>
-                <Button asChild variant="outline">
-                  <Link href="/leaves/holidays">{L.holidays}</Link>
-                </Button>
-                <Button asChild variant="outline">
-                  <Link href="/leaves/types">
-                    <Settings aria-hidden="true" />
-                    {L.types}
-                  </Link>
                 </Button>
               </>
             ) : null}

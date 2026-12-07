@@ -133,6 +133,23 @@ export const T = {
     members: "لا أعضاء بعد. يظهر العضو هنا بعد أول دخول له.", // R
   },
 
+  settings: {
+    title: "الإعدادات", // R — nav.settings
+    description: "إعدادات المنصة في مكان واحد. يظهر لك منها ما تملك صلاحيته.", // P — §١٦-١٤
+    tab: {
+      users: "المستخدمون", // P
+      org: "المنشأة", // P
+      shifts: "الدوام", // P
+      locations: "المواقع", // P
+      leaveTypes: "الإجازات", // P
+      holidays: "العطلات", // P
+      requests: "الطلبات", // P
+      payroll: "الرواتب", // P
+      cards: "البطاقات", // P
+      notifications: "الإشعارات", // P
+    },
+  },
+
   members: {
     title: "المستخدمون والصلاحيات", // R
     description: "العضوية تأتي من نظام الدخول الموحّد، والصلاحية تُقرّر هنا", // R

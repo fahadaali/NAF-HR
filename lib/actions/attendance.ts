@@ -176,7 +176,7 @@ export async function saveLocation(id: string | null, _: FormState, formData: Fo
     await db.insert(schema.officeLocations).values({ id: newLoc, ...values })
     await audit({ actorId: user.userId, action: "location.create", entity: "office_location", entityId: newLoc, after: values })
   }
-  revalidatePath("/attendance/locations")
+  revalidatePath("/settings/locations")
   return done(id ? T.success.saved : T.success.created)
 }
 
@@ -208,14 +208,14 @@ export async function saveShift(id: string | null, _: FormState, formData: FormD
     const newShift = newId("shf_")
     await db.insert(schema.shifts).values({ id: newShift, ...after, isDefault: any ? 0 : 1 })
     await audit({ actorId: user.userId, action: "shift.create", entity: "shift", entityId: newShift, after })
-    revalidatePath("/attendance/shifts")
+    revalidatePath("/settings/shifts")
     return done(T.success.created)
   }
   const before = await db.query.shifts.findFirst({ where: eq(schema.shifts.id, id) })
   if (!before) return fail(T.errors.notFound)
   await db.update(schema.shifts).set(after).where(eq(schema.shifts.id, id))
   await audit({ actorId: user.userId, action: "shift.update", entity: "shift", entityId: id, before, after })
-  revalidatePath("/attendance/shifts")
+  revalidatePath("/settings/shifts")
   return done(T.success.saved)
 }
 
