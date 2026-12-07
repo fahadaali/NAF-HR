@@ -8,7 +8,7 @@ import { liveLeaves, sickUsedBefore } from "@/lib/leave-data"
 import { issueLetter } from "@/lib/letters-server"
 import { applyCorrection } from "@/lib/attendance-server"
 import { formatTime, isolate } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import { T } from "@/lib/terms"
 
 // ما يعرفه محرّك الاعتماد عن كل نوع موضوع: صاحبه، ووصفه في الطابور،
@@ -83,8 +83,8 @@ export async function describeSubjects(type: SubjectType, ids: string[]): Promis
     const A = T.attendance
     for (const r of rows) {
       const times = [
-        r.c.checkIn !== null ? `${A.in} ${isolate(formatTime(riyadhClock(r.c.checkIn)))}` : null,
-        r.c.checkOut !== null ? `${A.out} ${isolate(formatTime(riyadhClock(r.c.checkOut)))}` : null,
+        r.c.checkIn !== null ? `${A.in} ${isolate(formatTime(epochDate(r.c.checkIn)))}` : null,
+        r.c.checkOut !== null ? `${A.out} ${isolate(formatTime(epochDate(r.c.checkOut)))}` : null,
       ].filter(Boolean)
       out.set(r.c.id, {
         employeeId: r.c.employeeId,

@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/common/page-header"
 import { userWith } from "@/lib/auth/session"
 import { getDb, schema } from "@/lib/db"
 import { formatDateTime } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import { T } from "@/lib/terms"
 
 export default async function AuditPage() {
@@ -44,7 +44,7 @@ export default async function AuditPage() {
                 {rows.map((r) => (
                   <TableRow key={r.id}>
                     <TableCell>
-                      <bdi>{formatDateTime(riyadhClock(r.createdAt))}</bdi>
+                      <bdi>{formatDateTime(epochDate(r.createdAt))}</bdi>
                     </TableCell>
                     <TableCell>{(r.actorId && names.get(r.actorId)) ?? <bdi>{r.actorId}</bdi>}</TableCell>
                     <TableCell>

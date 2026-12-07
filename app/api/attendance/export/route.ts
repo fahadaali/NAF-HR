@@ -4,13 +4,13 @@ import { dayReport, monthReport, reportScope } from "@/lib/attendance-report"
 import { toCsv } from "@/lib/csv"
 import { isDate } from "@/lib/forms"
 import { formatTime } from "@/lib/format"
-import { riyadhClock, todayRiyadh } from "@/lib/time"
+import { epochDate, todayRiyadh } from "@/lib/time"
 import { T } from "@/lib/terms"
 
 const A = T.attendance
 const R = A.report
 
-const time = (at: number | null | undefined) => (at == null ? "" : formatTime(riyadhClock(at)))
+const time = (at: number | null | undefined) => (at == null ? "" : formatTime(epochDate(at)))
 
 /** تصدير التقرير CSV: يومٌ بـ ?date= أو شهرٌ بـ ?month=. النطاق نطاق صفحة التقرير نفسه. */
 export async function GET(request: Request) {

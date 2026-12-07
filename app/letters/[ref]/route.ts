@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/format"
 import { letterDocument } from "@/lib/letters"
 import { orgFooter, parseOrg } from "@/lib/org"
 import { qrSvg } from "@/lib/qr"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 
 /** وثيقة الخطاب للطباعة: لصاحبه وللموارد البشرية. */
 export async function GET(request: Request, { params }: { params: Promise<{ ref: string }> }) {
@@ -27,7 +27,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ ref:
     ref: letter.ref,
     typeName: letter.typeName,
     body: letter.body,
-    issuedAt: formatDate(riyadhClock(letter.issuedAt)),
+    issuedAt: formatDate(epochDate(letter.issuedAt)),
     verifyUrl,
     qrSvg: qrSvg(verifyUrl),
     logoUrl: `${origin}/brand/naf-logo.svg`,

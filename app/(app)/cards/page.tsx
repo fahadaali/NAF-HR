@@ -20,7 +20,7 @@ import { getDb, getEnv, schema } from "@/lib/db"
 import { walletStatus } from "@/lib/wallet/sync"
 import type { WalletEnv } from "@/lib/wallet/config"
 import { formatDateTime, formatNumber } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import { cn } from "@/lib/utils"
 import { T } from "@/lib/terms"
 
@@ -127,7 +127,7 @@ export default async function CardsAdminPage({ searchParams }: { searchParams: P
                     <li key={n.id} className="border-b border-border pb-2">
                       <p>{n.message}</p>
                       <p className="text-sm text-muted-foreground">
-                        <bdi>{formatDateTime(riyadhClock(n.createdAt))}</bdi>
+                        <bdi>{formatDateTime(epochDate(n.createdAt))}</bdi>
                         {" · "}
                         {n.categoryId ? catName.get(n.categoryId) : N.all}
                         {" · "}

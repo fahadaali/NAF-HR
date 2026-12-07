@@ -4,9 +4,18 @@ import { formatDateKey } from "./format"
 
 const RIYADH_OFFSET_MS = 3 * 60 * 60 * 1000
 
-/** لحظةٌ بالثواني → Date تُقرأ حقولها (getHours…) بتوقيت الرياض على خادم UTC. */
+/**
+ * لحظةٌ بالثواني → Date تُقرأ حقولها UTC (getUTCHours…) بتوقيت الرياض: للحساب
+ * وحده (riyadhMinutesOfDay). لا تُمرَّر إلى دوال naf-format، فهي تحوّل إلى الرياض
+ * بنفسها فتُزاح الساعة مرتين — استعمل epochDate للعرض.
+ */
 export function riyadhClock(epochSeconds: number): Date {
   return new Date(epochSeconds * 1000 + RIYADH_OFFSET_MS)
+}
+
+/** لحظةٌ بالثواني → Date للعرض: دوال naf-format تحوّلها إلى توقيت الرياض (CLAUDE.md §٨). */
+export function epochDate(epochSeconds: number): Date {
+  return new Date(epochSeconds * 1000)
 }
 
 /** تاريخ اليوم في الرياض بصيغة YYYY-MM-DD. */

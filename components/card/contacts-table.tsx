@@ -5,7 +5,7 @@ import { ActionForm, SubmitBar } from "@/components/common/action-form"
 import { EmptyState } from "@/components/common/empty-state"
 import { removeContact } from "@/lib/actions/card"
 import { formatDate } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import type { schema } from "@/lib/db"
 import { T } from "@/lib/terms"
 
@@ -43,7 +43,7 @@ export function ContactsTable({ rows, showOwner = false, canRemove = false }: { 
               <TableCell>{c.source === "manual" ? F.manual : F.scan}</TableCell>
               {showOwner && <TableCell>{owner}</TableCell>}
               <TableCell className="tabular-nums">
-                <bdi>{formatDate(riyadhClock(c.createdAt))}</bdi>
+                <bdi>{formatDate(epochDate(c.createdAt))}</bdi>
               </TableCell>
               {canRemove && (
                 <TableCell>

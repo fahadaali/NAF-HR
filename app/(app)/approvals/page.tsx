@@ -12,7 +12,7 @@ import { pendingFor, type SubjectType } from "@/lib/approvals"
 import { describeSubjects, subjectEmployees, type SubjectSummary } from "@/lib/approval-subjects"
 import { userWith } from "@/lib/auth/session"
 import { formatDate, formatNumber } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import { T } from "@/lib/terms"
 
 const A = T.approvals
@@ -114,7 +114,7 @@ function Summary({ s, step }: { s: SubjectSummary; step: string }) {
       <div>
         <dt className="text-sm text-muted-foreground">{A.submittedAt}</dt>
         <dd>
-          <bdi>{formatDate(riyadhClock(s.createdAt))}</bdi>
+          <bdi>{formatDate(epochDate(s.createdAt))}</bdi>
         </dd>
       </div>
       <div>

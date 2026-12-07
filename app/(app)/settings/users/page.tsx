@@ -8,7 +8,7 @@ import { StatusBadge } from "@/components/common/status-badge"
 import { userWith } from "@/lib/auth/session"
 import { getDb, schema } from "@/lib/db"
 import { formatDateTime } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import { T } from "@/lib/terms"
 import { MemberControls } from "./member-controls"
 
@@ -63,7 +63,7 @@ export default async function UsersPage() {
                         <StatusBadge status={m.isActive ? "active" : "suspended"} />
                       </TableCell>
                       <TableCell>
-                        {m.lastSeenAt ? <bdi>{formatDateTime(riyadhClock(m.lastSeenAt))}</bdi> : null}
+                        {m.lastSeenAt ? <bdi>{formatDateTime(epochDate(m.lastSeenAt))}</bdi> : null}
                       </TableCell>
                       <TableCell>
                         <MemberControls userId={m.userId} role={m.role} active={!!m.isActive} isSelf={isSelf} />

@@ -16,7 +16,7 @@ import { can } from "@/lib/auth/roles"
 import { requireUser } from "@/lib/auth/session"
 import { getDb, schema } from "@/lib/db"
 import { formatDate } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import { T } from "@/lib/terms"
 
 const R = T.requests
@@ -137,7 +137,7 @@ function RequestTable({
                     {r.details ? <div className="text-sm text-muted-foreground line-clamp-2">{r.details}</div> : null}
                   </TableCell>
                   <TableCell>
-                    <bdi>{formatDate(riyadhClock(r.createdAt))}</bdi>
+                    <bdi>{formatDate(epochDate(r.createdAt))}</bdi>
                   </TableCell>
                   <TableCell>
                     <StatusBadge status={r.status} />

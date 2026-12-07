@@ -2,7 +2,7 @@ import { MapPinOff } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { formatNumber, formatTime } from "@/lib/format"
-import { riyadhClock } from "@/lib/time"
+import { epochDate } from "@/lib/time"
 import { T } from "@/lib/terms"
 
 const A = T.attendance
@@ -10,7 +10,7 @@ const A = T.attendance
 /** وقتٌ بتوقيت الرياض من لحظةٍ بالثواني، أو شرطة. */
 export function Clock24({ at }: { at: number | null }) {
   if (at === null) return <span className="text-muted-foreground">—</span>
-  return <bdi className="tabular-nums">{formatTime(riyadhClock(at))}</bdi>
+  return <bdi className="tabular-nums">{formatTime(epochDate(at))}</bdi>
 }
 
 export function Minutes({ value }: { value: number }) {
