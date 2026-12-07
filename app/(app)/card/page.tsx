@@ -1,5 +1,5 @@
 import { headers } from "next/headers"
-import { Download, Info, Printer, TriangleAlert, Wallet } from "lucide-react"
+import { Download, Info, Printer, TriangleAlert } from "lucide-react"
 
 import { Page } from "@/components/ui/app-shell"
 import { Alert } from "@/components/ui/alert"
@@ -183,17 +183,19 @@ export default async function MyCardPage({ searchParams }: { searchParams: Promi
               <CardDescription>{wallet.apple || wallet.google ? C.wallet.hint : C.wallet.notConfigured}</CardDescription>
             </CardHeader>
             {(wallet.apple || wallet.google) && (
-              <CardContent className="flex flex-wrap gap-3">
+              <CardContent className="flex flex-wrap gap-4">
+                {/* الشارتان الرسميتان كما وردتا من Apple وGoogle، بلا تعديل — naf-terms.md §١٦-٧.
+                    الاسم المقروء نصُّ الشارة نفسه. */}
                 {wallet.apple && (
-                  <a href="/api/wallet/apple/pass" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
-                    <Wallet aria-hidden="true" />
-                    {C.wallet.addApple}
+                  <a href="/api/wallet/apple/pass" className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/brand/wallet/apple-wallet-ar.svg" alt={C.wallet.addApple} className="h-12 w-auto" />
                   </a>
                 )}
                 {wallet.google && (
-                  <a href="/api/wallet/google/save" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
-                    <Wallet aria-hidden="true" />
-                    {C.wallet.addGoogle}
+                  <a href="/api/wallet/google/save" className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/brand/wallet/google-wallet-ar.svg" alt={C.wallet.addGoogle} className="h-12 w-auto" />
                   </a>
                 )}
               </CardContent>
