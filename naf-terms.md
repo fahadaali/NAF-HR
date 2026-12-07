@@ -192,7 +192,8 @@
 مسرودةً في عمودٍ واحد بلا فاصل. فمن يبحث عن «المشتركين» يقرأ الثلاثة عشر
 كلَّها لأن لا شيء يقول أين يبحث.
 
-والمجموعات أربع، بهذه الأسماء وهذا الترتيب. لا تُزاد ولا تُعاد تسميتها في منصة.
+والمجموعات أربع، بهذه الأسماء وهذا الترتيب. لا تُزاد ولا تُعاد تسميتها في منصة —
+إلا ما سُجّل هنا لمنصةٍ بعينها بقرار المالك، وهو اليوم مجموعات `naf-hr` الثلاث أدناه.
 
 | المفتاح | المعتمد | ما تضمّه |
 |---|---|---|
@@ -227,6 +228,21 @@
 ما يصل من الخارج؛ و«القياس» للتحليلات والتقارير؛ و«النظام» للإعدادات. وأسماء
 الأقسام في التنقّل بالرفع: «العملاء المحتملون» و«المسوّقون»، لا «المحتملين»
 و«المسوّقين» — اسمُ القسم مبتدأٌ لا يسبقه عامل.
+
+**وفي `naf-hr` ثلاث مجموعات خاصة بها، بقرار المالك.** أقسام الموارد البشرية لا
+تُنشر ولا تُقاس ولا تصل جمهوراً، فلا تقع تحت المحتوى ولا القياس ولا التواصل،
+وتوزيعها عليها يجعل العنوان يقول ما ليس تحته. فسُجّلت لها ثلاث مجموعات تأتي
+قبل «النظام»:
+
+| المفتاح | المعتمد | ما تضمّه |
+|---|---|---|
+| `self` | خدماتي | ما يخصّ الموظف نفسه: إجازاته وحضوره وطلباته وقسائمه وبطاقته |
+| `people` | الموظفون | ما يخصّ الفريق: الموافقات وملفات الموظفين والأقسام |
+| `operations` | العمليات | ما تديره الموارد البشرية دورياً: الرواتب وبطاقات العمل |
+
+وهي لـ`naf-hr` وحدها: لا تستعيرها منصةٌ أخرى، ولا تُجمع مع المجموعات الأربع
+في لوحةٍ واحدة إلا «النظام». **ومفتوحٌ للمراجعة:** «العمليات» مسجّلة اسمَ شاشة
+محاسبية في §٣، فالكلمة تدلّ على شيئين.
 
 ### محتوى لوحة الأقسام وترتيبه
 
@@ -6117,3 +6133,590 @@
 **العلامة تقول أين بدأت المحادثة لا من يكملها.** محادثةٌ بدأت في Claude وأكملها العضو في المنصة تبقى «من Claude»؛ ومحادثةٌ بدأت في المنصة وأكملها من Claude لا تحمل علامة. والإجابات التي حفظتها الأداة داخل المحادثة نفسها تُعرف من علامتها في الرسالة (`naf-icons.md`)، لا من لفظٍ ثانٍ.
 
 **وما تقرؤه الأداة ليس واجهة.** أسماءُ أدوات <bdi>MCP</bdi> وأوصافُها ونصوصُ نتائجها تقرؤها الأداة لا الإنسان، فلا تخضع لهذا الملف — إلا التنبيهات التي تُنقل منها إلى القارئ (عُدّلت، نفاذٌ مؤجَّل، منسوخة)، فتُنقل بنصّها المسجّل في المنصة حرفاً.
+
+## ١٦. الموارد البشرية — خاصة بناف (`naf-hr`)
+
+منصة الموارد البشرية وبطاقات العمل. نُقلت مصطلحاتها هنا من مقترحات المنصة
+(`naf-hr/audit/registry-proposals.md`) كما كُتبت، بقرار المالك في ترحيل المنصة
+إلى 2.0، ومعها أعمدة الوسم والثقة والملاحظة كما هي: **ما وُسم «متوسطة» أو
+«منخفضة»، وما جاء تحت «يحتاج قراراً»، مسجَّلٌ ليُستعمل ويبقى مفتوحاً للمراجعة**
+— وقائمته في `naf-hr/audit/report.md`. والأيقونات والحالات تُسجَّل في
+`naf-icons.md` بعد اعتماد جدولها، لا هنا.
+
+المفتاح في الجداول موضع النص في `lib/terms.ts` بالمنصة. `P` مصطلح جديد ·
+`R-نمط` مبنيّ على نمطٍ مسجّل · `R — ‹الإنجليزي›` مسجّل من قبل.
+
+**مجموعات التنقّل الثلاث** (خدماتي، الموظفون، العمليات) حُسمت بتسجيلها في §٢
+«مجموعات التنقّل»، فما في الجدول الأول عن ثقتها المنخفضة صار تاريخاً لا سؤالاً.
+
+### ١٦-١ التنقّل والأدوار
+
+| المعنى | المقترح | السياق | الثقة | ملاحظة |
+|---|---|---|---|---|
+| اسم المنصة | الموارد البشرية | ترويسة الشريط الجانبي و`<title>` | متوسطة | يتعارض مع دور «الموارد البشرية» أدناه — ربما «شؤون الموظفين» للمنصة؟ |
+| Employees (nav) | الموظفون | القائمة الجانبية | عالية | |
+| Departments | الأقسام | القائمة الجانبية | عالية | «الأقسام» وردت ٥ مرات في السجلّ بغير هذا المعنى — تحقّق |
+| Leaves | الإجازات | القائمة الجانبية | عالية | |
+| Attendance | الحضور والانصراف | القائمة الجانبية | عالية | |
+| Requests | الطلبات | القائمة الجانبية | متوسطة | مستعملة مرتين في السجلّ بمعنى آخر |
+| Approvals | الموافقات | القائمة الجانبية | متوسطة | السجلّ يسمّي `ListChecks` «طابور الاعتماد» — هل نوحّد على «الاعتماد»؟ |
+| Payroll (admin) | الرواتب | القائمة الجانبية | عالية | |
+| Payslips (self) | قسائم الرواتب | القائمة الجانبية | عالية | |
+| My card | بطاقتي | القائمة الجانبية | متوسطة | |
+| Business cards (admin) | بطاقات العمل | القائمة الجانبية | عالية | |
+| Scan a card | مسح بطاقة | زرّ | متوسطة | |
+| مجموعة تنقّل: ما يخصّ الموظف نفسه | خدماتي | القائمة | **منخفضة** | المجموعات الأربع في §٢ «لا تُزاد» — يلزم قرار بإضافة مجموعات للموارد البشرية |
+| مجموعة تنقّل: الموظفون | الموظفون | القائمة | **منخفضة** | كما أعلاه |
+| مجموعة تنقّل: العمليات | العمليات | القائمة | **منخفضة** | كما أعلاه، و«العمليات» مسجّلة اسمَ شاشة محاسبية |
+| دور: employee | موظف | قائمة الحساب، الصلاحيات | متوسطة | |
+| دور: manager | مدير | قائمة الحساب، الصلاحيات | متوسطة | |
+| دور: hr | الموارد البشرية | قائمة الحساب، الصلاحيات | متوسطة | |
+
+### ١٦-٢ الموافقات والطلبات والخطابات والإجازات
+
+`P` مقترح جديد · `R-نمط` مبني على نمطٍ مسجّل ويُقترح تسجيله بنصّه. المفتاح هو موضعه في `lib/terms.ts`.
+
+| المفتاح | النص | الوسم | ملاحظة |
+|---|---|---|---|
+| `approvals.title` | الموافقات | P | انظر nav.approvals |
+| `approvals.description` | الطلبات التي تنتظر قرارك | P |  |
+| `approvals.empty` | لا شيء ينتظر قرارك. تصل هنا طلبات فريقك فور تقديمها. | P | §٤ |
+| `approvals.submittedAt` | تاريخ التقديم | P |  |
+| `approvals.step` | المرحلة | P |  |
+| `approvals.stepManager` | المدير المباشر | P |  |
+| `approvals.stepHr` | الموارد البشرية | P |  |
+| `approvals.approved` | تم الاعتماد | R-نمط | «تم الاعتماد والرفع…» |
+| `approvals.alreadyDecided` | بُتّ في هذا الطلب قبل قليل. حدّث الصفحة لترى حاله. | P |  |
+| `approvals.notYours` | هذه المرحلة لغيرك. حدّث الصفحة لترى ما ينتظرك. | P |  |
+| `approvals.trail` | مسار الاعتماد | P |  |
+| `requests.title` | الطلبات | P |  |
+| `requests.new` | طلب جديد | P |  |
+| `requests.type` | نوع الطلب | P |  |
+| `requests.addressee` | الجهة الموجَّه إليها | P |  |
+| `requests.addresseeHint` | اتركها فارغة ليُوجَّه الخطاب إلى من يهمه الأمر | P |  |
+| `requests.mine` | طلباتي | P |  |
+| `requests.all` | كل الطلبات | P |  |
+| `requests.empty` | لم تقدّم أي طلب بعد. ابدأ بطلبك الأول. | R-نمط |  |
+| `requests.allEmpty` | لا طلبات بعد. يظهر هنا كل طلب يقدّمه موظف. | R-نمط | §٤ «لا أعضاء بعد…» |
+| `requests.types` | أنواع الطلبات | P |  |
+| `requests.addType` | إضافة نوع | R-نمط | «إضافة ‹مفرد›» |
+| `requests.kind` | الصنف | P |  |
+| `requests.kindLetter` | خطاب | P |  |
+| `requests.kindGeneral` | طلب داخلي | P |  |
+| `requests.template` | قالب الخطاب | P |  |
+| `requests.templateHint` | المتغيّرات: ${vars} | P |  |
+| `requests.chain` | مسار الاعتماد | P |  |
+| `requests.chainManagerHr` | المدير المباشر ثم الموارد البشرية | P |  |
+| `requests.chainHr` | الموارد البشرية وحدها | P |  |
+| `requests.chainManager` | المدير المباشر وحده | P |  |
+| `requests.cancelled` | تم إلغاء الطلب | R-نمط | «تم ‹المصدر›» |
+| `requests.cancelRequest` | إلغاء الطلب | P |  |
+| `requests.letter` | الخطاب | P |  |
+| `letters.toWhom` | إلى من يهمه الأمر | P |  |
+| `letters.ref` | الرقم المرجعي | P |  |
+| `letters.issuedAt` | تاريخ الإصدار | P |  |
+| `letters.verifyHint` | للتحقق من صحة هذا الخطاب امسح الرمز أو افتح الرابط: | P |  |
+| `verify.title` | التحقق من خطاب | P |  |
+| `verify.valid` | خطابٌ صحيح صادر من شركة ناف القانونية | P | الاسم كما في §«رابط التنزيل» |
+| `verify.invalid` | لا خطاب بهذا الرقم المرجعي. تحقّق من الرقم كما ورد في الخطاب. | P |  |
+| `verify.holder` | صاحب الخطاب | P |  |
+| `verify.type` | نوع الخطاب | P |  |
+| `leaves.title` | الإجازات | P |  |
+| `leaves.new` | طلب إجازة | P |  |
+| `leaves.type` | نوع الإجازة | P |  |
+| `leaves.reason` | السبب | P |  |
+| `leaves.attachment` | المستند المؤيد | P |  |
+| `leaves.days` | الأيام | P |  |
+| `leaves.period` | المدة | P |  |
+| `leaves.balanceTitle` | رصيد الإجازة السنوية ${year} | P |  |
+| `leaves.entitled` | المستحق | P |  |
+| `leaves.carried` | المرحَّل والتعديلات | P |  |
+| `leaves.used` | المستخدم | P |  |
+| `leaves.available` | المتاح | P |  |
+| `leaves.sickUsed` | أيام الإجازة المرضية في سنتها | P |  |
+| `leaves.mine` | إجازاتي | P |  |
+| `leaves.empty` | لم تطلب أي إجازة بعد. ابدأ بطلب إجازتك الأولى. | R-نمط |  |
+| `leaves.types` | أنواع الإجازات | P |  |
+| `leaves.holidays` | العطلات الرسمية | P |  |
+| `leaves.balances` | الأرصدة | P |  |
+| `leaves.team` | غياب الفريق | P |  |
+| `leaves.teamHint` | الإجازات المعتمدة وقيد المراجعة خلال الأيام الثلاثين القادمة | P |  |
+| `leaves.teamEmpty` | لا غياب في فريقك خلال الأيام الثلاثين القادمة. | P |  |
+| `leaves.kind.annual` | رصيد سنوي | P |  |
+| `leaves.kind.event` | لكل واقعة | P |  |
+| `leaves.kind.sick` | أدوار المرضية | P |  |
+| `leaves.kind.once` | مرة في الخدمة | P |  |
+| `leaves.kind.open` | بلا رصيد | P |  |
+| `leaves.f.nameAr` | الاسم | P |  |
+| `leaves.f.annualDays` | المدة بالأيام | P |  |
+| `leaves.f.seniorDays` | المدة بعد سنوات الخدمة | P |  |
+| `leaves.f.seniorAfterYears` | سنوات الخدمة للمدة الأعلى | P |  |
+| `leaves.f.maxPerRequest` | الحد الأقصى للطلب | P |  |
+| `leaves.f.minServiceYears` | أقل مدة خدمة بالسنوات | P |  |
+| `leaves.f.paid` | بأجر | P |  |
+| `leaves.f.requiresAttachment` | يتطلب مستنداً مؤيداً | P |  |
+| `leaves.holiday.name` | اسم العطلة | P |  |
+| `leaves.holiday.date` | التاريخ | R-نمط |  |
+| `leaves.holiday.add` | إضافة عطلة | R-نمط |  |
+| `leaves.holiday.empty` | لم تُضِف أي عطلة رسمية بعد. ابدأ بعطلات هذا العام. | R-نمط |  |
+| `leaves.holiday.hint` | تُحتسب أيام الإجازة بالتقويم، والعطلة الرسمية داخل الإجازة السنوية تمدّدها ولا تُخصم منها. | P |  |
+| `leaves.adjust.title` | تعديل الرصيد | P |  |
+| `leaves.adjust.days` | الأيام | P |  |
+| `leaves.adjust.hint` | رقم موجب للإضافة وسالب للخصم، ويُسجَّل في سجلّ التدقيق | P |  |
+| `leaves.adjust.done` | تم تعديل الرصيد | R-نمط |  |
+| `leaves.errors.range` | تاريخ النهاية قبل تاريخ البداية. صحّح التاريخين. | P |  |
+| `leaves.errors.noDays` | لا يوم إجازة في هذه المدة، فكلها عطلات رسمية. غيّر التاريخين. | P |  |
+| `leaves.errors.gender` | هذا النوع لا ينطبق على ملفك. اختر نوعاً آخر. | P |  |
+| `leaves.errors.service` | يُستحق هذا النوع بعد ${years} سنة خدمة متصلة. | P |  |
+| `leaves.errors.once` | يُمنح هذا النوع مرة واحدة في الخدمة، وقد مُنح. | P |  |
+| `leaves.errors.maxPerRequest` | الحد الأقصى لهذا النوع ${max} يوماً. قلّل الأيام. | P |  |
+| `leaves.errors.balance` | المتاح من رصيدك ${available} يوماً. قلّل الأيام. | P |  |
+| `leaves.errors.sickExhausted` | المتبقي من الإجازة المرضية في سنتها ${remaining} يوماً. قلّل الأيام. | P |  |
+| `leaves.errors.overlap` | تتداخل المدة مع إجازة أخرى لك. غيّر التاريخين. | P |  |
+| `leaves.errors.attachment` | أرفق المستند المؤيد لهذا النوع. | P |  |
+| `leaves.errors.duplicateHoliday` | هذا التاريخ مضاف عطلةً من قبل. | P |  |
+**ثلاثة بنود تحتاج قراراً لا تسجيلاً فقط:**
+
+1. **«الموافقات» أم «طابور الاعتماد»** (ثقة متوسطة). الشاشة تجمع الإجازات والطلبات، والسجلّ يسمّي `ListChecks` «طابور الاعتماد» في سياق المراجعة القانونية.
+2. **أسماء أنواع الإجازات** («الإجازة السنوية»، «إجازة الوضع»، «إجازة العدّة»…) مأخوذة من ألفاظ نظام العمل نفسه، ومبذورة في `migrations/0002_seed_types.sql`. هي بيانات تعدّلها الموارد البشرية، لكنها تظهر للموظف، فيُقترح تسجيل الأسماء الافتراضية.
+3. **قالبا الخطابين** (تعريف بالراتب، تعريف بدون راتب) نصّان رسميان مبذوران في الملف نفسه. يلزم أن تراجعهما ناف قبل الاعتماد، **ومنهما اسم الشركة: «شركة ناف القانونية»** المسجّل في §«رابط التنزيل».
+
+### ١٦-٣ الحضور والانصراف
+
+| المفتاح | النص | الوسم | ملاحظة |
+|---|---|---|---|
+| `attendance.title` | الحضور والانصراف | P |  |
+| `attendance.checkIn` | تسجيل الحضور | P |  |
+| `attendance.checkOut` | تسجيل الانصراف | P |  |
+| `attendance.checkedIn` | تم تسجيل الحضور | R-نمط | «تم ‹المصدر›» |
+| `attendance.checkedOut` | تم تسجيل الانصراف | R-نمط |  |
+| `attendance.locating` | جارٍ تحديد الموقع | R-نمط | «جارٍ ‹المصدر›» |
+| `attendance.noLocation` | سُجّل بلا موقع لأن المتصفح لم يُتح موقعك، ويظهر موسوماً خارج النطاق. | P |  |
+| `attendance.alreadyIn` | سجّلت حضورك اليوم من قبل. | P |  |
+| `attendance.notIn` | سجّل حضورك أولاً، ثم انصرافك. | P |  |
+| `attendance.alreadyOut` | اكتمل تسجيل اليوم: حضوراً وانصرافاً. | P |  |
+| `attendance.today` | اليوم | P |  |
+| `attendance.in` | الحضور | P |  |
+| `attendance.out` | الانصراف | P |  |
+| `attendance.late` | التأخير | P |  |
+| `attendance.early` | الخروج المبكر | P |  |
+| `attendance.minutes` | دقيقة | P |  |
+| `attendance.outside` | خارج النطاق | P |  |
+| `attendance.inside` | داخل النطاق | P |  |
+| `attendance.location` | الموقع | P |  |
+| `attendance.distance` | على بعد ${m} م من أقرب موقع | P |  |
+| `attendance.noCheckOut` | بلا انصراف | P |  |
+| `attendance.month` | سجلّ الشهر | P |  |
+| `attendance.monthEmpty` | لا سجلات هذا الشهر بعد. سجّل حضورك اليوم لتبدأ. | R-نمط | §٤ |
+| `attendance.date` | التاريخ | R-نمط |  |
+| `attendance.status.present` | حاضر | P |  |
+| `attendance.status.absent` | غائب | P |  |
+| `attendance.status.leave` | إجازة | P |  |
+| `attendance.status.holiday` | عطلة رسمية | P |  |
+| `attendance.status.weekend` | راحة أسبوعية | P |  |
+| `attendance.correction.title` | طلب تصحيح | P |  |
+| `attendance.correction.subject` | تصحيح حضور | P |  |
+| `attendance.correction.kind` | ما يُصحَّح | P |  |
+| `attendance.correction.both` | الحضور والانصراف | P |  |
+| `attendance.correction.checkIn` | الحضور وحده | P |  |
+| `attendance.correction.checkOut` | الانصراف وحده | P |  |
+| `attendance.correction.inTime` | وقت الحضور | P |  |
+| `attendance.correction.outTime` | وقت الانصراف | P |  |
+| `attendance.correction.reason` | السبب | P |  |
+| `attendance.correction.future` | لا يُصحَّح يومٌ لم يأتِ بعد. | P |  |
+| `attendance.locations.title` | مواقع المكاتب | P |  |
+| `attendance.locations.add` | إضافة موقع | R-نمط |  |
+| `attendance.locations.name` | اسم الموقع | P |  |
+| `attendance.locations.lat` | خط العرض | P |  |
+| `attendance.locations.lng` | خط الطول | P |  |
+| `attendance.locations.radius` | نصف القطر بالمتر | P |  |
+| `attendance.locations.hint` | انقر على الخريطة لوضع الدبوس، أو اسحبه، أو استعمل موقعك الحالي. الدائرة نطاق التسجيل. | P |  |
+| `attendance.locations.myLocation` | موقعي الحالي | P |  |
+| `attendance.locations.empty` | لم تُضِف أي موقع بعد. حدّد موقع المكتب الأول على الخريطة. | R-نمط |  |
+| `attendance.locations.pickFirst` | حدّد الموقع على الخريطة أولاً. | P |  |
+| `attendance.shifts.title` | الدوام | P |  |
+| `attendance.shifts.name` | اسم الدوام | P |  |
+| `attendance.shifts.start` | بداية الدوام | P |  |
+| `attendance.shifts.end` | نهاية الدوام | P |  |
+| `attendance.shifts.grace` | مهلة السماح بالدقائق | P |  |
+| `attendance.shifts.days` | أيام العمل | P |  |
+| `attendance.shifts.endBeforeStart` | نهاية الدوام قبل بدايته. الدوام الليلي غير مدعوم بعد. | P |  |
+| `attendance.shifts.add` | إضافة دوام | R-نمط |  |
+| `attendance.shifts.default` | الافتراضي | P |  |
+| `attendance.shifts.empty` | لم تُضِف دواماً بعد. أضف الدوام الأول ليُحسب التأخير عليه. | R-نمط |  |
+| `attendance.shifts.weekdays` | [الأحد, الاثنين, الثلاثاء, الأربعاء, الخميس, الجمعة, السبت] | P |  |
+| `attendance.report.title` | تقرير الحضور | P |  |
+| `attendance.report.employee` | الموظف | P |  |
+| `attendance.report.day` | يوم | P |  |
+| `attendance.report.monthView` | شهر | P |  |
+| `attendance.report.presentDays` | أيام الحضور | P |  |
+| `attendance.report.absentDays` | أيام الغياب | P |  |
+| `attendance.report.leaveDays` | أيام الإجازة | P |  |
+| `attendance.report.lateTotal` | دقائق التأخير | P |  |
+| `attendance.report.earlyTotal` | دقائق الخروج المبكر | P |  |
+| `attendance.report.outsideCount` | مرات خارج النطاق | P |  |
+| `attendance.report.close` | إقفال اليوم | P |  |
+| `attendance.report.closed` | تم إقفال اليوم — ${n} سجلاً جديداً | R-نمط |  |
+| `attendance.report.closeHint` | يُكتب لكل من لم يسجّل حالُه في ذلك اليوم: غياب أو إجازة أو عطلة أو راحة. يجري آلياً بعد منتصف كل ليلة. | P |  |
+| `attendance.report.closeFuture` | لا يُقفل يومٌ لم ينتهِ بعد. | P |  |
+| `attendance.report.empty` | لا سجلات لهذا اليوم بعد. تظهر هنا مع أول تسجيل. | R-نمط |  |
+| `attendance.report.show` | عرض | P |  |
+
+**بندان يحتاجان قراراً:**
+
+1. **حالات يوم الحضور الخمس** (حاضر، غائب، إجازة، عطلة رسمية، راحة أسبوعية) حالاتٌ تُعرض للمستخدم، فتلزمها — بحكم «لا حالة غير موثّقة» — ألوانٌ وأيقونات مسجّلة. المقترح في ٤-٢.
+2. **وسم «خارج النطاق»** حالةٌ ثانوية على السجلّ لا حالةُ يوم: التسجيل مقبول ومعلَّم (قرار ناف). لونه `warning` مع أيقونة `MapPinOff`.
+
+### ١٦-٤ الرواتب
+
+| المفتاح | النص | الوسم | ملاحظة |
+|---|---|---|---|
+| `payroll.title` | الرواتب | P |  |
+| `payroll.runs` | مسيرات الرواتب | P |  |
+| `payroll.month` | الشهر | R-نمط |  |
+| `payroll.create` | إنشاء المسير | R-نمط | «إنشاء ‹المصدر›» |
+| `payroll.regenerate` | إعادة الاحتساب | P |  |
+| `payroll.regenerated` | تمت إعادة الاحتساب | R-نمط |  |
+| `payroll.empty` | لم تُنشئ أي مسير بعد. اختر الشهر وأنشئ المسير الأول. | R-نمط |  |
+| `payroll.exists` | لهذا الشهر مسير من قبل. افتحه من القائمة. | P |  |
+| `payroll.noEmployees` | لا موظف نشط براتب في هذا الشهر. أدخل عناصر الراتب في ملفات الموظفين. | P |  |
+| `payroll.gross` | الإجمالي | P |  |
+| `payroll.totalDeductions` | الخصومات | P |  |
+| `payroll.net` | الصافي | P |  |
+| `payroll.totalNet` | مجموع الصافي | P |  |
+| `payroll.gosiEmployee` | التأمينات على الموظف | P |  |
+| `payroll.gosiEmployer` | التأمينات على المنشأة | P |  |
+| `payroll.gosiBase` | الأجر الخاضع للاشتراك | P |  |
+| `payroll.paidDays` | أيام الاستحقاق | P |  |
+| `payroll.additions` | الإضافات | P |  |
+| `payroll.deductions` | خصومات أخرى | P |  |
+| `payroll.absence` | خصم الغياب | P |  |
+| `payroll.late` | خصم التأخير | P |  |
+| `payroll.unpaidLeave` | خصم الإجازة بدون أجر | P |  |
+| `payroll.suggested` | مقترح يُراجع قبل الاعتماد | P |  |
+| `payroll.edited` | معدّل يدوياً | P |  |
+| `payroll.editHint` | الخصومات الثلاثة مقترحة من الحضور والإجازات. عدّلها هنا، ولا تكتبها إعادة الاحتساب بعد التعديل. | P |  |
+| `payroll.lateHint` | خصم التأخير جزاءٌ يستند إلى لائحة تنظيم العمل المعتمدة لدى المنشأة. | P |  |
+| `payroll.absentDays` | ${n} يوم غياب | P |  |
+| `payroll.unpaidDays` | ${n} يوم بلا أجر | P |  |
+| `payroll.lateMinutes` | ${n} دقيقة تأخير | P |  |
+| `payroll.warnings.noGosiClass` | لم تُحدَّد فئة التأمينات | P |  |
+| `payroll.warnings.noIban` | لا آيبان في الملف | P |  |
+| `payroll.warnings.negative` | الصافي بالسالب | P |  |
+| `payroll.status.closed` | مقفل | P |  |
+| `payroll.submit` | إرسال للمراجعة | P |  |
+| `payroll.submitted` | تم الإرسال للمراجعة | R-نمط |  |
+| `payroll.close` | إقفال المسير | P |  |
+| `payroll.closed` | تم إقفال المسير | R-نمط |  |
+| `payroll.returnDraft` | إعادة إلى المسودة | P |  |
+| `payroll.returned` | تمت الإعادة إلى المسودة | R-نمط |  |
+| `payroll.selfApprove` | لا يعتمد المسيرَ من أرسله للمراجعة. يعتمده زميلٌ آخر. | P |  |
+| `payroll.locked` | المسير خرج من المسودة فلا يُعدَّل. أعده إلى المسودة أولاً. | P |  |
+| `payroll.closeHint` | بعد الإقفال لا يُعدَّل المسير، وتظهر القسائم للموظفين. | P |  |
+| `payroll.bankFile` | ملف التحويل البنكي | P |  |
+| `payroll.bankHint` | يُتاح بعد الاعتماد. صيغته عامة حتى تُعتمد صيغة البنك أو مُدد. | P |  |
+| `payroll.adjustments.title` | الإضافات والخصومات | P |  |
+| `payroll.adjustments.add` | إضافة بند | R-نمط |  |
+| `payroll.adjustments.addition` | إضافة | P |  |
+| `payroll.adjustments.deduction` | خصم | P |  |
+| `payroll.adjustments.label` | البيان | P |  |
+| `payroll.adjustments.amount` | المبلغ بالريال | P |  |
+| `payroll.adjustments.employee` | الموظف | P |  |
+| `payroll.adjustments.empty` | لا بنود لهذا الشهر. أضف مكافأة أو سلفة أو أي بند آخر. | R-نمط |  |
+| `payroll.adjustments.hint` | تدخل في المسير عند إنشائه أو إعادة احتسابه. | P |  |
+| `payroll.settings.title` | إعدادات التأمينات | P |  |
+| `payroll.settings.cap` | الحد الأعلى للأجر الخاضع بالريال | P |  |
+| `payroll.settings.employee` | على الموظف ٪ | P |  |
+| `payroll.settings.employer` | على المنشأة ٪ | P |  |
+| `payroll.settings.branch.pension` | المعاشات | P |  |
+| `payroll.settings.branch.saned` | التعطّل عن العمل (ساند) | P |  |
+| `payroll.settings.branch.hazards` | الأخطار المهنية | P |  |
+| `payroll.settings.class.saudi_old` | سعودي — النظام السابق | P |  |
+| `payroll.settings.class.saudi_new` | سعودي — النظام الجديد | P |  |
+| `payroll.settings.class.non_saudi` | غير سعودي | P |  |
+| `payroll.settings.class.exempt` | غير مشترك | P |  |
+| `payroll.settings.classLabel` | فئة التأمينات | P |  |
+| `payroll.settings.hint` | القيم المبذورة من نظام التأمينات الاجتماعية (م/273) م8 وم15 وم29 وم44، ومن النظام السابق م18 للمعاشات. راجعها مع المحاسب قبل أول مسير، ولا سيما ساند على النظام السابق. | P |  |
+| `payroll.settings.base` | الأجر الخاضع: الأساسي وبدل السكن النقدي، قبل أي استقطاع (اللائحة التنفيذية م17 وم20). | P |  |
+| `payroll.payslip.title` | قسيمة الراتب | P |  |
+| `payroll.payslip.mine` | قسائمي | P |  |
+| `payroll.payslip.empty` | تظهر قسائمك هنا بعد إقفال أول مسير. | P |  |
+| `payroll.payslip.open` | عرض القسيمة | P |  |
+| `payroll.payslip.earnings` | المستحقات | P |  |
+| `payroll.payslip.deductionsTitle` | الاستقطاعات | P |  |
+| `payroll.payslip.totalDeductions` | مجموع الاستقطاعات | P |  |
+
+**بنود تحتاج قراراً:**
+
+1. **حالات المسير الأربع** (مسودة، قيد المراجعة، معتمد، مقفل): الثلاث الأولى مسجّلة، و«مقفل» مقترحة من المرحلة ٤–٥ بأيقونة `Lock`.
+2. **«فئة التأمينات» حقلٌ جديد في ملف الموظف** يحلّ محلّ خانة «مشمول بالتأمينات الاجتماعية». العمود القديم باقٍ ويُشتقّ من الفئة، فلا مصدران للحقيقة.
+3. **«القيمة المقترحة» للخصومات**: الشاشة تقدّم خصم الغياب والتأخير والإجازة بدون أجر اقتراحاً يراجعه الموظف المختص (قرار ناف)، والتعديل اليدوي موسوم «معدّل يدوياً».
+
+### ١٦-٥ بطاقات العمل الرقمية
+
+| المفتاح | النص | الوسم | ملاحظة |
+|---|---|---|---|
+| `card.org` | شركة ناف القانونية | P | الاسم كما في §«رابط التنزيل» |
+| `card.title` | بطاقتي | P |  |
+| `card.preview` | معاينة | R |  |
+| `card.publicLink` | رابط البطاقة | P |  |
+| `card.copyLink` | نسخ الرابط | R |  |
+| `card.copied` | تم النسخ | R |  |
+| `card.openPublic` | فتح البطاقة | P |  |
+| `card.qr` | رمز البطاقة | P |  |
+| `card.downloadQr` | تنزيل الرمز | R-نمط |  |
+| `card.downloadVcard` | تنزيل جهة الاتصال | R-نمط |  |
+| `card.edit.title` | ما يظهر على بطاقتي | P |  |
+| `card.edit.nameAr` | الاسم على البطاقة | P |  |
+| `card.edit.nameEn` | الاسم بالإنجليزية على البطاقة | P |  |
+| `card.edit.nameHint` | اتركه فارغاً ليظهر اسمك كما في ملفك. | P |  |
+| `card.edit.photo` | الصورة الشخصية | R |  |
+| `card.edit.photoHint` | PNG أو JPEG حتى 2 ميجابايت. | P |  |
+| `card.edit.showMobile` | إظهار جوالي على البطاقة | P |  |
+| `card.edit.showMobileHint` | يظهر للعامة ويُضاف إلى جهة الاتصال المحفوظة. | P |  |
+| `card.edit.noMobile` | لا جوال في ملفك. تضيفه الموارد البشرية. | P |  |
+| `card.edit.fromProfile` | المسمى والقسم والبريد وهاتف العمل من ملفك، وتعدّلها الموارد البشرية. | P |  |
+| `card.edit.photoInvalid` | الصورة PNG أو JPEG حتى 2 ميجابايت. | P |  |
+| `card.inactive` | بطاقتك معطّلة. تفعّلها الموارد البشرية. | P |  |
+| `card.noSlug` | لم يُنشأ رابط لبطاقتك بعد. تنشئه الموارد البشرية من ملفك. | P |  |
+| `card.stats.title` | الإحصاءات | P |  |
+| `card.stats.range` | آخر ‹العدد› يوماً | P |  |
+| `card.stats.page_open` | فتح البطاقة | P |  |
+| `card.stats.vcard_download` | حفظ جهة الاتصال | P |  |
+| `card.stats.wallet_add` | الإضافة إلى المحفظة | P |  |
+| `card.stats.top` | الأكثر زيارة | P |  |
+| `card.stats.visits` | الزيارات | P |  |
+| `card.public.ar.call` | اتصال | P |  |
+| `card.public.ar.whatsapp` | واتساب | R | §«رسالة واتساب» |
+| `card.public.ar.email` | البريد الإلكتروني | R |  |
+| `card.public.ar.save` | حفظ جهة الاتصال | P |  |
+| `card.public.ar.workPhone` | هاتف العمل | P |  |
+| `card.public.ar.mobile` | رقم الجوال | R |  |
+| `card.public.ar.switchLang` | English | P |  |
+| `card.public.ar.notFound` | هذه البطاقة غير متاحة. | P |  |
+| `card.public.en.call` | Call | P |  |
+| `card.public.en.whatsapp` | WhatsApp | P |  |
+| `card.public.en.email` | Email | P |  |
+| `card.public.en.save` | Save contact | P |  |
+| `card.public.en.workPhone` | Work phone | P |  |
+| `card.public.en.mobile` | Mobile | P |  |
+| `card.public.en.switchLang` | العربية | P |  |
+| `card.public.en.notFound` | This card is not available. | P |  |
+| `card.scan.title` | مسح بطاقة ورقية | P |  |
+| `card.scan.hint` | حتى 10 صور في المرة. تُقرأ ثم تُحذف ولا تُحفظ، وتراجع ما قُرئ قبل الحفظ. | P |  |
+| `card.scan.pick` | اختيار الصور | P |  |
+| `card.scan.read` | قراءة البطاقات | P |  |
+| `card.scan.reading` | جارٍ القراءة… | R-نمط |  |
+| `card.scan.tooMany` | حتى 10 صور في المرة. | P |  |
+| `card.scan.badImage` | الصور PNG أو JPEG أو WEBP حتى 5 ميجابايت للصورة. | P |  |
+| `card.scan.unavailable` | قراءة البطاقات غير متاحة الآن. أعد المحاولة لاحقاً، أو أضف جهة الاتصال يدوياً. | P |  |
+| `card.scan.failed` | تعذّرت قراءة ‹العدد› من الصور. أضفها يدوياً. | P |  |
+| `card.scan.review` | راجع ما قُرئ قبل الحفظ | P |  |
+| `card.scan.saveAll` | حفظ جهات الاتصال | P |  |
+| `card.scan.skip` | استبعاد | P |  |
+| `card.scan.saved` | تم حفظ ‹العدد› من جهات الاتصال | R-نمط |  |
+| `card.contacts.title` | جهات الاتصال | P |  |
+| `card.contacts.empty` | امسح بطاقة ورقية أو أضف جهة اتصال لتظهر هنا. | R-نمط |  |
+| `card.contacts.add` | إضافة جهة اتصال | R-نمط |  |
+| `card.contacts.name` | الاسم | R |  |
+| `card.contacts.jobTitle` | المسمى | P |  |
+| `card.contacts.company` | الجهة | P |  |
+| `card.contacts.phone` | الهاتف | P |  |
+| `card.contacts.email` | البريد الإلكتروني | R |  |
+| `card.contacts.website` | الموقع | P |  |
+| `card.contacts.notes` | الملاحظات | R |  |
+| `card.contacts.source` | المصدر | P |  |
+| `card.contacts.scan` | مسح | P |  |
+| `card.contacts.manual` | يدوي | P |  |
+| `card.contacts.owner` | جمعها | P |  |
+| `card.contacts.export` | تصدير | R |  |
+| `card.contacts.removed` | تم الحذف | R |  |
+| `card.contacts.nameOrCompany` | اكتب الاسم أو الجهة على الأقل. | P |  |
+| `card.admin.title` | بطاقات العمل | P |  |
+| `card.admin.employees` | البطاقات | P |  |
+| `card.admin.category` | الفئة | P |  |
+| `card.admin.active` | نشطة | R | §حالات المنصة |
+| `card.admin.inactive` | معطّلة | R |  |
+| `card.admin.enable` | تفعيل | R |  |
+| `card.admin.disable` | تعطيل | R |  |
+| `card.admin.enabled` | تم التفعيل | R-نمط |  |
+| `card.admin.disabled` | تم التعطيل | R-نمط |  |
+| `card.admin.categories` | فئات البطاقات | P |  |
+| `card.admin.categoriesHint` | حتى 5 فئات. ألوانها تُرسل إلى Apple وGoogle Wallet كما هي. | P | العزل كما يفعل isolate() |
+| `card.admin.addCategory` | إضافة فئة | R-نمط |  |
+| `card.admin.catName` | اسم الفئة | P |  |
+| `card.admin.bg` | لون الخلفية | P |  |
+| `card.admin.fg` | لون النص | P |  |
+| `card.admin.colorHint` | بصيغة #RRGGBB | P |  |
+| `card.admin.badColor` | اكتب اللون بصيغة #RRGGBB. | P |  |
+| `card.admin.isDefault` | الفئة الافتراضية | P |  |
+| `card.admin.makeDefault` | جعلها الافتراضية | P |  |
+| `card.admin.maxCategories` | بلغت الفئات حدّها: 5. | P |  |
+| `card.admin.defaultTag` | افتراضية | P |  |
+| `card.admin.noCategory` | تتبع الفئة الافتراضية | P |  |
+| `card.admin.allContacts` | جهات الاتصال المجمّعة | P |  |
+
+**الاسم الإنجليزي للشركة غير مسجّل.** ‏vCard والصفحة الإنجليزية تحملان اسم الشركة بالعربية، والشعار يحمل الهوية في الصفحة. يُسجَّل الاسم الإنجليزي الرسمي قبل الدمج.
+
+### ١٦-٦ بطاقة العمل المطبوعة (CR80)
+
+| المفتاح | النص | الوسم |
+|---|---|---|
+| `card.print.title` | بطاقات العمل للطباعة | P |
+| `card.print.action` | طباعة البطاقات | P |
+| `card.print.preview` | معاينة الطباعة | P |
+| `card.print.sides` / `one` / `two` | الوجه / وجه واحد / وجهان | P |
+| `card.print.scope` / `allActive` | البطاقات / كل البطاقات النشطة | P |
+| `card.print.selectedHint` | أو حدّد موظفين من الجدول أدناه فتُطبع بطاقاتهم وحدهم. | P |
+| `card.print.hint` | مقاس CR80 طولياً مع هامش قصّ 3 ملم، صفحة لكل وجه. الخط المتقطّع خط القصّ ولا يُطبع. | P |
+| `card.print.select` | تحديد للطباعة | P |
+| `card.print.workPhone` / `mobile` / `email` | هاتف العمل / الجوال / البريد | P — مختصرة لضيق البطاقة |
+| `card.print.summary` | ‹العدد› بطاقة · وجهان | P |
+| `card.print.empty` | لا بطاقات نشطة مطابقة للاختيار. | P |
+
+- الأيقونة `Printer` مسجّلة «طباعة».
+- **قرار ناف:** البطاقة طولية في الحالين: المطبوعة بمقاس 53.98 × 85.6 ملم، ومعاينة البطاقة الرقمية بالنسبة نفسها، مأخوذةً من الثابت `CR80` لا من قيمة مكتوبة في الواجهة. بطاقتا Apple وGoogle Wallet طوليتان بتصميم المنصتين.
+- **قرار:** وثيقة الطباعة تحت استثناء الطباعة: قيم حرفية في `lib/print-card.ts` وحده. ألوان الوجه الأمامي ألوان فئة البطاقة نفسها، فتتطابق البطاقة المطبوعة وبطاقة المحفظة. نسخة الشعار تُختار بنصوع الخلفية.
+- **قرار:** ملفات خط IBM Plex Sans Arabic بوزنيها 400 و700 نُسخت كما هي إلى `public/fonts/`، لأن المطبعة قد لا يكون الخط مثبتاً عندها. العائلة واحدة ولا خط جديد.
+
+### ١٦-٧ Apple Wallet وGoogle Wallet
+
+| المفتاح | النص | الوسم |
+|---|---|---|
+| `card.wallet.title` | المحفظة | P |
+| `card.wallet.addApple` / `addGoogle` | إضافة إلى Apple Wallet / إضافة إلى Google Wallet | P |
+| `card.wallet.notConfigured` | إضافة البطاقة إلى المحفظة غير مهيّأة بعد. تكمل الموارد البشرية إعدادها. | P |
+| `card.wallet.hint` | تتحدّث البطاقة في محفظتك تلقائياً عند تغيّر بياناتك. | P |
+| `card.wallet.description` | بطاقة العمل | P |
+| `card.wallet.jobTitle` / `department` / `link` / `news` | المسمى / القسم / البطاقة الرقمية / إشعار | P |
+| `card.wallet.notify.title` | إشعار المحفظة | P |
+| `card.wallet.notify.hint` | يظهر على شاشة القفل لكل من أضاف البطاقة إلى محفظته. | P |
+| `card.wallet.notify.message` / `target` / `all` | نص الإشعار / المستلمون / كل البطاقات | P |
+| `card.wallet.notify.send` / `sent` | إرسال الإشعار / تم الإرسال إلى ‹العدد› بطاقة | R-نمط |
+| `card.wallet.notify.none` / `tooLong` | لا بطاقات نشطة لهذا الاختيار. / الإشعار حتى 150 حرفاً. | P |
+| `card.wallet.notify.history` / `recipients` / `empty` | الإشعارات السابقة / المستلمون / لم يُرسل إشعار بعد. اكتب الأول أعلاه. | P |
+| `card.wallet.status.*` | حال الربط · مهيّأة · غير مهيّأة · تُضاف الشهادات والمفاتيح أسراراً في Cloudflare، لا في الكود. | P |
+
+### ١٦-٨ لوحة التحكم حسب الدور
+
+| المفتاح | النص | الحال |
+|---|---|---|
+| `dashboard.title` | لوحة التحكم | R — Dashboard |
+| `dashboard.welcome` | مرحباً، ‹الاسم› | P. بلا رمز تعبيري، فاستثناء التحية بالرمز التعبيري المسجّل خاص بـ`naf-id` |
+| `dashboard.viewAll` | عرض الكل | P |
+| `dashboard.mine.*` | حضوري اليوم · رصيد إجازتي السنوية · يوماً متاحاً · يوماً قيد المراجعة · طلباتي قيد المراجعة · بطاقتي · آخر قسيمة راتب | P |
+| `dashboard.mine.noAnnual` / `requestsEmpty` / `cardOff` / `payslipEmpty` | نصوص الحالات الفارغة، دعوةً للعمل | R-نمط |
+| `dashboard.team.*` | بانتظار قرارك · فريقي اليوم · الموظفون اليوم · حاضر · متأخر · غائب · في إجازة · لم يسجّل بعد · خارج الدوام | P |
+| `dashboard.hr.*` | وثائق تنتهي خلال 60 يوماً · بعد ‹ن› يوماً · الهوية · الجواز · العقد · مستند · مسير هذا الشهر · طلبات معلّقة في المنصة | P |
+| `dashboard.hr.expired` | منتهٍ | R — Expired |
+| `dashboard.admin.recent` | آخر أحداث سجلّ التدقيق | P |
+
+«خارج الدوام» تجمع العطلة الرسمية والراحة الأسبوعية في خانة واحدة. حالتاهما المفصّلتان في تقرير الحضور كما هما.
+
+### ١٦-٩ مصطلحات أُضيفت مع المراجعة
+
+| المفتاح | النص | الحال |
+|---|---|---|
+| `attendance.correction.payrollClosed` | اعتُمد مسير هذا الشهر، فلا يُصحَّح حضوره. راجع الموارد البشرية لتسوية الفرق في مسير لاحق. | P |
+| `payroll.bankMissingIban` | لم يُنشأ ملف التحويل: موظفون لهم صافٍ مستحق بلا آيبان. أضف الآيبان في ملفاتهم ثم نزّل الملف. | P |
+| `departments.chart` / `noHead` / `cycle` | الهيكل التنظيمي · بلا رئيس · لا يكون القسم تابعاً لأحد أقسامه. اختر قسماً أعلى آخر. | P |
+
+### ١٦-١٠ انتهاء الخدمة والتسوية النهائية
+
+| المفتاح | النص | الحال |
+|---|---|---|
+| `employee.f.terminationDate` | آخر يوم عمل | P |
+| `employee.f.terminationReason` | سبب انتهاء الخدمة | P |
+| `employee.termination.*` | استقالة · إنهاء من صاحب العمل · انتهاء مدة العقد · اتفاق الطرفين · بلوغ سن التقاعد · إغلاق المنشأة أو إنهاء نشاطها · فسخ العقد في إحدى حالات المادة الثمانين · ترك العامل العمل في إحدى حالات المادة الحادية والثمانين · قوة قاهرة · إنهاء العاملة العقد بعد الزواج أو الوضع | P |
+| `employee.settlement.*` | التسوية النهائية · الأجر الفعلي الأخير · مدة الخدمة بالسنوات · المكافأة كاملة · النسبة المستحقة · مكافأة نهاية الخدمة · أيام الإجازة غير المستعملة · بدل الإجازة · إجمالي التسوية · لا شيء / الثلث / الثلثان / كاملة | P |
+| `employee.errors.terminationBeforeHire` | آخر يوم عمل يسبق تاريخ التعيين. صحّح أحد التاريخين. | P |
+| `payroll.eosAward` / `leaveEncashment` | مكافأة نهاية الخدمة · بدل الإجازة غير المستعملة | P |
+
+### ١٦-١١ تنبيه انتهاء الوثائق بالبريد
+
+| المفتاح | النص | الحال |
+|---|---|---|
+| `dashboard.alert.*` | وثائق تنتهي قريباً أو انتهت (‹العدد›) · بلغت هذه الوثائق اليوم إحدى مراحل التنبيه… · الموظف · الوثيقة · تاريخ الانتهاء · المتبقي · اليوم · فتح لوحة التحكم · رسالة آلية من منصة الموارد البشرية في ناف… | P |
+| `dashboard.hr.daysLeft` | صار يميّز العدد: بعد يوم · بعد يومين · بعد ‹٣–١٠› أيام · بعد ‹١١ فأكثر› يوماً | P |
+
+### ١٦-١٢ اسم الشركة بالإنجليزية
+
+| المفتاح | النص | الوسم |
+|---|---|---|
+| `card.orgEn` | NAF LAW COMPANY | P — قرار ناف |
+
+يُكتب في ملف جهة الاتصال حين يُنزَّل من الصفحة الإنجليزية للبطاقة، ويطابق ما في الشعار المرسوم. بطاقتا المحفظة تبقيان بالاسم العربي «شركة ناف القانونية».
+
+### ١٦-١٣ ملف الموظف وما لم يرد في المقترحات
+
+مصطلحاتٌ موسومة `P` في `lib/terms.ts` لم يكتبها ملف المقترحات، نُقلت من الملف نفسه بنصّها.
+
+| المفتاح | النص | الوسم |
+|---|---|---|
+| `status.cancelled` | ملغى | P — أيقونة Ban مقترحة |
+| `status.terminated` | منتهية خدمته | P |
+| `members.noEmployee` | لا سجلّ موظف بهذا البريد | P |
+| `members.colLastSeen` | آخر دخول | P |
+| `auditCols.time` | الوقت | P |
+| `auditCols.actor` | المنفّذ | P |
+| `auditCols.action` | الإجراء | P |
+| `employee.add` | إضافة موظف | P — على نمط «إضافة محتوى» |
+| `employee.sections.job` | المعلومات الوظيفية | P |
+| `employee.sections.identity` | الهوية والإقامة | P |
+| `employee.sections.bank` | الحساب البنكي | P |
+| `employee.sections.documents` | المستندات | P |
+| `employee.f.employeeNo` | الرقم الوظيفي | P |
+| `employee.f.nameAr` | الاسم بالعربية | P |
+| `employee.f.titleAr` | المسمى الوظيفي | P — ورد في السجلّ مرتين، تحقّق |
+| `employee.f.titleEn` | المسمى الوظيفي بالإنجليزية | P |
+| `employee.f.nationality` | الجنسية | P |
+| `employee.f.idType` | نوع الهوية | P |
+| `employee.f.idExpiry` | تاريخ انتهاء الهوية | P |
+| `employee.f.passportNo` | رقم الجواز | P |
+| `employee.f.passportExpiry` | تاريخ انتهاء الجواز | P |
+| `employee.f.birthDate` | تاريخ الميلاد | P |
+| `employee.f.gender` | الجنس | P |
+| `employee.f.contractType` | نوع العقد | P |
+| `employee.f.contractEnd` | تاريخ انتهاء العقد | P |
+| `employee.f.iban` | رقم الآيبان | P |
+| `employee.f.bankName` | اسم البنك | P |
+| `employee.settlement.hint` | تُصرف في مسير شهر آخر يوم عمل، وتُراجع قبل اعتماده. | P |
+| `employee.settlement.missing` | أدخل تاريخ التعيين وآخر يوم عمل وسبب انتهاء الخدمة لاحتساب التسوية. | P |
+| `employee.opt.national` | هوية وطنية | P |
+| `employee.opt.iqama` | إقامة | P |
+| `employee.opt.male` | ذكر | P |
+| `employee.opt.female` | أنثى | P |
+| `employee.opt.fixed` | محدد المدة | P |
+| `employee.opt.indefinite` | غير محدد المدة | P |
+| `employee.salary.basic` | الراتب الأساسي | P |
+| `employee.salary.transport` | بدل النقل | P |
+| `employee.salary.other` | بدلات أخرى | P |
+| `employee.salary.total` | إجمالي الراتب | P |
+| `employee.salary.effectiveFrom` | يسري من | P |
+| `employee.docs.kind` | نوع المستند | P |
+| `employee.docs.certificate` | شهادة | P |
+| `employee.import.title` | استيراد الموظفين | P |
+| `employee.import.hint` | ملف CSV على قالب الاستيراد. يُطابَق الموظف برقمه الوظيفي: الموجود يُحدَّث والجديد يُضاف. | P |
+| `employee.errors.duplicateEmail` | البريد مسجّل لموظف آخر | P |
+| `employee.errors.duplicateNo` | الرقم الوظيفي مسجّل لموظف آخر | P |
+| `departments.add` | إضافة قسم | P |
+| `departments.name` | اسم القسم | P |
+| `departments.head` | رئيس القسم | P |
+| `departments.parent` | القسم الأعلى | P |
+| `departments.count` | عدد الموظفين | P |
+| `card.edit.photoHint` | \u2068PNG\u2069 أو \u2068JPEG\u2069 حتى \u20682\u2069 ميجابايت. | P |
+| `card.edit.photoInvalid` | الصورة \u2068PNG\u2069 أو \u2068JPEG\u2069 حتى \u20682\u2069 ميجابايت. | P |
+| `card.scan.hint` | حتى \u206810\u2069 صور في المرة. تُقرأ ثم تُحذف ولا تُحفظ، وتراجع ما قُرئ قبل الحفظ. | P |
+| `card.scan.tooMany` | حتى \u206810\u2069 صور في المرة. | P |
+| `card.scan.badImage` | الصور \u2068PNG\u2069 أو \u2068JPEG\u2069 أو \u2068WEBP\u2069 حتى \u20685\u2069 ميجابايت للصورة. | P |
+| `card.wallet.addApple` | إضافة إلى \u2068Apple Wallet\u2069 | P — بديل نصّي حتى تُعتمد شارة Apple الرسمية |
+| `card.wallet.addGoogle` | إضافة إلى \u2068Google Wallet\u2069 | P — بديل نصّي حتى تُعتمد شارة Google الرسمية |
+| `card.wallet.notify.tooLong` | الإشعار حتى \u2068150\u2069 حرفاً. | P |
+| `card.wallet.status.apple` | \u2068Apple Wallet\u2069 | P |
+| `card.wallet.status.google` | \u2068Google Wallet\u2069 | P |
+| `card.admin.categoriesHint` | حتى \u20685\u2069 فئات. ألوانها تُرسل إلى \u2068Apple\u2069 و\u2068Google Wallet\u2069 كما هي. | P — العزل كما يفعل isolate() |
+| `card.admin.colorHint` | بصيغة \u2068#RRGGBB\u2069 | P |
+| `card.admin.badColor` | اكتب اللون بصيغة \u2068#RRGGBB\u2069. | P |
+| `card.admin.maxCategories` | بلغت الفئات حدّها: \u20685\u2069. | P |
+| `dashboard.mine.noAnnual` | لم يُضبط نوع الإجازة السنوية بعد. تضبطه الموارد البشرية من الإعدادات. | P |
+| `dashboard.hr.expiring` | وثائق تنتهي خلال \u206860\u2069 يوماً | P — العزل كما يفعل isolate() |
