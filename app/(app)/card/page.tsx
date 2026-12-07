@@ -9,7 +9,7 @@ import { Input, Textarea } from "@/components/common/controls"
 import { ActionForm, FormField, SubmitBar } from "@/components/common/action-form"
 import { PageHeader } from "@/components/common/page-header"
 import { NafLogo } from "@/components/naf-logo"
-import { AppleWalletBadge } from "@/components/card/apple-wallet-badge"
+import { WalletAdd, type WalletCardPreview } from "@/components/card/wallet-add"
 import { CardShare } from "@/components/card/card-share"
 import { CardStats } from "@/components/card/stats"
 import { ContactsTable } from "@/components/card/contacts-table"
@@ -26,6 +26,8 @@ import { getEnv } from "@/lib/db"
 import { walletStatus } from "@/lib/wallet/sync"
 import type { WalletEnv } from "@/lib/wallet/config"
 import { cn } from "@/lib/utils"
+import { DEFAULT_CARD_COLORS } from "@/lib/card"
+import { isDark } from "@/lib/color"
 import { PHOTO_ACCEPT } from "@/lib/photo-types"
 import { T } from "@/lib/terms"
 
@@ -47,6 +49,23 @@ export default async function MyCardPage({ searchParams }: { searchParams: Promi
   ])
   const url = card ? `${originOf(h)}/c/${card.slug}` : null
   const wallet = walletStatus(getEnv() as CloudflareEnv & WalletEnv)
+  // معاينة المحفظتين بما يُرسل إليهما: لونا الفئة وصورتاها وشعار البطاقة وQR الصفحة العامة.
+  const walletBg = category?.bgColor ?? DEFAULT_CARD_COLORS.bg
+  const walletPreview = (image: string | null): WalletCardPreview | null =>
+    card
+      ? {
+          name: card.nameAr,
+          title: card.titleAr ?? null,
+          department: card.departmentAr ?? null,
+          bg: walletBg,
+          fg: category?.fgColor ?? DEFAULT_CARD_COLORS.fg,
+          logo: `/api/public/wallet/${isDark(walletBg) ? "logo-light" : "logo-dark"}@3x.png`,
+          image,
+          qr: url ? qrSvg(url, C.qr) : null,
+        }
+      : null
+  const applePreview = walletPreview(category?.appleStripKey ? designUrl("", category.id, "apple", category.appleStripKey) : null)
+  const googlePreview = walletPreview(category?.googleHeroKey ? designUrl("", category.id, "google", category.googleHeroKey) : null)
 
   return (
     <Page width="wide">
@@ -187,13 +206,8 @@ export default async function MyCardPage({ searchParams }: { searchParams: Promi
               <CardContent className="flex flex-wrap gap-4">
                 {/* الشارتان الرسميتان كما وردتا من Apple وGoogle، بلا تعديل — naf-terms.md §١٦-٧.
                     الاسم المقروء نصُّ الشارة نفسه. */}
-                {wallet.apple && <AppleWalletBadge />}
-                {wallet.google && (
-                  <a href="/api/wallet/google/save" className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/brand/wallet/google-wallet-ar.svg" alt={C.wallet.addGoogle} className="h-12 w-auto" />
-                  </a>
-                )}
+                {wallet.apple && applePreview && <WalletAdd kind="apple" preview={applePreview} />}
+                {wallet.google && googlePreview && <WalletAdd kind="google" preview={googlePreview} />}
               </CardContent>
             )}
           </Card>
