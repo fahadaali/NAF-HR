@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 // لأن النص متعدّد الأسطر يكبر بمحتواه — والمقاسات الثلاثة تحكم النص لا الارتفاع.
 const textareaVariants = cva(
   cn(
-    "flex w-full rounded-md border border-border bg-card text-foreground",
+    "flex w-full rounded-sm border border-border bg-card text-foreground",
     "text-start shadow-xs transition-colors",
     "placeholder:text-muted-foreground",
     "hover:border-ring",

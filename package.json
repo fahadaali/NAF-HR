@@ -28,7 +28,7 @@
     "fflate": "0.8.3",
     "leaflet": "1.9.4",
     "lucide-react": "1.27.0",
-    "naf-auth": "github:fahadaali/naf-auth#v3.4.0",
+    "naf-auth": "github:fahadaali/naf-auth#v3.5.0",
     "next": "16.5.0",
     "node-forge": "1.4.4",
     "qrcode-generator": "2.0.4",

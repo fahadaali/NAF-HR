@@ -18,6 +18,6 @@
     "hooks": "@/hooks"
   },
   "registries": {
-    "@naf": "https://raw.githubusercontent.com/fahadaali/naf-ui/v1.74.1/public/r/{name}.json"
+    "@naf": "https://raw.githubusercontent.com/fahadaali/naf-ui/v2.48.1/public/r/{name}.json"
   }
 }
