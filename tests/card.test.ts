@@ -15,6 +15,7 @@ const base = {
   cardShowMobile: 0,
   cardSlug: "sara-alotaibi",
   photoKey: null,
+  accountPicture: null,
 }
 
 describe("البطاقة العامة", () => {
@@ -25,6 +26,11 @@ describe("البطاقة العامة", () => {
   it("اسم العرض يغلب اسم الملف", () => {
     expect(publicCard({ ...base, cardNameAr: "م. سارة" }, null)?.nameAr).toBe("م. سارة")
     expect(publicCard({ ...base, cardNameAr: "  " }, null)?.nameAr).toBe("سارة العتيبي")
+  })
+  it("الصورة: المرفوعة أو صورة حساب المركز", () => {
+    expect(publicCard(base, null)?.hasPhoto).toBe(false)
+    expect(publicCard({ ...base, accountPicture: "https://app.naflaw.sa/p.jpg" }, null)?.hasPhoto).toBe(true)
+    expect(publicCard({ ...base, photoKey: "photos/e/1" }, null)?.hasPhoto).toBe(true)
   })
   it("بلا رابط لا بطاقة", () => {
     expect(publicCard({ ...base, cardSlug: null }, null)).toBeNull()

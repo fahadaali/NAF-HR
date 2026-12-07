@@ -7,7 +7,7 @@
   هي مصدر بيانات الموظفين؛ والداخل يُطابَق بسجلّ موظف بالبريد.
 - **التصميم** من سجلّ `fahadaali/naf-ui` على الإصدار في `.naf-version`.
   اقرأ `CLAUDE.md` قبل أي تعديل في الواجهة.
-- **الاستضافة** كلها على Cloudflare: Workers (عبر OpenNext) وD1 وKV وR2 وWorkers AI.
+- **الاستضافة** كلها على Cloudflare: Workers (عبر OpenNext) وD1 وKV وR2 وWorkers AI وImages (تحويل صور الموظفين إلى JPEG عند الرفع).
 
 ## التشغيل المحلي
 
