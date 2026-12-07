@@ -1,16 +1,18 @@
-import { asc } from "drizzle-orm"
+import { asc, eq } from "drizzle-orm"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/common/controls"
 import { Select } from "@/components/common/controls"
-import { Textarea } from "@/components/common/controls"
+import { TemplateField } from "@/components/requests/template-field"
 import { ActionForm, FormField, SubmitBar } from "@/components/common/action-form"
 import { Forbidden } from "@/components/common/forbidden"
 import { saveRequestType } from "@/lib/actions/requests"
 import { CHAINS, parseChain } from "@/lib/approvals-core"
 import { userWith } from "@/lib/auth/session"
 import { getDb, schema } from "@/lib/db"
-import { LETTER_VARIABLES } from "@/lib/letters"
+import { LETTER_VARIABLES, letterVariables } from "@/lib/letters"
+import { companyName } from "@/lib/org"
+import { getOrg } from "@/lib/settings-server"
 import { T } from "@/lib/terms"
 
 const R = T.requests
@@ -28,9 +30,20 @@ function chainKey(json: string): string {
 type RequestType = typeof schema.requestTypes.$inferSelect
 
 export default async function RequestTypesPage() {
-  const { allowed } = await userWith("requests.manage")
+  const { user, allowed } = await userWith("requests.manage")
   if (!allowed) return <Forbidden />
-  const types = await getDb().select().from(schema.requestTypes).orderBy(asc(schema.requestTypes.nameAr))
+  const db = getDb()
+  const [types, salary, org] = await Promise.all([
+    db.select().from(schema.requestTypes).orderBy(asc(schema.requestTypes.nameAr)),
+    db.select().from(schema.salaryComponents).where(eq(schema.salaryComponents.employeeId, user.employee.id)),
+    getOrg(),
+  ])
+  // المعاينة بملف من يحرّر القالب: قيمٌ تجريبية حقيقية الشكل لا مخترعة
+  const sample = letterVariables(user.employee, {
+    addressee: null,
+    salaryHalalas: salary.reduce((sum, c) => sum + c.amount, 0),
+    company: companyName(org),
+  })
 
   return (
     <>
@@ -39,9 +52,12 @@ export default async function RequestTypesPage() {
           <Card key={t.id}>
             <CardHeader>
               <CardTitle>{t.nameAr}</CardTitle>
+              <CardDescription>
+                {R.route}: {t.kind === "letter" && t.autoIssue === 1 ? R.autoIssue : CHAIN_LABELS[chainKey(t.approvalChain)]}
+              </CardDescription>
             </CardHeader>
             <CardContent>
-              <TypeForm type={t} />
+              <TypeForm type={t} sample={sample} />
             </CardContent>
           </Card>
         ))}
@@ -50,7 +66,7 @@ export default async function RequestTypesPage() {
             <CardTitle>{R.addType}</CardTitle>
           </CardHeader>
           <CardContent>
-            <TypeForm />
+            <TypeForm sample={sample} />
           </CardContent>
         </Card>
       </div>
@@ -58,7 +74,7 @@ export default async function RequestTypesPage() {
   )
 }
 
-function TypeForm({ type }: { type?: RequestType }) {
+function TypeForm({ type, sample }: { type?: RequestType; sample: Record<string, string> }) {
   const p = type?.id ?? "new"
   const vars = LETTER_VARIABLES.map((v) => `{{${v}}}`).join("، ")
   return (
@@ -83,8 +99,23 @@ function TypeForm({ type }: { type?: RequestType }) {
           </Select>
         </FormField>
         <FormField name="template" label={R.template} htmlFor={`${p}-template`} hint={R.templateHint(vars)} className="sm:col-span-3">
-          <Textarea id={`${p}-template`} name="template" rows={6} defaultValue={type?.template ?? ""} dir="auto" />
+          <TemplateField id={`${p}-template`} defaultValue={type?.template ?? ""} sample={sample} />
         </FormField>
+        <div className="flex flex-col gap-1 sm:col-span-3">
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              name="autoIssue"
+              defaultChecked={type?.autoIssue === 1}
+              aria-describedby={`${p}-auto-hint`}
+              className="size-4 accent-primary"
+            />
+            {R.autoIssue}
+          </label>
+          <p id={`${p}-auto-hint`} className="text-sm text-muted-foreground">
+            {R.autoIssueHint}
+          </p>
+        </div>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="active" defaultChecked={type ? type.active === 1 : true} className="size-4 accent-primary" />
           {R.active}

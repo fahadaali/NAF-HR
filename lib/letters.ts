@@ -8,6 +8,7 @@ export interface LetterEmployee {
   titleAr: string | null
   hireDate: string | null
   gender: string | null
+  terminationDate?: string | null
 }
 
 /** المتغيّرات المتاحة في القوالب — تُعرض في شاشة أنواع الطلبات. */
@@ -22,6 +23,8 @@ export const LETTER_VARIABLES = [
   "earns",
   "request",
   "company",
+  "endDate",
+  "worked",
 ] as const
 
 /**
@@ -44,6 +47,9 @@ export function letterVariables(
     earns: female ? "وتتقاضى" : "ويتقاضى",
     request: female ? "طلبها" : "طلبه",
     company: opts.company,
+    // شهادة الخبرة: تاريخ انتهاء الخدمة، أو «تاريخه» لمن على رأس العمل (§١٦-١٧)
+    endDate: employee.terminationDate ? formatDate(employee.terminationDate) : T.letters.untilNow,
+    worked: female ? "عملت" : "عمل",
   }
 }
 

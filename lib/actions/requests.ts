@@ -9,6 +9,7 @@ import { getDb, schema } from "@/lib/db"
 import { newId } from "@/lib/ids"
 import { CHAINS, parseChain } from "@/lib/approvals-core"
 import { skipPending, startApproval } from "@/lib/approvals"
+import { issueLetter } from "@/lib/letters-server"
 import { done, fail, str, type FormState } from "@/lib/forms"
 import { T } from "@/lib/terms"
 
@@ -28,6 +29,8 @@ export async function submitRequest(_: FormState, formData: FormData): Promise<F
   // الطلب الداخلي بلا تفاصيل لا يقول ما يُطلب
   if (type.kind === "general" && !details) return fail("", { details: T.errors.required })
 
+  // الإصدار الآلي للخطابات وحدها: الطلب الداخلي لا خطاب له (§١٦-١٧)
+  const auto = type.kind === "letter" && type.autoIssue === 1
   const id = newId("req_")
   await db.insert(schema.requests).values({
     id,
@@ -35,7 +38,14 @@ export async function submitRequest(_: FormState, formData: FormData): Promise<F
     requestTypeId: type.id,
     addressee: type.kind === "letter" ? addressee : null,
     details,
+    status: auto ? "approved" : "pending",
   })
+  if (auto) {
+    const ref = await issueLetter(id, user.employee.id)
+    await audit({ actorId: user.userId, action: "request.autoIssue", entity: "request", entityId: id, after: { type: type.id, letter: ref } })
+    revalidatePath("/requests")
+    return done(T.requests.issued)
+  }
   await startApproval("request", id, user.employee, parseChain(type.approvalChain))
   await audit({ actorId: user.userId, action: "request.submit", entity: "request", entityId: id, after: { type: type.id } })
   revalidatePath("/requests")
@@ -77,6 +87,7 @@ export async function saveRequestType(id: string | null, _: FormState, formData:
     kind,
     template: kind === "letter" ? template : null,
     approvalChain: JSON.stringify(chain),
+    autoIssue: kind === "letter" && formData.get("autoIssue") === "on" ? 1 : 0,
     active: formData.get("active") === "on" ? 1 : 0,
   }
   const db = getDb()
