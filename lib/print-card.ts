@@ -11,12 +11,13 @@ import { formatPhone } from "@/lib/format"
 import type { PublicCard } from "@/lib/card"
 import { T } from "@/lib/terms"
 import { isDark, luminance } from "@/lib/color"
+import { CR80 } from "@/lib/print-card-size"
+export { CR80 }
 
 export { luminance }
 
 export type PrintSides = 1 | 2
 
-export const CR80 = { width: 53.98, height: 85.6, bleed: 3, safe: 3 }
 
 export interface PrintCardInput {
   card: PublicCard
@@ -24,6 +25,8 @@ export interface PrintCardInput {
   qrSvg: string
   bg: string
   fg: string
+  /** التصميم المطبوع للفئة: صورة تغطّي الصفحة بهامش قصّها، وهل ترسم المنصة الشعار فوقها */
+  design?: { url: string; logo: boolean } | null
 }
 
 /** على خلفية داكنة تُستعمل النسخة البيضاء من الشعار. */
@@ -64,18 +67,21 @@ export function printCardsDocument(input: { cards: PrintCardInput[]; sides: Prin
   const inset = bleed + safe
 
   const pages = input.cards
-    .map(({ card, url, qrSvg, bg, fg }) => {
-      const logo = logoFor(bg, input.origin)
+    .map(({ card, url, qrSvg, bg, fg, design }) => {
+      // التصميم بمقاس الصفحة مع هامش القصّ (lib/card-design.ts)، فيغطّيها كما هو. لون الفئة تحته
+      // يبقى ظاهراً من أجزائه الشفافة. «بدون شعار»: الشعار في التصميم نفسه فلا يُرسم فوقه.
+      const art = design ? `;background-image:url('${escapeHtml(design.url)}');background-size:cover;background-position:center` : ""
+      const logoTag = design && !design.logo ? "" : `<img class="logo" src="${escapeHtml(logoFor(bg, input.origin))}" alt="">`
       if (input.sides === 1) {
-        return `<section class="page front single" style="background:${bg};color:${fg}">
-  <img class="logo" src="${escapeHtml(logo)}" alt="">
+        return `<section class="page front single" style="background:${bg};color:${fg}${art}">
+  ${logoTag}
   ${identity(card)}
   <div class="qr small">${qr(qrSvg)}</div>
   ${contacts(card)}
 </section>`
       }
-      return `<section class="page front" style="background:${bg};color:${fg}">
-  <img class="logo" src="${escapeHtml(logo)}" alt="">
+      return `<section class="page front" style="background:${bg};color:${fg}${art}">
+  ${logoTag}
   ${identity(card)}
 </section>
 <section class="page back">

@@ -17,6 +17,7 @@ export interface WalletEnv {
   APNS_RELAY_TOKEN?: string
   GOOGLE_WALLET_ISSUER_ID?: string
   GOOGLE_WALLET_SA?: string // JSON حساب الخدمة كاملاً
+  FILES?: R2Bucket // تصاميم الفئات (شريط Apple) — lib/card-design.ts
 }
 
 export interface AppleConfig {

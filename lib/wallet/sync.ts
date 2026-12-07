@@ -12,6 +12,7 @@ import { T } from "../terms"
 import { appleConfig, apnsConfig, googleConfig, publicOrigin, type WalletEnv } from "./config"
 import { buildPkpass, newAuthToken, type PassContent } from "./apple"
 import { pushPassUpdate } from "./apns"
+import { designUrl, scaleKey } from "../card-design"
 import { accessToken, callbackUrlOf, genericObject, patchObject, saveUrl, syncClass } from "./google"
 
 export type Db = DrizzleD1Database<typeof schema>
@@ -26,6 +27,9 @@ export interface CardData {
   bg: string
   fg: string
   categoryId: string | null
+  /** مفتاحا تصميم الفئة في R2 للمحفظتين */
+  appleStripKey: string | null
+  googleHeroKey: string | null
   /** البطاقة تُعرض؟ موظف نشط وبطاقته مفعّلة */
   active: boolean
   news: string | null
@@ -56,6 +60,8 @@ export async function cardData(db: Db, employeeId: string): Promise<CardData | n
     bg: category?.bgColor ?? DEFAULT_CARD_COLORS.bg,
     fg: category?.fgColor ?? DEFAULT_CARD_COLORS.fg,
     categoryId: category?.id ?? null,
+    appleStripKey: category?.appleStripKey ?? null,
+    googleHeroKey: category?.googleHeroKey ?? null,
     active: employee.status === "active" && employee.cardActive === 1,
     news: news[0]?.message ?? null,
   }
@@ -84,6 +90,17 @@ export async function ensurePass(db: Db, employeeId: string, platform: Platform)
   return (await find())!
 }
 
+/** شريط Apple بمقاييسه الثلاثة من R2، أو null إن غاب أحدها — فتبقى البطاقة بلونها. */
+async function appleStrip(env: WalletEnv, key: string | null): Promise<PassContent["strip"]> {
+  if (!key || !env.FILES) return null
+  const read = async (scale: number) => {
+    const o = await env.FILES!.get(scaleKey(key, scale))
+    return o ? new Uint8Array(await o.arrayBuffer()) : null
+  }
+  const [a, b, c] = await Promise.all([read(1), read(2), read(3)])
+  return a && b && c ? { 1: a, 2: b, 3: c } : null
+}
+
 export function passContent(d: CardData, serial: string, authToken: string, origin: string): PassContent {
   return {
     card: d.card,
@@ -109,7 +126,8 @@ export async function applePass(db: Db, env: WalletEnv, serial: string): Promise
   if (!pass) return null
   const d = await cardData(db, pass.employeeId)
   if (!d) return null
-  return { bytes: buildPkpass(passContent(d, pass.serial, pass.authToken, origin), cfg), updatedAt: pass.updatedAt }
+  const content = { ...passContent(d, pass.serial, pass.authToken, origin), strip: await appleStrip(env, d.appleStripKey) }
+  return { bytes: buildPkpass(content, cfg), updatedAt: pass.updatedAt }
 }
 
 function googleObjectFor(d: CardData, serial: string, origin: string, cfg: NonNullable<ReturnType<typeof googleConfig>>) {
@@ -120,6 +138,7 @@ function googleObjectFor(d: CardData, serial: string, origin: string, cfg: NonNu
       origin,
       bg: d.bg,
       logoUrl: `${origin}/api/public/wallet/${isDark(d.bg) ? "logo-light" : "logo-dark"}@3x.png`,
+      heroUrl: d.googleHeroKey && d.categoryId ? designUrl(origin, d.categoryId, "google", d.googleHeroKey) : null,
       org: T.card.org,
       labels: { email: T.card.public.ar.email, workPhone: T.card.public.ar.workPhone, mobile: T.card.public.ar.mobile, link: W.link },
       active: d.active,
