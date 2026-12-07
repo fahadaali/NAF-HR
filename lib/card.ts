@@ -15,6 +15,7 @@ export interface CardSource {
   cardShowMobile: number
   cardSlug: string | null
   photoKey: string | null
+  accountPicture: string | null
 }
 
 export interface PublicCard {
@@ -44,7 +45,8 @@ export function publicCard(e: CardSource, dept: { nameAr: string; nameEn: string
     email: e.email,
     workPhone: e.workPhone,
     mobile: e.cardShowMobile ? e.mobile : null,
-    hasPhoto: Boolean(e.photoKey),
+    // المرفوعة أولاً، وإلا صورة حساب المركز — lib/photo.ts › cardPhoto
+    hasPhoto: Boolean(e.photoKey || e.accountPicture),
   }
 }
 

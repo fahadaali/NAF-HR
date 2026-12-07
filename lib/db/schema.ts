@@ -89,6 +89,9 @@ export const employees = sqliteTable(
     bankName: text("bank_name"),
     gosiApplicable: integer("gosi_applicable").notNull().default(1),
     photoKey: text("photo_key"),
+    // صورة حساب الموظف في المركز (مطالبة picture من naf-id)، تُحدَّث عند كل دخول.
+    // صورة البطاقة الافتراضية ما لم يُرفع photoKey — lib/photo.ts › cardPhoto
+    accountPicture: text("account_picture"),
     cardSlug: text("card_slug"),
     cardCategoryId: text("card_category_id"),
     // ما يعدّله الموظف في بطاقته: اسم العرض وإظهار الجوال (مغلق افتراضياً — قرار ناف)

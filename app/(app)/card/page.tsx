@@ -24,6 +24,7 @@ import { getEnv } from "@/lib/db"
 import { walletStatus } from "@/lib/wallet/sync"
 import type { WalletEnv } from "@/lib/wallet/config"
 import { cn } from "@/lib/utils"
+import { PHOTO_ACCEPT } from "@/lib/photo-types"
 import { T } from "@/lib/terms"
 
 const C = T.card
@@ -142,7 +143,7 @@ export default async function MyCardPage({ searchParams }: { searchParams: Promi
                   <Input id="card-name-en" name="cardNameEn" dir="ltr" defaultValue={employee.cardNameEn ?? ""} placeholder={employee.nameEn ?? ""} maxLength={80} />
                 </FormField>
                 <FormField name="photo" label={E.photo} htmlFor="card-photo" hint={E.photoHint}>
-                  <Input id="card-photo" name="photo" type="file" accept="image/png,image/jpeg" />
+                  <Input id="card-photo" name="photo" type="file" accept={PHOTO_ACCEPT} />
                 </FormField>
                 <div className="flex flex-col gap-1">
                   <label className="flex items-center gap-2 text-sm font-medium">

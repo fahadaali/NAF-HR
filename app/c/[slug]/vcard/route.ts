@@ -1,9 +1,11 @@
 import { cardBySlug, logScan, originOf } from "@/lib/card-server"
 import { vcard } from "@/lib/card"
-import { getEnv } from "@/lib/db"
+import { cardPhoto } from "@/lib/photo"
 import { T } from "@/lib/terms"
 
 const PHOTO_LIMIT = 256 * 1024
+// ما تقبله الهواتف في PHOTO. المرفوعة JPEG دائماً، وصورة المركز قد تأتي بغيرها فتُترك.
+const VCARD_TYPES: Record<string, string> = { "image/jpeg": "JPEG", "image/png": "PNG", "image/gif": "GIF" }
 
 /** ملف جهة الاتصال. الصورة تُضمَّن إن صغرت، فبعض الهواتف يرفض الملف الكبير. */
 export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
@@ -13,14 +15,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const { employee, card } = found
 
   let photo: { type: string; base64: string } | undefined
-  if (employee.photoKey) {
-    const object = await getEnv().FILES.get(employee.photoKey)
-    if (object && object.size <= PHOTO_LIMIT) {
-      const bytes = new Uint8Array(await object.arrayBuffer())
-      let bin = ""
-      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
-      photo = { type: object.httpMetadata?.contentType === "image/png" ? "PNG" : "JPEG", base64: btoa(bin) }
-    }
+  const stored = await cardPhoto(employee)
+  const vcardType = stored && VCARD_TYPES[stored.contentType]
+  if (stored && vcardType && stored.bytes.byteLength <= PHOTO_LIMIT) {
+    const bytes = new Uint8Array(stored.bytes)
+    let bin = ""
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+    photo = { type: vcardType, base64: btoa(bin) }
   }
 
   await logScan(employee.id, "vcard_download", request.headers)

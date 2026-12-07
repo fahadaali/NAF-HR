@@ -37,6 +37,8 @@
   "kv_namespaces": [{ "binding": "AUTH_KV" }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "naf-hr-files" }],
   "ai": { "binding": "AI" },
+  // تحويل صور الموظفين إلى JPEG عند الرفع (HEIC وAVIF وWebP وغيرها) — lib/photo.ts
+  "images": { "binding": "IMAGES" },
   // تحديثات بطاقات المحفظة تُرسل دفعاتٍ خارج طلب المستخدم — lib/wallet/queue.ts وworker.ts
   "queues": {
     "producers": [{ "binding": "WALLET_QUEUE", "queue": "naf-hr-wallet" }],

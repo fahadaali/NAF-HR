@@ -10,7 +10,7 @@ import { getDb, schema } from "@/lib/db"
 import { newId } from "@/lib/ids"
 import { done, fail, str, type FormState } from "@/lib/forms"
 import { formatNumber, isolate } from "@/lib/format"
-import { PHOTO_MAX, PHOTO_TYPES, storePhoto } from "@/lib/photo"
+import { isAcceptedPhoto, storePhoto } from "@/lib/photo"
 import { scanImage, ScanUnavailable } from "@/lib/scan"
 import type { ScannedContact } from "@/lib/card"
 import { enqueueWalletUpdate } from "@/lib/wallet/queue"
@@ -23,18 +23,20 @@ const C = T.card
 export async function saveMyCard(_: FormState, formData: FormData): Promise<FormState> {
   const user = await assertPermission("self")
   const photo = formData.get("photo")
-  if (photo instanceof File && photo.size > 0 && (photo.size > PHOTO_MAX || !PHOTO_TYPES.includes(photo.type))) {
-    return fail("", { photo: C.edit.photoInvalid })
-  }
+  const hasUpload = photo instanceof File && photo.size > 0
+  if (hasUpload && !isAcceptedPhoto(photo)) return fail("", { photo: C.edit.photoInvalid })
   const db = getDb()
   const before = await db.query.employees.findFirst({ where: eq(schema.employees.id, user.employee.id) })
   if (!before) return fail(T.errors.notFound)
+  // صيغة مقبولة لم تُقرأ صورةً (ملف تالف أو امتداد مضلِّل): تُرفض ولا يُحفظ غيرها
+  const uploaded = hasUpload ? await storePhoto(before.id, formData) : null
+  if (hasUpload && !uploaded) return fail("", { photo: C.edit.photoInvalid })
 
   const values = {
     cardNameAr: str(formData, "cardNameAr").slice(0, 80) || null,
     cardNameEn: str(formData, "cardNameEn").slice(0, 80) || null,
     cardShowMobile: formData.get("cardShowMobile") === "on" ? 1 : 0,
-    photoKey: (await storePhoto(before.id, formData)) ?? before.photoKey,
+    photoKey: uploaded ?? before.photoKey,
   }
   await db.update(schema.employees).set(values).where(eq(schema.employees.id, before.id))
   await audit({

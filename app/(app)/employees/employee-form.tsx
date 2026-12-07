@@ -9,6 +9,7 @@ import { Field, FieldGrid, FormSection } from "@/components/common/field"
 import { useSubmit } from "@/components/common/action-form"
 import type { EmployeeFormState } from "@/lib/actions/employees"
 import { TERMINATION_REASONS } from "@/lib/settlement"
+import { PHOTO_ACCEPT } from "@/lib/photo-types"
 import { T } from "@/lib/terms"
 
 type Option = { id: string; label: string }
@@ -107,7 +108,7 @@ export function EmployeeForm({
           ])}
           {text("nationality", F.nationality)}
           <Field label={F.photo} htmlFor="photo">
-            <Input id="photo" name="photo" type="file" accept="image/png,image/jpeg" />
+            <Input id="photo" name="photo" type="file" accept={PHOTO_ACCEPT} />
           </Field>
         </FieldGrid>
       </FormSection>

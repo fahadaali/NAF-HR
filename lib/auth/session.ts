@@ -6,6 +6,7 @@ import { eq } from "drizzle-orm"
 
 import { getDb, getEnv, schema } from "@/lib/db"
 import { parseAppearance, type AppearancePrefs } from "@/lib/appearance"
+import { accountPictureUrl } from "@/lib/photo"
 import { can, isRole, type Permission, type Role } from "./roles"
 
 // تُحقن في worker.ts بعد تحقّق naf-auth. لا تُقرأ إلا من هنا.
@@ -76,6 +77,14 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     where: eq(schema.employees.email, email),
   })
   if (!employee || employee.status !== "active") return null
+
+  // صورة الحساب في المركز هي صورة البطاقة الافتراضية: تُحفظ مع الموظف لأن البطاقة العامة
+  // تُفتح بلا جلسة. تُكتب حين تتغيّر وحدها، لا في كل طلب.
+  const picture = accountPictureUrl(identity.picture)
+  if (picture && picture !== employee.accountPicture) {
+    await db.update(schema.employees).set({ accountPicture: picture }).where(eq(schema.employees.id, employee.id))
+    employee.accountPicture = picture
+  }
 
   return {
     userId: identity.id,
