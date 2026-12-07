@@ -236,3 +236,17 @@ export async function syncEmployees(db: Db, env: WalletEnv, employeeIds: string[
 export function walletStatus(env: WalletEnv) {
   return { apple: Boolean(appleConfig(env)), apns: Boolean(apnsConfig(env)), google: Boolean(googleConfig(env)), origin: publicOrigin(env) }
 }
+
+/**
+ * ردّ ‎.pkpass — inline لا attachment: Safari يفتح البطاقة في Wallet بالحالين، وغيره من
+ * سياقات WebKit يعامل المرفق تنزيلاً. والتطبيق المثبّت لا يعرضها أبداً — انظر link.ts.
+ */
+export function pkpassResponse(bytes: Uint8Array, slug: string): Response {
+  return new Response(new Uint8Array(bytes), {
+    headers: {
+      "content-type": "application/vnd.apple.pkpass",
+      "content-disposition": `inline; filename="${slug}.pkpass"`,
+      "cache-control": "no-store",
+    },
+  })
+}
