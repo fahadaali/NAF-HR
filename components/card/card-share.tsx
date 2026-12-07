@@ -26,6 +26,8 @@ export function CardShare({ url, svg, fileName }: { url: string; svg: string; fi
   async function downloadPng() {
     const size = 1024
     // مقاسٌ صريح للرسم على اللوحة: بعض المتصفحات لا ترسم SVG بلا width وheight
+    // ملف PNG يُنزَّل لا واجهة: أسود خالص على أبيض خالص عمداً، فماسح QR يحتاج أعلى تباين
+    // ولا يقرأ الملف رموز المظهر — كرمز البطاقة المطبوعة في lib/print-card.ts.
     const source = svg
       .replace('fill="currentColor"', 'fill="#000000"')
       .replace("<svg ", `<svg width="${size}" height="${size}" `)
