@@ -99,7 +99,6 @@ function ApplePreview({ c }: { c: WalletCardPreview }) {
         {/* eslint-disable-next-line @next/next/no-img-element -- علامة البطاقة نفسها */}
         <img src={c.mark} alt="" className="h-8 w-auto" />
         <p className="min-w-0 flex-1 truncate text-sm font-semibold">{T.card.org}</p>
-        {c.department && <Field label={W.department} value={c.department} />}
       </div>
       {c.image ? (
         <div className="relative">
@@ -114,11 +113,10 @@ function ApplePreview({ c }: { c: WalletCardPreview }) {
           {c.photo && <img src={c.photo} alt="" className="size-20 shrink-0 rounded-sm object-cover" />}
         </div>
       )}
-      {c.title && (
-        <div className="px-4">
-          <Field label={W.jobTitle} value={c.title} />
-        </div>
-      )}
+      <div className="grid grid-cols-2 gap-4 px-4">
+        {c.title && <Field label={W.jobTitle} value={c.title} />}
+        {c.department && <Field label={W.department} value={c.department} />}
+      </div>
       {c.qr && <QrTile svg={c.qr} />}
     </div>
   )

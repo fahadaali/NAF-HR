@@ -94,12 +94,12 @@ describe("Apple Wallet", () => {
     expect(Object.keys(both)).not.toContain("thumbnail.png")
   })
 
-  it("التخطيط: العلامة واسم المنشأة، والقسم في الرأس، والمسمى وحده تحت الاسم، والصورة بجانبه", () => {
+  it("التخطيط: العلامة واسم المنشأة وحدهما في الرأس، والمسمى والقسم متجاوران، والصورة بجانب الاسم", () => {
     const p = passJson(content, cfg)
     expect(p.logoText).toBe(content.org)
     if (!("generic" in p)) throw new Error("generic expected")
-    expect(p.generic.headerFields.map((f) => f.key)).toEqual(["department"])
-    expect(p.generic.secondaryFields.map((f) => f.key)).toEqual(["title"])
+    expect(p.generic).not.toHaveProperty("headerFields")
+    expect(p.generic.secondaryFields.map((f) => f.key)).toEqual(["title", "department"])
     expect(p.generic).not.toHaveProperty("auxiliaryFields")
     const png = new Uint8Array([4, 5, 6])
     const files = unzipSync(buildPkpass({ ...content, thumbnail: { 1: png, 2: png, 3: png } }, cfg))

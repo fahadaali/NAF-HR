@@ -49,12 +49,14 @@ export function passJson(c: PassContent, cfg: Pick<AppleConfig, "passTypeId" | "
     // حقل الإشعار: تغيّر قيمته مع changeMessage يُظهرها على شاشة القفل
     c.news ? { key: "news", label: L.news, value: c.news, changeMessage: "%@" } : null,
   ].filter(Boolean)
-  // التخطيط مسجّل في naf-terms.md §١٦-٧: القسم في الرأس فيظهر والبطاقات مكدّسة،
-  // والاسم أساسيّ، والمسمى وحده تحته بمحاذاته.
+  // التخطيط مسجّل في naf-terms.md §١٦-٧: لا حقول في الرأس — Apple تباعد حروفها فتتفكّك
+  // العربية، وتزاحم اسم المنشأة فيُقطع. والمسمى والقسم متجاوران تحت الاسم.
   const fields = {
-    headerFields: card.departmentAr ? [{ key: "department", label: L.department, value: card.departmentAr }] : [],
     primaryFields: [{ key: "name", value: card.nameAr }],
-    secondaryFields: card.titleAr ? [{ key: "title", label: L.title, value: card.titleAr }] : [],
+    secondaryFields: [
+      card.titleAr ? { key: "title", label: L.title, value: card.titleAr } : null,
+      card.departmentAr ? { key: "department", label: L.department, value: card.departmentAr } : null,
+    ].filter((f) => f !== null),
     backFields: back,
   }
 
