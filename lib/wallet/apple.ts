@@ -28,6 +28,8 @@ export interface PassContent {
   voided?: boolean
   /** شريط الفئة بمقاييسه (strip.png و@2x و@3x) — يحوّل البطاقة إلى نمط storeCard، فـ generic لا شريط له */
   strip?: { 1: Uint8Array; 2: Uint8Array; 3: Uint8Array } | null
+  /** صورة الموظف مربّعةً PNG بمقاييسها، بجانب الاسم — في generic وحده، فـ storeCard لا يقبلها */
+  thumbnail?: { 1: Uint8Array; 2: Uint8Array; 3: Uint8Array } | null
 }
 
 export function rgb(hex: string): string {
@@ -47,10 +49,12 @@ export function passJson(c: PassContent, cfg: Pick<AppleConfig, "passTypeId" | "
     // حقل الإشعار: تغيّر قيمته مع changeMessage يُظهرها على شاشة القفل
     c.news ? { key: "news", label: L.news, value: c.news, changeMessage: "%@" } : null,
   ].filter(Boolean)
+  // التخطيط مسجّل في naf-terms.md §١٦-٧: القسم في الرأس فيظهر والبطاقات مكدّسة،
+  // والاسم أساسيّ، والمسمى وحده تحته بمحاذاته.
   const fields = {
+    headerFields: card.departmentAr ? [{ key: "department", label: L.department, value: card.departmentAr }] : [],
     primaryFields: [{ key: "name", value: card.nameAr }],
     secondaryFields: card.titleAr ? [{ key: "title", label: L.title, value: card.titleAr }] : [],
-    auxiliaryFields: card.departmentAr ? [{ key: "department", label: L.department, value: card.departmentAr }] : [],
     backFields: back,
   }
 
@@ -62,6 +66,8 @@ export function passJson(c: PassContent, cfg: Pick<AppleConfig, "passTypeId" | "
     authenticationToken: c.authToken,
     webServiceURL: `${c.origin}/api/wallet/apple`,
     organizationName: c.org,
+    // العلامة وحدها في موضع الشعار، واسم المنشأة نصٌّ ترسمه Apple بجانبها بلون المقدّمة
+    logoText: c.org,
     description: c.description,
     backgroundColor: rgb(c.bg),
     foregroundColor: rgb(c.fg),
@@ -113,7 +119,7 @@ export function signManifest(manifest: Uint8Array, cfg: Pick<AppleConfig, "certP
 
 /** ملف ‎.pkpass‎ كاملاً. */
 export function buildPkpass(content: PassContent, cfg: AppleConfig): Uint8Array {
-  const light = isDark(content.bg) ? "logo-light" : "logo-dark"
+  const light = isDark(content.bg) ? "mark-light" : "mark-dark"
   const png = (name: string) => forge.util.binary.base64.decode(WALLET_PNG[name])
   const files: Record<string, Uint8Array> = {
     "pass.json": enc.encode(JSON.stringify(passJson(content, cfg))),
@@ -125,7 +131,9 @@ export function buildPkpass(content: PassContent, cfg: AppleConfig): Uint8Array 
     "logo@3x.png": png(`${light}@3x.png`),
     ...(content.strip
       ? { "strip.png": content.strip[1], "strip@2x.png": content.strip[2], "strip@3x.png": content.strip[3] }
-      : {}),
+      : content.thumbnail
+        ? { "thumbnail.png": content.thumbnail[1], "thumbnail@2x.png": content.thumbnail[2], "thumbnail@3x.png": content.thumbnail[3] }
+        : {}),
   }
   const manifest = enc.encode(JSON.stringify(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, sha1Hex(v)]))))
   return zipSync({ ...files, "manifest.json": manifest, signature: signManifest(manifest, cfg) }, { level: 0 })

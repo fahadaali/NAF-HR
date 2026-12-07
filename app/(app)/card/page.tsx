@@ -60,6 +60,8 @@ export default async function MyCardPage({ searchParams }: { searchParams: Promi
           bg: walletBg,
           fg: category?.fgColor ?? DEFAULT_CARD_COLORS.fg,
           logo: `/api/public/wallet/${isDark(walletBg) ? "logo-light" : "logo-dark"}@3x.png`,
+          mark: `/api/public/wallet/${isDark(walletBg) ? "mark-light" : "mark-dark"}@3x.png`,
+          photo: card.hasPhoto && live ? `/c/${card.slug}/photo` : null,
           image,
           qr: url ? qrSvg(url, C.qr) : null,
         }

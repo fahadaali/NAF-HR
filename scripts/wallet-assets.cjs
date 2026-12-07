@@ -16,6 +16,11 @@ const JOBS = [
     { name: `logo-light${s > 1 ? `@${s}x` : ""}.png`, src: "naf-logo-dark.svg", w: 160 * s, h: 50 * s, pad: 0, fitHeight: true },
     { name: `logo-dark${s > 1 ? `@${s}x` : ""}.png`, src: "naf-logo.svg", w: 160 * s, h: 50 * s, pad: 0, fitHeight: true },
   ]),
+  // العلامة وحدها لشعار Apple Wallet، ويرسم logoText اسم المنشأة بجانبها (naf-terms.md §١٦-٧)
+  ...[1, 2, 3].flatMap((s) => [
+    { name: `mark-light${s > 1 ? `@${s}x` : ""}.png`, src: "naf-mark-dark.svg", w: 160 * s, h: 50 * s, pad: 0.1, fitHeight: true },
+    { name: `mark-dark${s > 1 ? `@${s}x` : ""}.png`, src: "naf-mark.svg", w: 160 * s, h: 50 * s, pad: 0.1, fitHeight: true },
+  ]),
 ]
 
 ;(async () => {

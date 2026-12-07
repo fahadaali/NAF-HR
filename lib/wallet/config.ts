@@ -18,6 +18,7 @@ export interface WalletEnv {
   GOOGLE_WALLET_ISSUER_ID?: string
   GOOGLE_WALLET_SA?: string // JSON حساب الخدمة كاملاً
   FILES?: R2Bucket // تصاميم الفئات (شريط Apple) — lib/card-design.ts
+  IMAGES?: ImagesBinding // صورة الموظف المصغّرة في Apple Wallet — lib/wallet/sync.ts
 }
 
 export interface AppleConfig {

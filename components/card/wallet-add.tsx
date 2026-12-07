@@ -24,6 +24,10 @@ export interface WalletCardPreview {
   bg: string
   fg: string
   logo: string
+  /** علامة ناف وحدها لـ Apple، ويُكتب اسم المنشأة بجانبها (naf-terms.md §١٦-٧) */
+  mark: string
+  /** صورة الموظف بجانب الاسم في Apple، حين لا شريط للفئة */
+  photo: string | null
   /** شريط Apple أو صورة Google للفئة، إن وُجدت */
   image: string | null
   qr: string | null
@@ -91,9 +95,11 @@ function QrTile({ svg }: { svg: string }) {
 function ApplePreview({ c }: { c: WalletCardPreview }) {
   return (
     <div className="flex flex-col gap-4 overflow-hidden rounded-lg pb-4" style={{ backgroundColor: c.bg, color: c.fg }}>
-      <div className="flex items-center px-4 pt-4">
-        {/* eslint-disable-next-line @next/next/no-img-element -- شعار البطاقة نفسه */}
-        <img src={c.logo} alt={T.card.org} className="h-8 w-auto" />
+      <div className="flex items-center gap-2 px-4 pt-4">
+        {/* eslint-disable-next-line @next/next/no-img-element -- علامة البطاقة نفسها */}
+        <img src={c.mark} alt="" className="h-8 w-auto" />
+        <p className="min-w-0 flex-1 truncate text-sm font-semibold">{T.card.org}</p>
+        {c.department && <Field label={W.department} value={c.department} />}
       </div>
       {c.image ? (
         <div className="relative">
@@ -102,12 +108,17 @@ function ApplePreview({ c }: { c: WalletCardPreview }) {
           <p className="absolute bottom-3 start-4 text-2xl font-semibold">{c.name}</p>
         </div>
       ) : (
-        <p className="px-4 text-2xl font-semibold">{c.name}</p>
+        <div className="flex items-start gap-4 px-4">
+          <p className="min-w-0 flex-1 text-2xl font-semibold">{c.name}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element -- صورة الموظف */}
+          {c.photo && <img src={c.photo} alt="" className="size-20 shrink-0 rounded-sm object-cover" />}
+        </div>
       )}
-      <div className="grid grid-cols-2 gap-4 px-4">
-        {c.title && <Field label={W.jobTitle} value={c.title} />}
-        {c.department && <Field label={W.department} value={c.department} />}
-      </div>
+      {c.title && (
+        <div className="px-4">
+          <Field label={W.jobTitle} value={c.title} />
+        </div>
+      )}
       {c.qr && <QrTile svg={c.qr} />}
     </div>
   )
