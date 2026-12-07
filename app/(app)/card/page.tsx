@@ -9,6 +9,7 @@ import { Input, Textarea } from "@/components/common/controls"
 import { ActionForm, FormField, SubmitBar } from "@/components/common/action-form"
 import { PageHeader } from "@/components/common/page-header"
 import { NafLogo } from "@/components/naf-logo"
+import { AppleWalletBadge } from "@/components/card/apple-wallet-badge"
 import { CardShare } from "@/components/card/card-share"
 import { CardStats } from "@/components/card/stats"
 import { ContactsTable } from "@/components/card/contacts-table"
@@ -186,12 +187,7 @@ export default async function MyCardPage({ searchParams }: { searchParams: Promi
               <CardContent className="flex flex-wrap gap-4">
                 {/* الشارتان الرسميتان كما وردتا من Apple وGoogle، بلا تعديل — naf-terms.md §١٦-٧.
                     الاسم المقروء نصُّ الشارة نفسه. */}
-                {wallet.apple && (
-                  <a href="/api/wallet/apple/pass" className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/brand/wallet/apple-wallet-ar.svg" alt={C.wallet.addApple} className="h-12 w-auto" />
-                  </a>
-                )}
+                {wallet.apple && <AppleWalletBadge />}
                 {wallet.google && (
                   <a href="/api/wallet/google/save" className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
