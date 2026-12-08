@@ -34,7 +34,9 @@ export async function readAccountAppearance(sub: string): Promise<AppearancePref
   try {
     const res = await hubRequest(`/api/appearance?sub=${encodeURIComponent(sub)}`)
     if (!res?.ok) return null
-    return parseAppearance(await res.json())
+    // الردّ في غلاف { appearance } — السجلّ داخله (naf-appearance.md).
+    const body = (await res.json()) as { appearance?: unknown } | null
+    return body && typeof body.appearance === "object" && body.appearance ? parseAppearance(body.appearance) : null
   } catch {
     return null
   }
